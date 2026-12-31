@@ -4,10 +4,12 @@ import * as E from '../sim/engine.js';
 import { $, S, SPEEDS, SPEED_TXT } from './state.js';
 import { glog } from './log.js';
 
-function step(total, force) { E.step(total, force ? () => false : () => S.speedIdx === 0); }
+let cut = false; function step(total, force) { cut = false; E.step(total, force ? () => false : () => S.speedIdx === 0 || cut); }
 function setSpeed(i) { if (i !== S.speedIdx) glog('speed', { to: SPEED_TXT[i] || 'paused' }); S.speedIdx = i; if (!i) S.rate = 0; if (i) gear = i; for (const b of document.querySelectorAll('#speed button')) { b.classList.toggle('on', +b.dataset.s === i); b.classList.toggle('cur', +b.dataset.s === gear); } }
 let gear = 3; // the speed a narrow bar shows, paused or not
 const slowTo = i => { if (S.speedIdx > i) { setSpeed(i); return true; } return false; };
+/** the same, at once: no sliding down, and the rest of this frame's time is let go. For what would be half over by then (a launch) */
+const brake = i => { if (!slowTo(i)) return false; S.rate = Math.min(S.rate, SPEEDS[i]); return cut = true; };
 // the rate the clock really runs at slides to the chosen speed over a second or so, so nothing lurches
 // while a commander is thinking over the Admiral's words it runs at no more than 1x; a speed button pressed meanwhile is obeyed
 function easeRate(dt) { const want = S.asking ? Math.min(SPEEDS[S.speedIdx], SPEEDS[1]) : SPEEDS[S.speedIdx]; if (!want) return S.rate = 0; const from = Math.max(S.rate, Math.min(want, 1 / 60)), k = Math.min(1, dt * 3.2), r = Math.exp(Math.log(from) + (Math.log(want) - Math.log(from)) * k); return S.rate = Math.abs(r / want - 1) < 0.02 ? want : r; }
@@ -17,4 +19,4 @@ const NARROW = matchMedia('(max-width:760px)'), PHONE = matchMedia('(max-width:4
 function fit() { const n = NARROW.matches; (n ? $('#hud') : document.body).append($('#opener')); if (PHONE.matches) $('#panel header').insertBefore($('#snd'), $('#all')); else $('#hud').insertBefore($('#snd'), $('#bases')); }
 if ($('#hud')) { fit(); NARROW.addEventListener('change', fit); PHONE.addEventListener('change', fit); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) setSpeed(0); });
-export { step, setSpeed, slowTo, easeRate };
+export { step, setSpeed, slowTo, brake, easeRate };

@@ -594,10 +594,10 @@ function launchUS(u, c, why, plan = {}) {
   if (!wave2) { u.lastLaunch = T; u.launchLog = [...(u.launchLog || []).filter(t => T - t < 720), T]; }
   for (const x of share) x.k.launchT = T; // a launch leaves the deck busy only while the strike is spotted and taking off
   const planes = C.strikePlanes(share, 'us', T), k = kindsOf(planes), n = k.F + k.D + k.T;
-  newStrike({ origin: { lat: u.lat, lon: u.lon }, side: 'us', from: u.id, home: u.id, target: c.ref, lat: u.lat, lon: u.lon, aim: leadAim(usBook, c, u, u.spottedT != null && T - u.spottedT < 8 * 60), share, planes, n, ...(u.order.aim === 'ships' && c.ref === 'base:' + u.order.raidBase ? { aimShips: true } : {}),
+  const st = newStrike({ origin: { lat: u.lat, lon: u.lon }, side: 'us', from: u.id, home: u.id, target: c.ref, lat: u.lat, lon: u.lon, aim: leadAim(usBook, c, u, u.spottedT != null && T - u.spottedT < 8 * 60), share, planes, n, ...(u.order.aim === 'ships' && c.ref === 'base:' + u.order.raidBase ? { aimShips: true } : {}),
     radius: radiusOf(planes, R) + (plan.runIn || 0), radii: radiiOf(planes, R, plan.runIn || 0), name: `${u.short} strike` });
   const bombers = [k.D && `${k.D} dive bombers`, k.T && `${k.T} torpedo planes`].filter(Boolean).join(' and ');
-  bump('usStrikes'); action(u, `${why} ${n} aircraft away toward ${c.ref.startsWith('base:') ? BASE[c.ref.slice(5)].short : 'the enemy'}, about ${Math.round(dist)} miles out: ${bombers}${k.F ? ` with ${pl(k.F, "fighter")} as escort` : ', unescorted'}. ${capOf(u)} fighters stay over the fleet.${plan.line ? ' ' + plan.line : ''}`, true, { short: `${n} planes away toward ${c.ref.startsWith('base:') ? BASE[c.ref.slice(5)].short : 'the enemy'}, ${Math.round(dist)} miles out.`, vital: true });
+  bump('usStrikes'); action(u, `${why} ${n} aircraft away toward ${c.ref.startsWith('base:') ? BASE[c.ref.slice(5)].short : 'the enemy'}, about ${Math.round(dist)} miles out: ${bombers}${k.F ? ` with ${pl(k.F, "fighter")} as escort` : ', unescorted'}. ${capOf(u)} fighters stay over the fleet.${plan.line ? ' ' + plan.line : ''}`, true, { short: `Launching ${n} planes against ${c.ref.startsWith('base:') ? BASE[c.ref.slice(5)].short : 'the enemy'}, ${Math.round(dist)} miles out.`, vital: true, launch: { id: u.id, ship: [...share].sort((a, b) => b.f + b.d + b.t - a.f - a.d - a.t)[0].k.n, till: st.goT } });
   return true;
 }
 function launchJP(g, tgt, isBase, aim, mix, extra = 0) {

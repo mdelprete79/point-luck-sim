@@ -15,6 +15,8 @@ export const X10 = 2, M5 = 3; // ten times real time (the close view, an attack)
 export const SPEED_TXT = ['', 'real time', 'ten times real time', '5 minutes a second', '2 hours a second'];
 // shared mutable state: who is selected, the clock speed, the open chat thread...
 export const S = { selected: null, speedIdx: 0, openThread: 'staff', simDtMin: 0, rate: 0, placing: false, battleHere: null };
+/** the pictures of land every close view needs (view/terrain.js): on their way since the title came up. What can wait lets them go first: the sounds (view/sound.js) */
+export const land = {}; land.first = new Promise(r => { land.here = r; });
 /** what the page is busy with, kept outside it: a phone that runs out of memory closes the page without a word, and the next one tells the log where the last one died (ui/log.js) */
 let doing = '', state = null; const note = () => { try { doing || state ? localStorage.setItem('tp-doing', JSON.stringify({ at: doing || 'nothing', ...state })) : localStorage.removeItem('tp-doing'); } catch (e) {} };
 export const mark = s => { doing = s; note(); };

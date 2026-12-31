@@ -7,7 +7,7 @@ import { INSMOKE } from '../carrier/ao.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BASES, T, worksAt, plotWorks, bigsOf } from '../sim/engine.js';
 import { batteries } from '../sim/combat.js';
-import { LITE, mark } from '../ui/state.js';
+import { LITE, Q, mark, land } from '../ui/state.js';
 import { glog, LOG } from '../ui/log.js';
 import { SKY } from '../carrier/sky.js';
 import PORTS from './ports.js';
@@ -22,10 +22,10 @@ import { yard, trim } from './vehicles.js';
 import { raise } from './buildings.js';
 import { planTown, planCamps, paintTown, buildTown, TW } from './town.js';
 import { planQuays, makeQuays, quayTop } from './quayside.js';
-import { GROWS, WEAR, growU, vegReady, vegMap, slim, makeTrees, setLone, stepTrees, treeParts } from './growth.js';
+import { GROWS, WEAR, growU, vegReady, vegCome, vegMap, slim, makeTrees, setLone, stepTrees, treeParts } from './growth.js';
 import { letGo } from '../carrier/shapes.js';
 import { scene as chart, toW, mapU, MAP_GLSL, renderer } from './chart.js';
-import { prepare } from './ready.js';
+import { prepare, quiet } from './ready.js';
 
 // what stands where comes from land/terrain.json (tools/bake/bases.py): for every base in an area its airfields, town, wharves and
 // tanks. As many of its airfields show as the base's rating has reached. One area is held at a time, the one nearest the view
@@ -120,8 +120,17 @@ export const spots = {};
  const site = id => BASES.find(b => b.id === id), building = b => { const w = worksAt(b); return w ? w.k + (w.k === 'airfield' && w.part > RUN ? w.part < .9 ? 1 : 2 : 0) : ''; }, /* what the Seabees are at; a strip shows from its first days, being cleared */ stage = o => { const b = site(o.base); return b ? Math.floor(grown(b, o.was?.airfield) * 8) : 0; }, /* how far it is built up, in eight steps */ rating = A => A.rated && A.sites.some(q => site(q.base)?.fight || hush?.(q.base)) ? A.rated : A.sites.map(q => { const b = site(q.base); return b ? [b.airfield, b.owner, b.aa || 0, b.port, b.garrison, b.fuel, b.ramp, stage(q), building(b), plotKey(b), q.all.map(f => devAt(q, f))].join('.') : ''; }).join();
 /** a few times a second: has the view (its target on the chart, and how far off it is) come near an area that is not loaded? */
 let bound = null, was = 1e9; /** the camera is on its way there: load that, not what it passes over */ export const headFor = (x, z, dist) => { bound = { x, z, dist, t: performance.now() }; };
-export async function nearTerrain(tg, dist) { if (sheets === undefined && performance.now() > again) fetchSheets(); const inward = dist < was * 0.97; was = dist; if (bound && performance.now() - bound.t > 2500) bound = null; if (bound) { tg = bound; dist = Math.min(dist, bound.dist); } if (busy || performance.now() < again || dist > (inward ? 200 : 70)) return; busy = true; // coming in, it begins sooner
-  try { IX ||= Object.entries(await (await fetch('land/terrain.json')).json()).map(([name, q]) => { const a = toW(q.box[3], q.box[0]), b = toW(q.box[1], q.box[2]); return { name, q, x: a.x, z: a.z, w: b.x - a.x, d: b.z - a.z }; }); if (!roads.done) { roads.done = true; for (const o of IX) for (const s of o.q.sites || []) { if (s.road?.length) roads[s.base] = s.road; const b = site(s.base), far = p => Math.hypot(p[0] - b.lat, (p[1] - b.lon) * Math.cos(b.lat * Math.PI / 180)) * 111, L = [...s.fields.map(f => f.at), ...(s.town ? [s.town] : [])]; if (b && L.length) { const p = L.reduce((a, c) => far(c) < far(a) ? c : a); if (far(p) > 1) spots[s.base] = p; } } spots.done = true; }
+/* ---- ahead of him ---- */
+// What a first visit to a base costs is its pictures (up to 4 MB) and, more than that, putting it up (Pearl: six of seven and a half seconds on a Mac). So the place he is likely to look at next is seen to beforehand.
+// soon(base): its pictures are fetched, behind anything he waits for; the last two are kept, on a phone one. soon(base, true): a computer builds it too, in the one place there is for an area, as soon as nobody moves the
+// view and he is far off; a phone has no memory to spare for that. Who calls it: the opening (home, app.js), a card opened, a raid ordered, a strike launched at a base, an attack on one
+const thrifty = () => !!navigator.connection?.saveData, ahead = new Map(); let wish = null, ripe = false; /** the close-up view has what it always needs: from now on a base can be put up beforehand (warmUp in view/close.js) */ export const mayBuild = () => { ripe = true; };
+const files = (name, q) => [`t_${name}_h.png`, `t_${name}_s.webp`, `${LITE && q.photo > 2048 ? 'm' : 'c'}_${name}.webp`, q.reef && `t_${name}_r.webp`], bring = (name, q, o) => Promise.all(files(name, q).map(async f => { if (!f) return null; const r = await fetch('land/' + f, o); if (!r.ok) throw new Error(f); return r.blob(); }));
+export async function soon(id, build = false) { if (thrifty() || Q.has('sim')) return; try { while (!sheets) await new Promise(r => setTimeout(r, 200)); await index(); const o = IX.find(o => o.q.sites?.some(s => s.base === id)); if (!o || o.name === (G || S)?.name) return;
+  if (!ahead.has(o.name)) { const p = bring(o.name, o.q, { priority: 'low' }); p.catch(() => { if (ahead.get(o.name) === p) ahead.delete(o.name); }); ahead.set(o.name, p); while (ahead.size > (LITE ? 1 : 2)) ahead.delete(ahead.keys().next().value); } if (build && !LITE) { wish = null; await ahead.get(o.name); wish = o; } } catch (e) { console.warn(e); } }
+async function index() { IX ||= Object.entries(await (await fetch('land/terrain.json')).json()).map(([name, q]) => { const a = toW(q.box[3], q.box[0]), b = toW(q.box[1], q.box[2]); return { name, q, x: a.x, z: a.z, w: b.x - a.x, d: b.z - a.z }; }); }
+export async function nearTerrain(tg, dist) { if (sheets === undefined && performance.now() > again) fetchSheets(); const inward = dist < was * 0.97; was = dist; if (bound && performance.now() - bound.t > 2500) bound = null; if (bound) { tg = bound; dist = Math.min(dist, bound.dist); } if (busy || performance.now() < again || dist > (inward ? 200 : 70)) { if (wish && ripe && !busy && dist > 300 && performance.now() >= again && quiet()) { const o = wish; wish = null; if (o.name !== (G || S)?.name) { busy = true; try { await loadTerrain(o.name, o.q, true); } catch (e) { wrong(e); if (G && !G.ready) G = null; again = performance.now() + 3000; } busy = false; } } return; } busy = true; // coming in, it begins sooner
+  try { await index(); if (!roads.done) { roads.done = true; for (const o of IX) for (const s of o.q.sites || []) { if (s.road?.length) roads[s.base] = s.road; const b = site(s.base), far = p => Math.hypot(p[0] - b.lat, (p[1] - b.lon) * Math.cos(b.lat * Math.PI / 180)) * 111, L = [...s.fields.map(f => f.at), ...(s.town ? [s.town] : [])]; if (b && L.length) { const p = L.reduce((a, c) => far(c) < far(a) ? c : a); if (far(p) > 1) spots[s.base] = p; } } spots.done = true; }
     const off = o => Math.hypot(Math.max(o.x - tg.x, 0, tg.x - o.x - o.w), Math.max(o.z - tg.z, 0, tg.z - o.z - o.d)) + 0.02 * Math.hypot(tg.x - o.x - o.w / 2, tg.z - o.z - o.d / 2), best = IX.map(o => ({ o, d: off(o) })).sort((a, b) => a.d - b.d)[0], cur = G && IX.find(o => o.name === G.name);
     if (best && best.d < 3 + Math.min(dist, 70) * 0.4 && best.o !== cur && (!cur || off(cur) > best.d + 0.5)) await loadTerrain(best.o.name, best.o.q); else if (G?.ready && G.rated !== rating(G)) await dress(); } catch (e) { wrong(e); if (G && !G.ready) G = null; /* its small copy stays */ again = performance.now() + 3000; } busy = false; }
 function drop() { if (!S) return; const A = G || S; G = S = null; mapU.uTB.value.set(0, 0, 0, 0); if (flat) flat.visible = false; if (mesh) mesh.visible = false; raze(); for (const u of [terrU.uTH, terrU.uTS, terrU.uTK, terrU.uTR]) { u.value?.dispose(); u.value = null; } A.h = A.sd = null; }
@@ -132,7 +141,7 @@ const shrink = (im, n) => { n = Math.min(n, im.width); const c = document.create
 /* ---- first an area's small copy ---- */
 // every area, 256 points a side, on four sheets (tools/bake/small.py): fetched once, in the first seconds, and kept packed. What he sees of a base while its full pictures load is its own ground, blurred
 const SMALL = 256, WIDE = 10; let sheets; const RAW = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
-let coming = null; function fetchSheets() { sheets = null; coming = Promise.all(['s_h.png', 's_c.webp', 's_s.webp', 's_r.webp'].map(async f => { const r = await fetch('land/' + f); if (!r.ok) throw new Error(f); return r.blob(); })).then(l => { sheets = l; }).catch(e => { sheets = undefined; again = performance.now() + 3000; console.warn(e); }); }
+let coming = null; function fetchSheets() { sheets = null; coming = Promise.all(['s_h.png', 's_c.webp', 's_s.webp', 's_r.webp'].map(async f => { const r = await fetch('land/' + f); if (!r.ok) throw new Error(f); return r.blob(); })).then(l => { sheets = l; }).catch(e => { sheets = undefined; again = performance.now() + 3000; console.warn(e); }); coming.then(() => sheets && !thrifty() && vegCome()).catch(() => {}).then(land.here); }
 const flatten = t => { t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
 /** an area's frame: where it lies, its bases, the way from latitude and longitude to its metres. n: points a side of the heights in use */
 function lot(name, q, n) { const [lo0, la0, lo1, la1] = q.box, a = toW(la1, lo0), b = toW(la0, lo1), side = (lo1 - lo0) * 111320 * Math.cos((la0 + la1) / 2 * Math.PI / 180), A = { name, n, side, M: side / n, x0: a.x, z0: a.z, w: b.x - a.x, d: b.z - a.z, top: q.top / 10, grass: q.grass || 0, old: !!q.old, coral: !!q.coral, scrub: q.veg === 'scrub', wild: { cool: 1, bare: 2 }[q.wild] || 0 };
@@ -152,10 +161,10 @@ async function early(name, q) { if (!sheets || S?.name === name) return; const i
   const vm = await vegMap(await cut(1), q.old), n = Math.log2(q.n / SMALL); drop(); const was = G; G = A; strips(A); const k = kinds(SMALL); G = was; put(A, { t, s, rf, vm }, n, n); /* kinds(256) does not wait for anything: G is ours only here */
   for (const v of terrU.uTown.value) v.set(0, 0, 0, 0); for (const v of terrU.uCr.value) v.set(0, 0, 0, 0); for (const v of terrU.uDk.value) v.set(0, 0, 0, 0); terrU.uFd.value?.dispose(); terrU.uFd.value = null; terrU.uTK.value = await k; }
 let areas = 0; /** how many areas have been loaded since the page opened */ export const visited = () => areas;
-async function loadTerrain(name, q) { areas++;
-  const t0 = performance.now(), told = (s, end) => { clearInterval(slow); glog('land', { name, at: s, ms: Math.round(performance.now() - t0) }); if (end) { mark(name + ': ' + s); clearTimeout(calm); calm = setTimeout(() => mark(''), 25000); } }, step = s => { mark(name + ': ' + s); clearTimeout(calm); clearInterval(slow); slow = setInterval(() => glog('land', { name, stuck: s, ms: Math.round(performance.now() - t0) }), 8000); }; step('fetch'); /* the log says how long each base took, and what a slow one is waiting for */
+async function loadTerrain(name, q, before) { areas++;
+  const t0 = performance.now(), told = (s, end) => { clearInterval(slow); glog('land', { name, at: s, ms: Math.round(performance.now() - t0), ...(before ? { before: 1 } : {}) }); if (end) { mark(name + ': ' + s); clearTimeout(calm); calm = setTimeout(() => mark(''), 25000); } }, step = s => { mark(name + ': ' + s); clearTimeout(calm); clearInterval(slow); slow = setInterval(() => glog('land', { name, stuck: s, ms: Math.round(performance.now() - t0) }), 8000); }; step('fetch'); /* the log says how long each base took, and what a slow one is waiting for */
   // an area's pictures: heights, shade, colours and, on some, the shallows
-  const come = Promise.all([`t_${name}_h.png`, `t_${name}_s.webp`, `${LITE && q.photo > 2048 ? 'm' : 'c'}_${name}.webp`, q.reef && `t_${name}_r.webp`].map(async f => { if (!f) return null; const r = await fetch('land/' + f); if (!r.ok) throw new Error(f); return r.blob(); })); come.catch(() => {});
+  const come = ahead.get(name) || bring(name, q); come.catch(() => {}); ahead.delete(name);
   if (LITE && S && S.name !== name) { drop(); (await vegMap(null))(); await rest(); } // a phone cannot hold two areas at once: the old one goes before the new one comes
   try { if (!sheets) await Promise.race([coming, come]); /* still on their way? whichever is here first */ await early(name, q); if (S?.name === name) told('small'); } catch (e) { console.warn(e); } step('fetch'); G = null;
   const part = await come, pic = async p => p?.size ? createImageBitmap(p, RAW) : null, tex = async p => { const im = await pic(p); return im ? letGo(flatten(new THREE.Texture(im))) : null; };

@@ -14,7 +14,7 @@ import { growU } from './growth.js';
 import { bakeSky, skyDome, SUN, SUNCOL, placeSun } from '../carrier/sky.js';
 import { Sea } from './sea.js';
 import { makeLand } from './land.js';
-import { makeTerrain, stepTerrain, seaMap, terrU, parkedOn, smokes, groundParts, samples, vegReady, ashore, frameOf, areaReady } from './terrain.js';
+import { makeTerrain, stepTerrain, seaMap, terrU, parkedOn, smokes, groundParts, samples, vegReady, mayBuild, ashore, frameOf, areaReady } from './terrain.js';
 import { stage, prepare, shed, forget, programs, quiet, inSlices, busy } from './ready.js';
 import PORTS from './ports.js';
 import { stepHarbor, harborParts } from './harbor.js';
@@ -72,7 +72,7 @@ const shown = []; // every ship drawn this frame
 let warm = ''; async function warmUp() { try { const t0 = performance.now(), says = s => { warm = s; if (Q.has('perf')) console.log('ready', s, Math.round(performance.now() - t0)); };
   stage({ scene, cam, sun, aim: () => { if (fade > 0) return; cam.position.set(0, 20, 60); cam.lookAt(0, 0, 0); cam.near = 1; cam.far = 32000; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }, done: () => { turn = 99; } });
   const keep = samples(); for (const o of keep) { o.visible = false; scene.add(o); } await prepare(scene.children.filter(o => !o.isLight && !o.isGroup && o !== sun.target), { calm: true }); await programs(qs, qs, qc, null); if (!LITE) await programs(gs, gs, qc, half[0]); await programs(sea.wsc, sea.wsc, sea.wc, sea.wk[0]); await programs(shade.s, shade.s, shade.c, shade.rt);
-  if (fade <= 0) { const v = scene.children.filter(o => !o.isLight && o.visible); sea.render(scene, cam, sun, v, true); } says('sea and land'); if (!LITE) await vegReady(); says('trees');
+  if (fade <= 0) { const v = scene.children.filter(o => !o.isLight && o.visible); sea.render(scene, cam, sun, v, true); } says('sea and land'); if (!LITE) await vegReady(); says('trees'); mayBuild();
   for (;;) { await new Promise(r => setTimeout(r, 300)); if (busy()) continue; const bare = !LITE && !making && Object.values(hulls).find(h => !h.userData.sky); if (bare) { making = bare.userData.sky = true; const t0 = performance.now(); await bakeSkylight(renderer, bare, { dirs: 40, tick: later }); making = false;  } if (!quiet() || fade > 0) continue; const id = nextShip(); if (id) { await prepare([hulls[id]]); continue; } const c = LITE ? null : US.flatMap(u => u.carriers || []).filter(k => k.dmg < 2).map(k => cvKey(k.n, 'us')).find(k => fulls[k] === undefined); if (c) { await detail(c); continue; } if (warm !== 'ships') says('ships'); await new Promise(r => setTimeout(r, 5000)); }
 } catch (e) { console.error(e); } }
 function nextShip() { const t = chartView.target, L = [...US.map(o => [o, 'us']), ...(LITE ? [] : JP.map(o => [o, 'jp']))].map(q => { const w = toW(q[0].lat, q[0].lon); return [...q, Math.hypot(w.x - t.x, w.z - t.z)]; }).sort((a, b) => a[2] - b[2]); for (const [o, side] of L) for (const s of fleetSpec(o, side)) { const id = hullId(s, side); if (hulls[id]) continue; built = 0; hullOf(s, side); return hulls[id] ? id : null; } return null; }

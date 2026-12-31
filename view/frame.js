@@ -7,10 +7,10 @@ import { gbear, upn, rad } from '../sim/geo.js';
 import { Q, $, S, X10, M5, LITE, beat } from '../ui/state.js';
 import { LOG, glog, flushLog } from '../ui/log.js';
 import { step, setSpeed, slowTo, easeRate } from '../ui/clock.js';
-import { nearTerrain, groundAt, stepSoft, headFor, spots, visited } from './terrain.js';
+import { nearTerrain, groundAt, stepSoft, headFor, spots, visited, soon } from './terrain.js';
 import { pull, renderer, camera, controls, sun, SUNDIR, oceanU, toW, fromW, MAPW, MAPH, composer, hts, vts, stepZoom, stopFly, flyTo, flying, bound, landTick } from './chart.js';
 import { signsUI, stepSigns } from './plots.js';
-import { bVis, uVis, cVis, sVis, dbgVis, placeObjs, pinMesh, makeLabel, held, write, setLine, ringPts, routePts, pathPts, isEscort, supportPoint, labelsEl, draftRing, draftPath, draftFlag, rangeRing, fullRing, selectUnit, unitLabel, paintAshore } from './pieces.js';
+import { second, bVis, uVis, cVis, sVis, dbgVis, placeObjs, pinMesh, makeLabel, held, write, setLine, ringPts, routePts, pathPts, isEscort, supportPoint, labelsEl, draftRing, draftPath, draftFlag, rangeRing, fullRing, selectUnit, unitLabel, paintAshore } from './pieces.js';
 import { overOf } from './struck.js';
 import { fleetObjs, berthOf, SHIPS_AT, CTR_FULL, kOf, wrapA } from './fleet.js';
 import { moveClose, shipAt, updateClose, renderClose, closeInfo, closeDist, focusOf, setScale, scaleDown, FADE } from './close.js';
@@ -37,6 +37,7 @@ for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { onTa
 labelsEl.addEventListener('click', e => { closeOpen({ keep: e.target.closest('.lbl'), radio: !e.target.closest('.us'), but: e.target.closest('.plot') ? 'site' : null }); }, true); // the old card goes and the new one comes in the same click. A force's counter picks who he is talking to; any other tag is part of the chart
 renderer.domElement.addEventListener('pointerup', e => {
   if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), rest = e.pointerType === 'touch' && performance.now() - down.t > 500; down = null; if (moved > 6 || rest) return; const twice = clickAt && performance.now() - clickAt.t < 380 && Math.hypot(e.clientX - clickAt.x, e.clientY - clickAt.y) < 14; clickAt = twice ? null : { t: performance.now(), x: e.clientX, y: e.clientY };
+  if (second(e)) { clickAt = null; return; }
   const shut = S.placing ? [] : closeOpen(); if (shut.includes('radio')) return; // a click on the chart closes whatever he had opened (ui/open.js); with the radio open it does nothing more
   if (inClose > 0.5 && !S.placing) { clickClose(e.clientX, e.clientY, twice, twice ? hitGround(e) : null, e.pointerType === 'touch'); return; }
   const p = hitGround(e); if (!p) return;
@@ -120,8 +121,9 @@ let laid = null, up = null;
 function lay(l, near) {
   const m = l.querySelector('.more'), c = l.firstElementChild; if (!m || l.style.display === 'none') return; up = l; const W = innerWidth, H = innerHeight, x = parseFloat(l.style.left), y = parseFloat(l.style.top), ch = c.offsetHeight, w = m.offsetWidth, h = m.offsetHeight, sheet = W < 560 && !near;
   let a = Math.max(8, Math.min(W - w - 8, x - w / 2)), b = y + ch + 6; if (sheet) { a = 8; b = H - h - 8; } else { const foot = near && !$('#look').hidden ? $('#look').offsetTop : S.writing ? H - 80 : H; if (b + h > foot - 8) b = y - h - 6; b = Math.max(70, b); }
-  m.style.left = a - (x - l.offsetWidth / 2) + 'px'; m.style.top = b - y + 'px'; if (laid !== l) { laid = l; if (sheet && (y + ch > b - 12 || y < 66)) S.shiftChart?.(x, y, x, Math.max(80, b / 2)); }
+  m.style.left = a - (x - l.offsetWidth / 2) + 'px'; m.style.top = b - y + 'px'; if (laid !== l) { laid = l; if (sheet && (y + ch > b - 12 || y < 66)) setTimeout(() => { if (l.classList.contains('open')) S.shiftChart?.(x, y, x, Math.max(80, b / 2)); }, 460); } // not before a second tap could have come: the counter must still be there
 }
+S.soon = soon; S.layCard = l => lay(l, inClose > 0.5); S.watching = id => inClose > 0.5 && lookingAt()?.id === id; // he is there already
 let lastF = performance.now(), labelTick = 0;
 function frame(now) {
   if (Q.has('sim')) return; // test mode: no rendering, scripts drive the clock
@@ -198,7 +200,7 @@ function frame(now) {
     { const mini = dist > CTR_FULL || dist < SHIPS_AT; v.lbl.classList.toggle('mini', mini); place(v.lbl, p, dist < SHIPS_AT ? nearPiece(p, s, -0.9, -28) : mini ? -16 : -24); if (v.lbl.classList.contains('open') && !held(v.lbl)) lay(v.lbl, near); }
   }
   if (!up) laid = null;
-  for (const st of strikes) { const v = sVis[st.id]; { const f = near && focusOf(st.id); v.attackAt = f ? new THREE.Vector3(f.x, f.y, f.z) : null; v.g.visible = !near; } const p = overOf(st); v.g.position.copy(p); v.g.scale.setScalar(s); const tgt = st.phase !== 'home' ? (st.phase === 'attack' ? { lat: st.lat + Math.cos(rad(st.hdg)), lon: st.lon + Math.sin(rad(st.hdg)) } : st.aim) : (strikeHome(st) || st.aim); v.g.rotation.y = -rad(gbear(st, tgt)) + Math.PI; place(v.lbl, v.attackAt || p, v.attackAt ? -34 : nearPiece(p, s, -2.6, -30)); }
+  for (const st of strikes) { const v = sVis[st.id]; { const f = near && focusOf(st.id); v.attackAt = f ? new THREE.Vector3(f.x, f.y, f.z) : null; v.g.visible = !near; } const p = overOf(st); v.g.position.copy(p); v.g.scale.setScalar(s); const tgt = st.phase !== 'home' ? (st.phase === 'attack' ? { lat: st.lat + Math.cos(rad(st.hdg)), lon: st.lon + Math.sin(rad(st.hdg)) } : st.aim) : (strikeHome(st) || st.aim); v.g.rotation.y = -rad(gbear(st, tgt)) + Math.PI; place(v.lbl, v.attackAt || p, near && T < st.goT ? -80 /* still starting: clear of her carrier's name */ : v.attackAt ? -34 : nearPiece(p, s, -2.6, -30)); }
   if (Q.has('truth')) for (const g of JP) { const d = dbgVis[g.id] || (dbgVis[g.id] = pinMesh(0xff00ff)); d.position.copy(toW(g.lat, g.lon)); d.scale.setScalar(s); }
   // battle hint
   stepSoft(dtR, inClose > 0); sea(dist, now / 1000); const was = inClose, d0 = closeDist; inClose = safe(() => updateClose(camera, controls, S.simDtMin * 60, dtR), inClose);
@@ -238,7 +240,7 @@ let ml = performance.now(); function meter() { const n0 = performance.now(); clo
   if (inClose > 0.9 && f < 27 && !Q.has('sharp')) { if (++slow >= 4) { if (scaleDown > 0.55) setScale(scaleDown * 0.8); else if (!LITE && f < 18 && !lightened) { lightened = true; try { localStorage.setItem('tabletop-pacific-light', '1'); hint('This picture is heavy for this computer. It will load a lighter one next time'); setTimeout(() => hint(''), 7000); } catch (e) {} } slow = 0; } } else slow = Math.max(0, slow - 1); }
 // an attack on one of our forces or bases, or by one of our strikes, is beginning: slow the clock enough to see it, and offer to go there
 function offerWatch(s, p) {
-  const B = s.battle.base && E.BASE[s.target.slice(5)], G = B || [...US, ...JP].find(x => x.id === s.battle.key), ours = s.side === 'us'; if (!G || (!ours && !B && !US.includes(G))) return; slowTo(X10);
+  const B = s.battle.base && E.BASE[s.target.slice(5)], G = B || [...US, ...JP].find(x => x.id === s.battle.key), ours = s.side === 'us'; if (!G || (!ours && !B && !US.includes(G))) return; slowTo(X10); if (B) soon(B.id, true);
   const home = ours ? US.find(u => u.id === s.home) : B ? { id: B.id } : G, n = Math.round((p.els.reduce((a, e) => a + e.n, 0) + p.esc) / 5) * 5, two = s.battle.passes.indexOf(p) > 0;
   battle(s.id, { id: (ours ? 'b:' : 'a:') + (home?.id || s.fromBase || s.id), k: home?.cmdr || 'staff', text: B ? (ours ? `${two ? 'second group' : 'strike'} going in over ${B.short}${n && !two ? `, ${n} planes` : ''}` : two ? `second group coming in at ${B.short}` : `${B.short} under attack${n ? ` by ${n} planes` : ''}`) : ours ? (two ? 'second group going in' : `strike going in${n ? `, ${n} planes` : ''}`) : two ? 'second group coming in' : `under attack${n ? ` by ${n} planes` : ''}`,
     watch: () => { if (B) goBase(B.id); else if (ours) ride(s.id, true); else if (!attack(G.id)) goForce(G.id); }, seen: () => { const l = lookingAt(); return !!l && inClose > 0.5 && (l.id === s.id || l.id === G.id); } });

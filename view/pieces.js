@@ -139,6 +139,12 @@ const labelsEl = $('#labels');
 let pressed = null, letGo = 0; const held = l => l === pressed;
 labelsEl.addEventListener('pointerdown', e => { clearTimeout(letGo); pressed = e.target.closest('.lbl'); }, true);
 for (const ev of ['pointerup', 'pointercancel', 'blur']) addEventListener(ev, () => { clearTimeout(letGo); letGo = setTimeout(() => { pressed = null; }, 120); }, true);
+/* two clicks near one place on a force's counter: come down on her. One rule, asked before anything else, since the first click opens her card and the second may land on that, on one of its keys or, on a phone, on the chart */
+let first = null;
+/** was that the second of two? Then away we go (the chart asks too: it hears a finger, not a click, view/frame.js) */
+export function second(e) { const n = e.timeStamp /* when he clicked, not when a slow frame let us know */, f = first; first = null; if (!f || n - f.t > 450 || Math.hypot(e.clientX - f.x, e.clientY - f.y) > 30) return false; uVis[f.id]?.lbl.classList.remove('open'); S.goClose?.(f.id); return true; }
+addEventListener('click', e => { if (second(e)) { e.stopPropagation(); e.preventDefault(); return; }
+  const l = e.target.closest?.('.lbl.us'), u = l && !e.target.closest('.more') && US.find(u => uVis[u.id]?.lbl === l); if (u) first = { id: u.id, x: e.clientX, y: e.clientY, t: e.timeStamp }; }, true);
 /** write a label's contents: only when they changed, and never under the finger */
 function write(l, html) { if (l.html === html || held(l)) return; l.innerHTML = l.html = html; }
 function makeLabel(cls, html, onTap) { const d = document.createElement('div'); d.className = 'lbl ' + cls; d.innerHTML = html; labelsEl.appendChild(d); let at = -1e9; if (!onTap) d.style.pointerEvents = 'none'; /* only to be read: a click goes to what is under it */ else d.addEventListener('click', e => { e.stopPropagation(); const n = performance.now(), two = e.detail > 1 || n - at < 420; at = two ? -1e9 : n; onTap(e, two); }); return d; } // two: the second tap of a double, on a phone too
@@ -200,12 +206,12 @@ function baseTap(b) {
   const o = bVis[b.id]; const open = !o.lbl.classList.contains('open');
   for (const l of labelsEl.querySelectorAll('.lbl.open')) l.classList.remove('open');
   if (!open) return;
-  o.err = ''; o.lbl.classList.add('open'); S.onBase?.(b);
+  o.err = ''; o.lbl.classList.add('open'); S.onBase?.(b); S.soon?.(b.id);
 }
 // US units
 async function addUSVisual(u) {
   const g = await makeTFBlock(u); for (const ch of g.children) ch.visible = false; // the counter on the chart is the label
-  uVis[u.id] = { g, lbl: makeLabel('us', '', (e, two) => { if (e.target.closest('.more')) return; if (two) S.goClose?.(u.id); else selectUnit(u.id, true); }),
+  uVis[u.id] = { g, lbl: makeLabel('us', '', e => { if (!e.target.closest('.more')) selectUnit(u.id, true); }),
     path: lineObj(0x9cc3e6, true, 0.85), ring: lineObj(0xcfe2f2, true, 0.7), flag: reticle(0xf3e3b5), objLbl: makeLabel('place', '') };
 }
 for (const u of US) await addUSVisual(u);
@@ -222,7 +228,7 @@ async function addContactVisual(c) {
   v.disc.renderOrder = 3; scene.add(v.disc);
   v.ringL = lineObj(0xe07a6e, true, 0.75);
   v.g = await makeBlock('?', 0x9e2b21, false); for (const ch of v.g.children) ch.visible = false;
-  v.lbl = makeLabel('c', '', e => { if (!e.target.closest('.more')) v.lbl.classList.toggle('open'); });
+  v.lbl = makeLabel('c', '', e => { if (!e.target.closest('.more') && v.lbl.classList.toggle('open')) S.layCard?.(v.lbl); });
 }
 function removeContactVisual(c) { const v = cVis[c.id]; if (!v) return; for (const k of ['g', 'disc', 'ringL']) if (v[k]) v[k].removeFromParent(); if (v.lbl) v.lbl.remove(); delete cVis[c.id]; }
 const _attackPos = new THREE.Vector3();
@@ -244,7 +250,7 @@ function removeStrikeVisual(s) { const v = sVis[s.id]; if (!v) return; if (v.pg)
 /* ---------------- selection & counters ---------------- */
 function selectUnit(id, toggle) {
   const u = US.find(x => x.id === id);
-  if (toggle) { const l = uVis[u.id].lbl; for (const o of labelsEl.querySelectorAll('.lbl.open')) if (o !== l) o.classList.remove('open'); l.classList.toggle('open'); } S.selected = id; // one detail card open at a time
+  if (toggle) { const l = uVis[u.id].lbl; for (const o of labelsEl.querySelectorAll('.lbl.open')) if (o !== l) o.classList.remove('open'); if (l.classList.toggle('open')) { S.layCard?.(l); if (u.inPort) S.soon?.(u.inPort); } /* in its place from the first moment */ } S.selected = id; // one detail card open at a time
   for (const x of US) uVis[x.id]?.lbl.classList.toggle('sel', x.id === id); S.onSelect?.(id);
 }
 // the enemy's searches as a status note (a message only the first time in a sortie)

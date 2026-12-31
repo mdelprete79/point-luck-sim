@@ -9,9 +9,9 @@ import { T, US, JP, BASE, BASES, PLACES, ALLPLACES, CMDRS, HOME, contacts, strik
 import { gdist, gbear, gdest, COMPASS, compass } from '../sim/geo.js';
 import { $, S } from './state.js';
 import { glog } from './log.js';
-import { setSpeed, slowTo } from './clock.js';
+import { setSpeed, slowTo, brake } from './clock.js';
 import { signal, cardOf, dropSignal, clearSignals, dismiss, inBattle, headline, nameOf, answers } from './signals.js';
-import { M5 } from './state.js';
+import { M5, X10 } from './state.js';
 import { labelsEl, selectUnit, shipsTxt, shadowNote, hasVis, isEscort } from '../view/pieces.js';
 import { opens, closeOpen } from './open.js';
 import './bases.js';
@@ -143,7 +143,7 @@ function call(m, short, o = {}) {
   else if (/^In reserve:/.test(short || '')) signal({ id: 'reserve', k: m.k, text: short.replace(/^In reserve/, 'Ready to send'), told: true, read: () => read(m) }); // an arrival (forcesTick in the engine): to be read, no more
   else if (o.reply) signal({ id: o.reply, k: m.k, text: short || headline(m.text, 240), read: () => read(m) });
   else if (o.vital || !inBattle(m.k)) { // what he said in the last half hour stays above the new line: three reports in the same minute are all on the card
-    const id = 'say:' + m.k, was = cardOf(id)?.all || [], t = short || headline(m.text), all = [...was.filter(x => x.t !== t && T - x.at <= 30), { t, at: T, m }].slice(-3); signal({ id, k: m.k, text: all[0].t, more: all.slice(1).map(x => x.t), all, read: () => all.forEach(x => read(x.m)) }); }
+    const id = 'say:' + m.k, was = cardOf(id)?.all || [], t = short || headline(m.text), all = [...was.filter(x => x.t !== t && T - x.at <= 30), { t, at: T, m, l: o.launch }].slice(-3), l = all.map(x => x.l).findLast(l => l && T < l.till); signal({ id, k: m.k, ...(l ? { watch: () => S.goShip?.(l.id, l.ship, 62), over: () => T >= l.till || S.watching?.(l.id) } : {}), text: all[0].t, more: all.slice(1).map(x => x.t), all, read: () => all.forEach(x => read(x.m)) }); }
 }
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (S.placing) { placing(false); syncComposer(); } else if ($('#pick').childElementCount) pickOff(); else if (!closeOpen().length) dismiss(); }); // with nothing of his open, he leaves the building; after that the newest card of news goes
 // a message rewritten in place: a running report gets a new line, and a card like a new message; a proposal gets its outcome (quietly)
@@ -155,14 +155,14 @@ function updateMsg(m, text, o = {}) {
   if (m.answered) { dropSignal(idOf(m)); goOn(m); }
   if (o.move) { m.unread = !hears(m.k); if (!o.quiet) call(m, o.short, o); }
   renderMsgs(); refreshUnread();
-  if (o.urgent) slowTo(M5);
+  if (o.launch) brake(X10); else if (o.urgent) slowTo(M5);
 }
 /** o: { short: the line for the card, quiet: to the radio only } */
 function report(k, text, chips, urgent, noPause, o = {}) {
   if (o.short) o = { ...o, short: plain(o.short) }; if (chips) for (const c of chips) c.label = plain(c.label);
   const msg = post(k, 'them', text, chips);
   msg.rep = true; brief(msg, o.short); if (!o.quiet) call(msg, o.short, { ...o, urgent });
-  if (chips && !noPause) { msg.held = S.speedIdx; setSpeed(0); } else if (urgent) slowTo(M5);
+  if (chips && !noPause) { msg.held = S.speedIdx; setSpeed(0); } else if (o.launch) brake(X10); /* our planes are starting: slow enough to go and watch */ else if (urgent) slowTo(M5);
   return msg;
 }
 /* ---------------- who an order is for: @TF 11, @Halsey, @staff ---------------- */

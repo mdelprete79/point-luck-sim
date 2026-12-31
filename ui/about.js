@@ -1,6 +1,7 @@
 // Point Luck: the card behind the date: who made what this is built from, where the code is (the license asks for that link wherever the game runs), and the commanders' chat (ui/ownkey.js).
 import { opens } from './open.js';
 import { hasKey, kept, forgetKey, useKey } from './ownkey.js';
+import { logText } from './log.js';
 
 export const SOURCE = 'https://github.com/mdelprete79/point-luck-sim'; // a changed copy that runs somewhere else must link to its own code here
 const card = document.createElement('aside'); card.id = 'about'; card.hidden = true; card.setAttribute('aria-label', 'About Point Luck'); document.body.append(card);
@@ -29,9 +30,21 @@ const chat = (say = '') => head('Commanders’ chat', hasKey() ? 'Using your Cla
   <p class="no" role="status">${say}</p>
   <p>Anthropic bills you, by our estimate 2 to 6 cents a message. ${link('https://platform.claude.com/settings/keys', 'Get a key')} just for this game, and set a spending limit. It is sent only to Anthropic, but any page that holds a key can use it: paste one only into a copy of the game you trust.</p>`);
 
-/** what: 'credits' or 'chat' */
-export function openAbout(what) { card.innerHTML = what === 'chat' ? chat() : credits(); card.hidden = false; card.scrollTop = 0; }
+/* a tester's play log: one text file (what he wrote, the log, the saved game, so that the very moment can be loaded). The page only hands it over; he sends it to whom he likes. A phone gets its share sheet, which can keep or send a file; a computer saves it */
+const PHONE = matchMedia('(pointer: coarse)').matches; let saved = () => null; /** the game as it stands now */ export const onSave = f => { saved = f; };
+const log = () => head('Export play log', 'One file, to go with a bug report') + `
+  <form class="lg"><label for="lgsay">What happened? (optional)</label><textarea id="lgsay" rows="3" placeholder="The bombers never took off…"></textarea><button class="key navy">Export</button></form>
+  <p class="no" role="status"></p>
+  <p>In the file: your orders and messages, your campaign so far, how fast the game ran, and your browser’s type. The game does not send it anywhere.</p>`;
+async function exportLog(say) {
+  const G = saved(), name = `point-luck-log-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.txt`, text = [`Point Luck play log, ${new Date().toISOString()}`, 'What happened: ' + (say || '(nothing written)'), '== log', logText(), '== saved game', G ? JSON.stringify(G) : 'none'].join('\n'), file = new File([text], name, { type: 'text/plain' }), no = card.querySelector('.no');
+  if (PHONE && navigator.canShare?.({ files: [file] })) try { await navigator.share({ files: [file] }); no.textContent = 'Done.'; return; } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'), url = URL.createObjectURL(file); Object.assign(a, { href: url, download: name }).click(); setTimeout(() => URL.revokeObjectURL(url), 60000); no.textContent = `Saved in your downloads as ${name}`;
+}
+
+/** what: 'credits', 'chat' or 'log' */
+export function openAbout(what) { card.innerHTML = what === 'chat' ? chat() : what === 'log' ? log() : credits(); card.hidden = false; card.scrollTop = 0; }
 card.addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'shut') shut(); if (d === 'forget') { forgetKey(); changed(); openAbout('chat'); } });
-card.addEventListener('submit', async e => { e.preventDefault(); const f = e.target, no = card.querySelector('.no'), b = f.querySelector('button'); b.disabled = true; no.textContent = 'Checking…';
+card.addEventListener('submit', async e => { e.preventDefault(); const f = e.target; if (f.matches('.lg')) return exportLog(f.querySelector('textarea').value.trim()); const no = card.querySelector('.no'), b = f.querySelector('button'); b.disabled = true; no.textContent = 'Checking…';
   const bad = await useKey(f.querySelector('#ownkey').value, f.querySelector('[type=checkbox]').checked); if (!bad) changed(); if (card.hidden) return; if (bad) { b.disabled = false; no.textContent = bad; } else openAbout('chat'); });
 card.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); }); // the chart's keys rest while he types

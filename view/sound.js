@@ -4,7 +4,7 @@
 // second on the game's clock), quieter and duller with distance; there are only so many voices, and the faintest give way. Battle and engines are
 // heard at 1x and 10x, near the sea only; paused, all of it is still; over the chart, and for messages, there is no sound at all (the owner's wish).
 // Browsers allow no sound before the first tap or key. Where there is no audio at all every function here does nothing.
-import { $, Q, S, LITE } from '../ui/state.js';
+import { $, Q, S, LITE, land } from '../ui/state.js';
 import { TONES, SR, piece } from './tones.js';
 
 const KEY = 'tabletop-pacific-sound', AC = window.AudioContext || window.webkitAudioContext, VOL = 0.75, VOICES = LITE ? 9 : 13, ENG = LITE ? 2 : 3, C = 34.3; // C: how far sound goes in a second (10 m)
@@ -69,7 +69,7 @@ function step(dt) {
 
 /* ---------------- starting, stopping, the button ---------------- */
 /** the recordings are fetched after the first tap, and unpacked one at a time between frames */
-async function build() { try { const [list, bytes] = await Promise.all([fetch('view/sounds.json').then(r => r.json()), fetch('view/sounds.bin').then(r => r.arrayBuffer())]); for (const k in TONES) { const B = []; for (const c of list[k]) { const b = ctx.createBuffer(1, c[1], SR); b.getChannelData(0).set(piece(bytes, c)); B.push(b); await new Promise(r => setTimeout(r, 12)); } bank[k] = B; } } catch (e) { console.error(e); } }
+async function build() { try { await Promise.race([land.first, new Promise(r => setTimeout(r, 20000))]); /* the pictures of the land first: on a slow line the two held each other up */ const [list, bytes] = await Promise.all([fetch('view/sounds.json').then(r => r.json()), fetch('view/sounds.bin').then(r => r.arrayBuffer())]); for (const k in TONES) { const B = []; for (const c of list[k]) { const b = ctx.createBuffer(1, c[1], SR); b.getChannelData(0).set(piece(bytes, c)); B.push(b); await new Promise(r => setTimeout(r, 12)); } bank[k] = B; } } catch (e) { console.error(e); } }
 const wake = () => { if (!can || !on || document.hidden) return; try { if (!ctx) { ctx = new AC({ latencyHint: 'interactive' }); try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {} /* an iPhone: beside his own music, and silent when the telephone is */ mix = new Mix(); build(); } if (ctx.state !== 'running') ctx.resume()?.catch?.(() => {}); } catch (e) { mix = null; } };
 if (can) { for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => { if (!ctx || ctx.state !== 'running') wake(); }, { capture: true, passive: true });
   const back = () => { away = document.hidden; if (!ctx) return; if (away) ctx.suspend()?.catch?.(() => {}); else wake(); }; document.addEventListener('visibilitychange', back); addEventListener('pageshow', back); }

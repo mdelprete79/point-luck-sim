@@ -22,7 +22,7 @@ export const answers = L => 'ans ' + (L.some(a => a.sub) || L.some(a => a.label.
 function drop(id) { const c = cards.get(id); if (!c) return; c.el.remove(); cards.delete(id); }
 /** he waved it away: read, and gone */
 function wave(id) { const o = cards.get(id)?.o; if (!o) return; o.read?.(); o.away?.(); drop(id); }
-/** put up a card, or rewrite it: { id, k: sender, text: words, or [words, go] parts (a ship he can go to), big: the text is the verdict of a battle, more: [lines], ships: [{ name, state, kind, foe, sunk, go }], sum: a line under them, watch: fn, asks: [{ label, sub }], answer: fn(label), stay: it never goes by itself, live: a battle going on, told: a tap only puts it away,
+/** put up a card, or rewrite it: { id, k: sender, text: words, or [words, go] parts (a ship he can go to), big: the text is the verdict of a battle, more: [lines], ships: [{ name, state, kind, foe, sunk, go }], sum: a line under them, watch: fn, over: fn, nothing left to watch, asks: [{ label, sub }], answer: fn(label), stay: it never goes by itself, live: a battle going on, told: a tap only puts it away,
     result: what it came to, busy: he is thinking, read: fn, he has seen it, away: fn, he waved it away } */
 function signal(o) {
   let c = cards.get(o.id);
@@ -42,7 +42,7 @@ function signal(o) {
 const MOUSE = matchMedia('(hover: hover)'); let last = performance.now(), finger = null, swiped = 0;
 setInterval(() => {
   const now = performance.now(), dt = Math.min(1000, now - last); last = now; if (document.hidden) return; const still = finger || MOUSE.matches && box.querySelector('.s:hover');
-  for (const [id, c] of cards) { if (c.o.stay) continue; if (still || c.o.k === S.writing) { if (c.left < 1500) c.left = 1500; } else c.left -= dt; if (c.left <= 0) drop(id); else c.el.classList.toggle('out', c.left < 400); }
+  for (const [id, c] of cards) { if (c.o.stay || c.o.over) continue; /* a launch: as long as there is something to watch */ if (still || c.o.k === S.writing) { if (c.left < 1500) c.left = 1500; } else c.left -= dt; if (c.left <= 0) drop(id); else c.el.classList.toggle('out', c.left < 400); }
 }, 200);
 /* a swipe: the card goes sideways with the finger, and away if it was pushed far or flicked; else it springs back. Up or down is the map's (view/frame.js reads S.swipe). Nothing is refused: on an
    iPhone that hands the gesture to the app. A question only gives a little: it wants an answer */
@@ -93,6 +93,6 @@ function verdict(f) {
 }
 const inBattle = k => [...fights.values()].some(f => f.on.size && f.k === k); // his card is up: what he says meanwhile goes to the radio only
 /** once a second or so: the Watch button goes when he is there already; a card whose strike never reported back is let go */
-function tidy() { for (const [id, f] of fights) if (f.on.size) { const c = cards.get(id), w = c?.el.querySelector('.w'); if (w && f.seen?.() || c && !w && !f.seen?.() && f.watch && !f.shut) show(id); if (T - f.t > 240) { f.on.clear(); show(id); } } else if (T - f.t > 360) { drop(id); fights.delete(id); } }
+function tidy() { for (const c of cards.values()) if (c.o.over?.()) { c.el.querySelector('.w')?.remove(); c.o.over = c.o.watch = null; } for (const [id, f] of fights) if (f.on.size) { const c = cards.get(id), w = c?.el.querySelector('.w'); if (w && f.seen?.() || c && !w && !f.seen?.() && f.watch && !f.shut) show(id); if (T - f.t > 240) { f.on.clear(); show(id); } } else if (T - f.t > 360) { drop(id); fights.delete(id); } }
 const cardOf = id => cards.get(id)?.o; // what a card says now, if it is up
 export { signal, cardOf, drop as dropSignal, clear as clearSignals, dismiss, battle, shipHit, battleOver, inBattle, tidy };

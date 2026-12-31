@@ -7,7 +7,7 @@ import { T, US, JP, BASE, BASES, CMDRS, contacts, strikes, news, priorities, whe
 import { gdist } from './sim/geo.js';
 import { Q, $, S, WOUNDED, SAVE_KEY } from './ui/state.js';
 import { SAVED, REPLAY } from './ui/boot.js';
-import { glog, logState, flushLog } from './ui/log.js';
+import { glog, logState, flushLog, dropKept } from './ui/log.js';
 import { camera, controls, toW, flyTo } from './view/chart.js';
 import { uVis, air, addUSVisual, addContactVisual, removeContactVisual, addStrikeVisual, removeStrikeVisual, paintBase } from './view/pieces.js';
 import { fleetObjs, partFleet } from './view/fleet.js';
@@ -15,19 +15,24 @@ import { closeInfo, focusOf } from './view/close.js';
 import { step, setSpeed } from './ui/clock.js';
 import { hint, threads, saveThreads, loadThreads, address, setPanel, post, report, showThread, updateMsg, drafts, syncComposer, brain, brainCtx } from './ui/chat.js';
 import { shipHit, battleOver } from './ui/signals.js';
-import { openAbout } from './ui/about.js';
+import { openAbout, onSave } from './ui/about.js';
 import { offerWatch, frame } from './view/frame.js';
+import { soon } from './view/terrain.js';
 import { ride, lookingAt, where, go, attack, pickAt, shipOnScreen, goForce } from './view/look.js';
 import { openTitle, straightIn } from './ui/title.js';
 
 /* ---------------- saving: the engine's state plus the page's threads and selection ---------------- */
 let noSave = Q.has("scenario") || WOUNDED || !!REPLAY; // a test scenario never overwrites the saved game
-function saveGame() {
-  if (noSave) return false; const sim = E.save(); if (!sim) return false;
+function snapshot() {
+  const sim = E.save(); if (!sim) return null;
   const asked = new Set(sim.proposals.map(p => p.text)); // open proposals are posted again, with their chips, when the game is loaded
-  const st = { ...sim, selected: S.selected, openThread: S.openThread, threads: saveThreads(m => m.chips && !m.answered && asked.has(m.text)) };
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(st)); return true; } catch (e) { return false; }
+  return { ...sim, selected: S.selected, openThread: S.openThread, threads: saveThreads(m => m.chips && !m.answered && asked.has(m.text)) };
 }
+function saveGame() {
+  if (noSave) return false; const st = snapshot(); if (!st) return false; const put = () => localStorage.setItem(SAVE_KEY, JSON.stringify(st));
+  try { put(); return true; } catch (e) { if (dropKept()) try { put(); return true; } catch (e) {} return false; } // no room: the play log goes before the campaign
+}
+onSave(snapshot);
 
 /* our launches, to be watched again (the owner's wish: the same take-offs exactly, for a film): the last three are kept as they stood when the order was given. The seed alone will not do it: the engine steps with the picture, so another frame rate is another war within hours */
 const LAUNCHES = SAVE_KEY + '-launches', launches = () => { try { return JSON.parse(localStorage.getItem(LAUNCHES)) || []; } catch (e) { return []; } };
@@ -47,7 +52,7 @@ E.setHooks({
   log: (k, data) => glog(k, data),
   autosave: () => saveGame(),
   onDay: () => logState(),
-  onOrderChanged: u => { if (S.openThread === u.cmdr) syncComposer(); },
+  onOrderChanged: u => { if (u.order?.posture === 'raid' && u.order.raidBase) soon(u.order.raidBase); if (S.openThread === u.cmdr) syncComposer(); },
   onCommanderAdded: id => { if (!threads[id]) threads[id] = { msgs: [] }; },
   onCommandChanged: (u, was, now) => { if (S.openThread === was) address(now); }, // what the old admiral said stays in the log
   onParted: (from, to, picks) => partFleet(from, to, picks),
@@ -62,7 +67,7 @@ E.setHooks({
   },
   onContact: c => { addContactVisual(c); },
   onContactRemoved: c => removeContactVisual(c),
-  onStrikeLaunched: s => { addStrikeVisual(s); keepLaunch(s); },
+  onStrikeLaunched: s => { addStrikeVisual(s); keepLaunch(s); if (s.side === 'us' && s.phase === 'out' && s.target?.startsWith('base:')) soon(s.target.slice(5), true); },
   onStrikeEnded: s => removeStrikeVisual(s),
   onBaseOwnerChanged: b => paintBase(b),
   onAttackEnd: (s, b, short, res) => { if (!Q.has('sim')) battleOver(s, short, res); },
@@ -101,7 +106,7 @@ async function loadScenario(sc) {
   catch (e) { report('staff', `Could not load ${sc.label}.`, null, false, true); }
 }
 $('#date').onclick = () => { if (REPLAY) return report('staff', `A launch played again: ${REPLAY.label}. Your campaign is as you left it.`, [{ label: 'Play it again', act: () => replay(REPLAY.at) }, { label: 'Back to my campaign', act: () => { straightIn(); location.reload(); } }, { label: 'Stay here', act: () => {} }]);
-  report('staff', 'What would you like to do? Starting over, or loading a battle, ends the campaign you are playing.', [{ label: 'Start over', act: () => { straightIn(); startOver(); } }, ...SCENARIOS.map(sc => ({ label: sc.label, act: () => { loadScenario(sc); return 'Loading…'; } })), ...launches().reverse().map(q => ({ label: `Watch launch: ${q.label}`, act: () => { replay(q.at); return 'Loading…'; } })), { label: 'Credits and source code', act: () => openAbout('credits') }, ...(window.claude ? [] : [{ label: 'Commanders’ chat', act: () => openAbout('chat') }]), { label: 'Keep playing', act: () => {} }]); };
+  report('staff', 'What would you like to do? Starting over, or loading a battle, ends the campaign you are playing.', [{ label: 'Start over', act: () => { straightIn(); startOver(); } }, ...SCENARIOS.map(sc => ({ label: sc.label, act: () => { loadScenario(sc); return 'Loading…'; } })), ...launches().reverse().map(q => ({ label: `Watch launch: ${q.label}`, act: () => { replay(q.at); return 'Loading…'; } })), { label: 'Credits and source code', act: () => openAbout('credits') }, ...(window.claude ? [] : [{ label: 'Commanders’ chat', act: () => openAbout('chat') }, { label: 'Export play log', act: () => openAbout('log') }]), { label: 'Keep playing', act: () => {} }]); };
 addEventListener('pagehide', () => saveGame());
 setInterval(() => { if (S.rate && !document.hidden) saveGame(); }, 30000); // a page the phone closes without a word loses half a minute, not half a day of the war
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
@@ -121,4 +126,5 @@ window.__g.look = (lat, lon, d) => { const p = toW(lat, lon); const off = camera
 window.__g.three = { camera, controls }; // test hook
 window.__g.cam = (lat, lon, d) => { const p = toW(lat, lon); const off = camera.position.clone().sub(controls.target).setLength(d); controls.target.copy(p); camera.position.copy(p).add(off); controls.update(); return window.__g.view(); };
 window.__ready = true;
+{ const n = {}; for (const u of US) if (u.inPort) n[u.inPort] = (n[u.inPort] || 0) + (u.id === S.selected ? 1.5 : 1); const home = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; if (home) soon(home, true); } // where most of his ships lie is where he looks first (view/terrain.js): got ready while the title is up
 requestAnimationFrame(frame);
