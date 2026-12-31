@@ -6,11 +6,18 @@
 
 You are Admiral Nimitz at Pearl Harbor, from January to December 1942. You tell your admirals where to go and what for; they fight their own battles. The board is one 3D chart of the Pacific that zooms from the whole theater down to a single plane on a single deck. Point Luck was the spot northeast of Midway where Nimitz sent his carriers to wait in June 1942.
 
-**[Play it in your browser](https://mdelprete79.github.io/point-luck-sim/)**. It is free, there is nothing to install and no account, and your campaign is saved in your browser.
+**[Play it in your browser](https://mdelprete79.github.io/point-luck-sim/play/)**. It is free, there is nothing to install and no account, and your campaign is saved in your browser.
 
 - **Your admirals and the Japanese both decide for themselves**, from what they know, not from what is true. Scouts miss things. No two campaigns run the same.
 - **Ships, planes and bases are modeled from period sources**: Navy plans, recognition manuals, surveys and photographs, listed in [docs/SOURCES.md](docs/SOURCES.md). What is inferred is marked so.
 - **Real ground**: 96 areas of islands and coast from satellite heights and pictures.
+
+## See it move
+| [![Into Pearl Harbor](site/media/model-railroad.jpg)](https://mdelprete79.github.io/point-luck-sim/#model-railroad) | [![A strike takes off](site/media/launch.jpg)](https://mdelprete79.github.io/point-luck-sim/#launch) | [![Dive bombers over Akagi](site/media/attack.jpg)](https://mdelprete79.github.io/point-luck-sim/#attack) |
+|---|---|---|
+| From the whole ocean to one pier | A strike takes off | Dive bombers over Akagi |
+
+Each picture opens its film on the website, which says what was staged for it.
 
 ## Talking to your admirals
 Type orders as you would say them: "raid Wake, then return to Pearl", "patrol 70 miles SE of Midway". The game reads plain orders by itself, one at a time.

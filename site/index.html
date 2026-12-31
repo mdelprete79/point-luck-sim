@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Point Luck: The Pacific War, 1942</title>
+<meta name="description" content="A free WWII strategy game in your browser. You are Admiral Nimitz at Pearl Harbor, January to December 1942.">
+<meta property="og:title" content="Point Luck: The Pacific War, 1942">
+<meta property="og:description" content="A free WWII strategy game in your browser. You are Admiral Nimitz at Pearl Harbor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mdelprete79.github.io/point-luck-sim/">
+<meta property="og:image" content="https://mdelprete79.github.io/point-luck-sim/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* The way in to the game, one page. Its colours are those of the title picture (dusk, sun, deep water) and of the game's own cards. The game itself is one click behind, in play/ */
+:root{color-scheme:dark;--sea:#15161f;--deep:#0e0f17;--dusk:#3a2734;--ink:#fbf1e2;--soft:#cfc0b6;--sun:#f3b765;--navy:#34526a;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+img,video{display:block;width:100%;height:auto}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+nav{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:flex-end;gap:26px;padding:12px max(5vw,18px)}
+nav a{padding:10px 0;font-weight:500;font-size:16px;text-decoration:none;text-shadow:0 1px 10px #0008}nav a:hover{text-decoration:underline}
+.top{position:relative;min-height:min(100svh,980px);display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;background:var(--dusk) url(title.webp) 50% 60%/cover;padding:clamp(76px,12svh,130px) 18px clamp(34px,7svh,70px)}
+.top::after{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(#15161f00,#15161fb8 45%,var(--sea))}
+.top>*{position:relative;z-index:1}
+h1{margin:0;font:italic 600 clamp(60px,12vw,150px)/.95 var(--serif);letter-spacing:-.015em;text-shadow:0 2px 30px #1e0a1473}
+h1+p{margin:12px 0 0;font-size:clamp(18px,2vw,23px);font-weight:500;text-shadow:0 1px 12px #1e0a1499}
+.go{grid-row:3;max-width:620px}
+.go p{margin:0 0 20px;font-size:clamp(18px,1.7vw,21px);line-height:1.45;text-wrap:balance}
+.play{display:inline-block;padding:15px 44px 16px;border-radius:8px;background:var(--sun);color:#24160c;font-weight:600;font-size:20px;line-height:1.2;text-decoration:none}.play:hover{background:#ffcb80}
+.go small,.end small{display:block;margin-top:14px;font-size:15px;color:var(--soft)}
+h2{margin:0;font:600 clamp(32px,4.4vw,52px)/1.06 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+h3{margin:0 0 6px;font:600 23px/1.2 var(--serif)}
+p{max-width:64ch}
+.scenes{padding-block:clamp(20px,4vw,50px) 0;display:grid;gap:clamp(48px,7vw,100px)}
+figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+figure :is(img,video){border-radius:10px;aspect-ratio:16/9;object-fit:cover;background:#000}figure small{display:block;margin-top:8px;font-size:15px;color:#a3958d}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(20px,3vw,40px)}.pair figure{align-content:start;gap:16px}.pair figcaption{grid-template-columns:minmax(0,1fr)}
+figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;align-items:start}figcaption p{margin:4px 0 0;color:var(--soft)}
+.how{margin-top:clamp(60px,9vw,120px);background:#f3ead8;color:#2a2119;padding-block:clamp(48px,7vw,96px)}
+.how ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px}.how li p{margin:0;color:#574735}
+.how q{quotes:none;font-weight:600;color:#2a2119}
+.made{padding-block:clamp(56px,8vw,110px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:34px 64px}
+.made p{color:var(--soft)}.made p a{color:var(--ink)}.made div>:last-child{margin-bottom:0}
+.links{list-style:none;margin:0;padding:0;align-self:end;border-top:1px solid #ffffff2e}.links a{display:block;padding:15px 0;border-bottom:1px solid #ffffff2e;text-decoration:none;font-weight:600;font-size:18px}.links a span{display:block;font-weight:400;font-size:15px;color:var(--soft)}.links a:hover{color:var(--sun)}
+.end{background:var(--deep);padding-block:44px;font-size:15px;color:var(--soft)}.end .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}.end p{margin:0;max-width:72ch}
+@media(max-width:760px){figcaption,.made,.how ul,.pair{grid-template-columns:minmax(0,1fr)}.how ul{gap:26px}nav{gap:20px;justify-content:center}}
+@media(max-aspect-ratio:3/4){.top{background-image:url(title_p.webp);background-position:50% 40%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><a href="#how">How it plays</a><a href="#build">Help build it</a><a href="https://github.com/mdelprete79/point-luck-sim">Source code</a></nav>
+<header class="top">
+  <div><h1>Point Luck</h1><p>The Pacific War, 1942</p></div>
+  <div class="go">
+    <p>You are Admiral Nimitz at Pearl Harbor. You tell your admirals where to go and what for. They fight their own battles.</p>
+    <a class="play" href="play/">Play</a>
+    <small>Free in your browser. Nothing to install, no account.</small>
+  </div>
+</header>
+<main>
+<section class="scenes in">
+<figure id="model-railroad"><video controls playsinline preload="none" poster="media/model-railroad.jpg" width="1280" height="720" aria-label="From the whole ocean to one pier"><source src="media/model-railroad.mp4" type="video/mp4"></video><figcaption><h3>From the whole ocean to one pier</h3><p>Down into Pearl Harbor in January 1942, over Ford Island’s airfield and on to Lexington at her pier.<small>For the film we placed the Wildcat taxiing between the parked planes and the B-17 flying past.</small></p></figcaption></figure>
+<figure id="chart"><img src="media/chart.jpg" width="1600" height="900" loading="lazy" alt="Your carriers in blue, Japan’s bases in red, and the radio with every report and every order."><figcaption><h3>The war on one chart</h3><p>Your carriers in blue, Japan’s bases in red, and the radio with every report and every order.</p></figcaption></figure>
+<figure id="launch"><video controls playsinline preload="none" poster="media/launch.jpg" width="1280" height="720" aria-label="Watch any strike leave"><source src="media/launch.mp4" type="video/mp4"></video><figcaption><h3>Watch any strike leave</h3><p>Every plane starts from where it stood on deck, forms up overhead and flies the whole way.<small>Staged: Hornet stands in for Enterprise.</small></p></figcaption></figure>
+<figure id="attack"><video controls playsinline preload="none" poster="media/attack.jpg" width="1280" height="720" aria-label="And see it arrive"><source src="media/attack.mp4" type="video/mp4"></video><figcaption><h3>And see it arrive</h3><p>Dauntless dive bombers go down on the Japanese carrier Akagi.<small>Staged: the battle is the game’s, not a real one. The opening dive has extra anti-aircraft fire and Akagi’s deck was kept clear.</small></p></figcaption></figure>
+<div class="pair">
+<figure id="torpedo-attack"><video controls playsinline preload="none" poster="media/torpedo-attack.jpg" width="1280" height="720" aria-label="Torpedoes at Coral Sea"><source src="media/torpedo-attack.mp4" type="video/mp4"></video><figcaption><h3>Torpedoes at Coral Sea</h3><p>Japanese Kates go for Lexington, May 8, 1942.<small>Staged for the film: the planes’ paths and the falling torpedo. The dive bombers are left out, and Lexington still has the 8-inch guns she gave up that March.</small></p></figcaption></figure>
+<figure id="kwajalein"><video controls playsinline preload="none" poster="media/kwajalein.jpg" width="1280" height="720" aria-label="A raid on Kwajalein"><source src="media/kwajalein.mp4" type="video/mp4"></video><figcaption><h3>A raid on Kwajalein</h3><p>American carrier planes bomb the Japanese airfield.<small>Staged for the film: the raid, the bomb’s fall and the single Dauntless at the end. One taxiing plane is hidden.</small></p></figcaption></figure>
+</div>
+<div class="pair">
+<figure id="deck"><img src="media/deck.jpg" width="1600" height="900" loading="lazy" alt="January 20, 1942"><figcaption><h3>Enterprise with a full deck</h3><p>January 20, 1942</p></figcaption></figure>
+<figure id="pearl"><img src="media/pearl.jpg" width="1600" height="900" loading="lazy" alt="January 9, 1942. Salvage has begun along Battleship Row."><figcaption><h3>Pearl Harbor</h3><p>January 9, 1942. Salvage has begun along Battleship Row.</p></figcaption></figure>
+<figure id="truk"><img src="media/truk.jpg" width="1600" height="900" loading="lazy" alt="January 9, 1942"><figcaption><h3>The seaplane base at Truk</h3><p>January 9, 1942</p></figcaption></figure>
+<figure id="akagi"><img src="media/akagi.jpg" width="1600" height="900" loading="lazy" alt="January 20, 1942, in a battle that only happened in the game."><figcaption><h3>Akagi on fire</h3><p>January 20, 1942, in a battle that only happened in the game.</p></figcaption></figure>
+</div>
+</section>
+<section class="how" id="how"><div class="in">
+  <h2>You give the orders. You don’t fly the planes.</h2>
+  <ul>
+    <li><h3>Say it in plain words</h3><p>Type <q>raid Wake, then return to Pearl</q> or <q>patrol 70 miles SE of Midway</q>. Your admiral answers and sails.</p></li>
+    <li><h3>Nobody sees everything</h3><p>Your admirals and the Japanese both decide from what they know, and scouts miss things. No two campaigns run the same.</p></li>
+    <li><h3>Hold the islands</h3><p>Troops, fighters and Seabees are few. Build up one great base or spread them thin, and see where Japan comes.</p></li>
+    <li><h3>A year in evenings</h3><p>January 1 to December 31, 1942, at your own pace. The war stops when you leave, and your browser keeps your place.</p></li>
+    <li><h3>At true scale</h3><p>The same chart runs from the whole ocean down to one plane on one deck, all on one clock.</p></li>
+    <li><h3>Talk to your admirals</h3><p>The game reads plain orders by itself. Bring your own Claude API key and they hold a real conversation.</p></li>
+  </ul>
+</div></section>
+<section class="made in" id="build">
+  <div>
+    <h2>Built from the plans, and open to yours</h2>
+    <p>Ships, planes and bases are modeled from Navy plans, recognition manuals, surveys and photographs, and 96 stretches of island and coast from satellite heights and pictures. <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/docs/SOURCES.md">Every source is listed</a>, and what we had to guess is marked as a guess.</p>
+    <p>If you know a ship, a plane or an island and see something wrong, say so. You don’t have to write code.</p>
+  </div>
+  <ul class="links">
+    <li><a href="https://github.com/mdelprete79/point-luck-sim/issues/new/choose">Tell us what’s wrong<span>A plan or a photograph is worth most of all</span></a></li>
+    <li><a href="https://github.com/mdelprete79/point-luck-sim/blob/main/CONTRIBUTING.md">Help build it<span>A first change to try, and a wanted list</span></a></li>
+    <li><a href="https://github.com/mdelprete79/point-luck-sim">Take the code<span>Free software: change it and pass it on</span></a></li>
+    <li><a href="mailto:mdelprete@gmail.com">Write to Mike<span>mdelprete@gmail.com</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="end"><div class="in"><p>By Mike DelPrete and contributors, under the <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/LICENSE">GNU AGPL, version 3</a>. Maps, sounds and textures by others keep their own terms: <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/CREDITS.md">credits</a>.</p><a class="play" href="play/">Play</a></div></footer>
+</body>
+</html>
