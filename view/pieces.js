@@ -185,7 +185,7 @@ function ashoreMore(b, a) {
 }
 /** a base's label: its name; with the bases shown (S.shields, ui/bases.js) our own are shields, coloured by how strong they are, bigger the more is there; out of Japan's reach they are plain dots, and Japan's are red ones. .open: its card is up */
 function drawBase(b) {
-  const o = bVis[b.id], a = o.ash, small = a && !a.fight ? `<small>&middot; ${dayOf(a.t)}</small>` : '', own = S.shields && friendly(b) && forces(b), f = own?.level != null && own, dot = S.shields && (b.owner === 'jp' || own && !f);
+  const o = bVis[b.id], a = o.ash, small = a && !a.fight ? `<small>&middot; ${dayOf(a.t)}</small>` : '', own = S.shields && friendly(b) && forces(b), f = own?.level != null && own, dot = !!(S.shields && (b.owner === 'jp' || own && !f)); /* never undefined: toggle() then flips the class at every call, and the ring of a fight flashed until the Bases key had been pressed once */
   o.lbl.classList.toggle('sh', !!f); o.lbl.classList.toggle('jd', dot); o.lbl.classList.toggle('own', dot && b.owner !== 'jp'); o.pin.visible = !f && !dot; if (f) o.lbl.style.setProperty('--big', o.bulk = +bulk(f).toFixed(2));
   const html = f ? `<div class="h" aria-label="${nick(b)}: ${LEVEL[f.level] || ''}">${a ? ring(a) : ''}${shield(f.level)}<span class="nm">${nick(b)}${small}</span></div>`
     : dot ? `<div class="h">${a ? ring(a) : ''}<i class="rd"></i><span class="nm">${nick(b)}${small}</span></div>` : `<div class="h">${a ? ring(a) : ''}<i class="dot"></i>${b.short}${small}</div>`;

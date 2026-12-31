@@ -3,7 +3,7 @@
    bar at its left: who is speaking is told by the colour of the name. A brass key means "this is on". Red is the enemy, and real damage or loss; what is only wrong with something of ours is orange. */
 :root{
   --card:#f3ead8;--paper:#f3ead8;--inset:#e9dcc2;--key:#fffaf0;--field:#fbf6ec;--ink:#2a2119;--ink2:#6a5842;--rule:#cdbd9c;--dark:rgba(16,22,26,.84);   /* card, a part set into it, a key, where one writes, ink, the second ink, rules, the dark chip of tips and hints */
-  --navy:#34526a;--brass:#c9a463;--alert:#b4530f;--red:#a8281f;            /* the one main key of a card; chosen, on; Watch, and a warning about something of ours; damage and loss */
+  --navy:#34526a;--brass:#c9a463;--alert:#b4530f;--red:#a8281f;            /* the one main key of a card; chosen, on; a warning about something of ours; damage and loss */
   --ours:#93b4d4;--ours-ink:#10223d;--us:#2f5f8c;--them:#7a5a1c;--me:#dfe6ea;  /* our counters; the names of our commanders, of everyone else; his own words */
   --foe:#e7c84a;--foe-ink:#3a1310;--dot:#b3261c;                          /* the enemy's counters, his bases */
   --weak:#e8792b;--thin:#f2cf4a;--strong:#46a86b;                         /* the shields, and nothing else. Never red: that is the enemy's */
@@ -90,8 +90,8 @@ body.placing .lbl{pointer-events:none!important}body.placing canvas{cursor:cross
 #sig{position:fixed;left:12px;top:76px;z-index:6;width:min(340px,calc(100vw - 24px));display:flex;flex-direction:column;gap:7px;pointer-events:none}
 .s{pointer-events:auto;cursor:pointer;border-radius:var(--r);background:var(--card);color:var(--ink);box-shadow:var(--shadow);font:14px/1.35 var(--sans);animation:lay .18s var(--lay);transition:opacity .4s;touch-action:pan-y}.s.out{opacity:0}.s.ask{order:-1}
 .s p{margin:0;display:flex;align-items:flex-start;gap:9px;min-height:44px;padding:0 12px}.s p b{margin-right:8px;white-space:nowrap;font:600 14px var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--them)}.s.us p b{color:var(--us)}.s .say{flex:1;min-width:0;padding:12.5px 0;line-height:19px}.s .to{cursor:pointer}
-.s .x{flex:none;width:44px;height:44px;margin-right:-12px;border:0;background:none;color:var(--ink2);font:400 20px var(--sans)}.s .w{flex:none;height:40px;margin-top:2px;margin-right:-10px;padding:0 14px;border:0;border-radius:var(--r);background:var(--alert);color:#fff;font:600 14px var(--sans);position:relative}.s .w::after{content:'';position:absolute;inset:-2px}.s .w+.x{margin-left:-2px}
-.s p.also,.s p.sum{display:block;min-height:0;padding:7px 12px}.s p.also{margin:0;border-top:1px dotted var(--rule)}.s p.sum{padding-top:0;padding-bottom:10px}
+.s .x{flex:none;width:44px;height:44px;margin-right:-12px;border:0;background:none;color:var(--ink2);font:400 20px var(--sans)}.s .w{flex:none;align-self:flex-start;height:28px;padding:0 10px;border:0;border-radius:var(--r);background:var(--navy);color:var(--paper);font:600 12px var(--sans);position:relative}.s .w::after{content:'';position:absolute;inset:-8px -6px}.s .w:active{filter:brightness(.88)}.s p:first-child .w{margin-top:8px}.s .w+.x{margin-left:-9px}
+.s p.also,.s p.sum{display:block;min-height:0;padding:7px 12px}.s p.also{display:flex;margin:0;border-top:1px dotted var(--rule)}.s p.sum{padding-top:0;padding-bottom:10px}
 .s .q{padding:0 12px 12px}
 .s.busy .say>span{color:var(--ink2)}.s.busy .say>span::after{content:'…';display:inline-block;overflow:hidden;vertical-align:bottom;width:0;animation:think 1.4s steps(4) infinite}@keyframes think{to{width:1.2em}}
 /* a battle that is over: the verdict, the counters of the ships hit, one line. Of several only the latest is unfolded */
@@ -187,3 +187,4 @@ body.placing .lbl{pointer-events:none!important}body.placing canvas{cursor:cross
 #about.menu{left:12px;transform:none;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 90px)}#about.menu .key{justify-content:flex-start;text-align:left;margin-top:6px;min-height:44px;height:auto;padding:8px 13px}@media (max-width:760px){#about.menu{left:8px}}
 #about .lg~.no{color:var(--ink2)}#about textarea{box-sizing:border-box;width:100%;margin-top:4px;padding:8px 10px;border:0;border-radius:var(--r);background:var(--field);box-shadow:var(--hair);color:var(--ink);font:16px/1.35 var(--sans);resize:vertical;-webkit-user-select:text;user-select:text}#about form>label{display:block;font-weight:600}#about #ownkey{box-sizing:border-box;width:100%;height:44px;margin-top:4px;padding:0 10px;border:0;border-radius:var(--r);background:var(--field);box-shadow:var(--hair);color:var(--ink);font:16px var(--sans);-webkit-user-select:text;user-select:text}#about form .ck{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:400}#about .ck input{width:18px;height:18px;margin:0}
 #tmore{color:#fff4e2;font:500 14px var(--sans);opacity:.8;text-shadow:0 1px 8px rgba(0,0,0,.6);padding:6px}
+.s p.also span{flex:1;min-width:0}.s p.also .w{margin:-4px 0}

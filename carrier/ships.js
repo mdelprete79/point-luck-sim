@@ -205,7 +205,7 @@ function weather(mat, kind = 'plain', mixed = false, w = {}) {
 #endif
     ${COAT_MAIN}
   }`).replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n  roughnessFactor = clamp(roughnessFactor + wS, .22, 1.);')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  { vec3 n0 = normalize(vSN); normal = normalize(normal - normalMatrix * (wG - n0 * dot(wG, n0))); }');
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  {\n  #if NUM_DIR_LIGHTS > 0\n    wG *= min(1., 2. * abs(dot(normal, directionalLights[0].direction)));   // a sun that only grazes the side turned the least dent from lit to dark: stripes down her, flashing as she swung. So no dent changes the light by more than about a fifth\n  #endif\n    vec3 n0 = normalize(vSN); normal = normalize(normal - normalMatrix * (wG - n0 * dot(wG, n0))); }');
   };
   if (mixed) { const f = mat.onBeforeCompile; mat.onBeforeCompile = sh => { f(sh); sh.vertexShader = 'attribute vec4 aRM; varying vec2 vRM;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRM = aRM.xy;');
     sh.fragmentShader = 'varying vec2 vRM;\n' + sh.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vRM.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vRM.y;'); }; }
