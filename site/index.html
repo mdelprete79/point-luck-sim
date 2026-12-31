@@ -116,8 +116,8 @@ figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8p
 </main>
 <footer class="end"><div class="in"><p>By Mike DelPrete and contributors, under the <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/LICENSE">GNU AGPL, version 3</a>. Maps, sounds and textures by others keep their own terms: <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/CREDITS.md">credits</a>.</p><a class="play" href="play/">Play</a></div></footer>
 <script>
-// a big play button over each film: the player's own bar comes once it runs, and the picture and button come back at the end
-for(const v of document.querySelectorAll('video')){const d=document.createElement('div'),b=document.createElement('button');d.className='film';b.type='button';b.setAttribute('aria-label','Play: '+v.getAttribute('aria-label'));v.replaceWith(d);d.append(v,b);v.controls=false;b.onclick=()=>{b.hidden=true;v.controls=true;v.play();v.focus()};v.onplay=()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause());v.onended=()=>{v.controls=false;v.load();b.hidden=false}}
+// a big play button over each film: the player's own bar comes once it runs. At its end, or when another film starts, the picture and the button come back and its download is let go (three paused films kept the fourth from loading)
+const films=[...document.querySelectorAll('video')].map(v=>{const d=document.createElement('div'),b=document.createElement('button'),f={on:false,stop(){if(f.on){f.on=false;v.controls=false;v.load();b.hidden=false}}};d.className='film';b.type='button';b.setAttribute('aria-label','Play: '+v.getAttribute('aria-label'));v.replaceWith(d);d.append(v,b);v.controls=false;b.onclick=()=>{films.forEach(o=>o.stop());f.on=b.hidden=v.controls=true;v.play().catch(()=>{});v.focus()};v.onended=f.stop;return f});
 document.querySelector('.say button').onclick=async e=>{const b=e.target,c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2500)};
 </script>
 </body>
