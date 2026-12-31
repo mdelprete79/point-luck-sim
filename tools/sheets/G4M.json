@@ -1,0 +1,166 @@
+{
+ "type": "G4M",
+ "name": "G4M1 model 11 (Betty), 4th Air Group, spring 1942",
+ "src": "big-jp-src",
+ "ppf": 14,
+ "size": 1800,
+ "views": [
+  {
+   "view": "side",
+   "img": "oni_Betty1.jpg",
+   "ppf": 13.845,
+   "at": [
+    705.6,
+    612
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232 (1943), as drawn"
+  },
+  {
+   "view": "top",
+   "img": "oni_Betty2.jpg",
+   "ppf": 10.95,
+   "at": [
+    452.6,
+    471.6
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, as drawn (she lies 0.3 degrees askew on the sheet)"
+  },
+  {
+   "view": "front",
+   "img": "oni_Betty1.jpg",
+   "ppf": 13.99,
+   "at": [
+    597,
+    196.3
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, as drawn (it hangs down a little to port)"
+  }
+ ],
+ "photos": [
+  {
+   "img": "awm_P02887.001.jpg",
+   "az": 30,
+   "el": 2,
+   "how": "roll",
+   "zoom": 1.7,
+   "note": "AWM P02887.001: Rabaul, April 1943, the same model with later marks"
+  },
+  {
+   "img": "awm_044157.jpg",
+   "az": 22,
+   "el": -6,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "AWM 044157: in flight, a Japanese publication, no date"
+  },
+  {
+   "img": "pw_betty-fuselage.jpg",
+   "az": 160,
+   "el": 4,
+   "how": "field",
+   "zoom": 1.7,
+   "note": "F-378 of the 4th Air Group, Deboyne, wrecked on 7 May 1942 (pacificwrecks.com)"
+  },
+  {
+   "img": "pw_deboyne-tail-378.jpg",
+   "az": 0,
+   "el": 4,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "her fin: stripe and number"
+  }
+ ],
+ "parts": [
+  [
+   "Fuselage, side and plan",
+   "measured",
+   "traced from ONI 232, side and top views; the section between them taken as an ellipse"
+  ],
+  [
+   "Nose, cockpit and tail glass, small windows",
+   "inferred",
+   "windows and cockpit traced from ONI 232, the nose glass a foot farther aft by AWM P02887.001; painted panes, nothing behind them"
+  ],
+  [
+   "Wing outline, tip, dihedral",
+   "measured",
+   "traced from ONI 232, top and front views"
+  ],
+  [
+   "Wing thickness and its angle to the body",
+   "inferred",
+   "by the front view and the look of the side view; no section was found"
+  ],
+  [
+   "Fin, rudder, tailplane",
+   "measured",
+   "traced from ONI 232; the fin's shape agrees with the photograph of F-378"
+  ],
+  [
+   "Nacelles: place, length, width",
+   "measured",
+   "traced from ONI 232; exhausts and scoops simplified, cooling flaps only painted"
+  ],
+  [
+   "Dorsal and waist blisters",
+   "measured",
+   "traced from ONI 232; the frames simplified"
+  ],
+  [
+   "Aerial masts, loop, wire",
+   "measured",
+   "traced from ONI 232"
+  ],
+  [
+   "Guns",
+   "rule",
+   "thin tubes where ONI shows them; the tail cannon stands level, ONI has it raised"
+  ],
+  [
+   "Wheels: place, size, stance; doors",
+   "inferred",
+   "scaled off one small photograph, AWM P02887.001, good to about half a foot; hub in the manner of the Nell's"
+  ],
+  [
+   "Legs, how they are braced",
+   "inferred",
+   "no clear photograph found"
+  ],
+  [
+   "Propeller, 3 blades",
+   "rule",
+   "published diameter 3.4 m; blade shape and the small hub cap inferred"
+  ],
+  [
+   "Green above, grey below",
+   "inferred",
+   "after the description of the wreck of F-378; no colour photograph, exact shades and the edge between them inferred"
+  ],
+  [
+   "Tail code and stripe",
+   "measured",
+   "F-378, 4th Air Group; that every plane carries F-3 and two figures is inferred"
+  ],
+  [
+   "Discs on wing and body",
+   "measured",
+   "photographs of F-378 (no white ring) and 80-G-16328; the place on the wing good to about a foot"
+  ],
+  [
+   "Bare metal, soot, fading, panel lines",
+   "inferred",
+   "light wear (about 1 %) at the cowl's lip, wing edges, walkways, hatches; how much goes by her number"
+  ],
+  [
+   "Bombs, torpedo, pitot tube, propeller stripes",
+   "open",
+   "not drawn"
+  ]
+ ]
+}

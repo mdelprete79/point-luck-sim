@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flight quarters: the carriers of 1942</title>
+<meta name="claude:search" content="A 3D scene to watch, not a game: the American and Japanese aircraft carriers of 1942 under way in the Pacific, launching and landing their aircraft with escorts in company. Fifteen ships including Enterprise, Hornet, Lexington, Saratoga, Wasp, Akagi, Kaga, Soryu, Hiryu, Shokaku and Zuikaku. Realistic sea, sky and wakes. Drag to turn the camera, and pick a ship by name.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+html,body{margin:0;height:100%;background:#0c1a26;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+#cover{position:fixed;inset:0;background:#0c1a26;color:#e9e4d6;display:grid;place-content:center;text-align:center;gap:10px;padding:24px;transition:opacity 1.8s ease;font-family:Georgia,"Times New Roman",serif}
+#cover h1{font-weight:400;font-size:clamp(28px,6vw,46px);line-height:1.05;margin:0}
+#cover p{margin:0;font-size:16px;color:#a9b6bf}
+#bar{width:180px;height:2px;background:#24384a;margin:14px auto 0}#bar i{display:block;height:100%;width:0;background:#e9e4d6;transition:width .25s}
+#hint{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));text-align:center;color:#fff;font:16px Georgia,serif;text-shadow:0 1px 6px #0009;pointer-events:none;opacity:0;transition:opacity 1.2s}
+#pick{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;color:#fff;font-family:Georgia,"Times New Roman",serif;text-shadow:0 1px 6px #000a}
+#pick[hidden]{display:none}
+#pick button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pick .step{width:48px}#pick .step svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px #000a)}#pick #name{min-width:170px;font-size:19px;text-align:center;white-space:nowrap}
+button:focus-visible{outline:2px solid #fff!important;outline-offset:-4px;border-radius:6px}
+#list{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));display:flex;gap:8px 28px;padding:16px 20px;background:#0c1a26e8;color:#e9e4d6;border-radius:8px;max-height:min(66vh,560px);overflow:auto;overscroll-behavior:contain;font-family:Georgia,"Times New Roman",serif;box-sizing:border-box;max-width:calc(100vw - 24px)}
+#list[hidden]{display:none}#list h2{font:400 14px Georgia,serif;color:#a9b6bf;margin:0 0 6px}
+#list button{all:unset;box-sizing:border-box;display:block;width:100%;min-width:200px;padding:7px 8px;margin:0 -8px;cursor:pointer;font-size:18px;line-height:1.2;border-radius:5px}#list button span{display:block;font-size:14px;color:#a9b6bf}
+#list button[aria-current=true]{background:#ffffff1c}@media(hover:hover){#list button:hover{background:#ffffff12}}
+@media(max-width:520px){#list{display:block;width:calc(100vw - 24px)}#list div+div{margin-top:14px}}
+#veil{position:fixed;inset:0;background:#0c1a26;color:#e9e4d6;display:grid;place-content:center;font:400 clamp(28px,6vw,46px) Georgia,"Times New Roman",serif;opacity:0;pointer-events:none;transition:opacity .4s}#veil.on{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="USS Enterprise under way, seen from a camera you can turn around her"></canvas>
+<div id="hint">Drag to look around</div>
+<div id="list" hidden></div>
+<div id="pick" hidden><button id="prev" class="step" aria-label="Previous ship"><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2 5 9l7 7"/></svg></button><button id="name" aria-expanded="false" aria-controls="list"></button><button id="next" class="step" aria-label="Next ship"><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2"><path d="m6 2 7 7-7 7"/></svg></button></div>
+<div id="veil" aria-hidden="true"></div>
+<div id="cover"><h1>Flight quarters</h1><p id="msg">The Pacific, 1942</p><div id="bar"><i></i></div></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

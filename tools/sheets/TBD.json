@@ -1,0 +1,144 @@
+{
+ "type": "TBD",
+ "name": "Douglas TBD-1 Devastator",
+ "src": "us-src",
+ "views": [
+  {
+   "view": "side",
+   "img": "tbd/3vw.png",
+   "ppf": 35.623,
+   "at": [
+    1445.5,
+    325.6
+   ],
+   "nose": "right",
+   "how": "field",
+   "note": "modern three-view, Wikimedia Commons (no Navy drawing found)"
+  },
+  {
+   "view": "top",
+   "img": "tbd/3vw.png",
+   "ppf": 35.623,
+   "at": [
+    1445.5,
+    1535.6
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "same drawing"
+  },
+  {
+   "view": "front",
+   "img": "tbd/3vw.png",
+   "ppf": 35.623,
+   "at": [
+    321.2,
+    1535.6
+   ],
+   "nose": "up",
+   "how": "deck",
+   "note": "same drawing; folded wing in thin line"
+  }
+ ],
+ "photos": [
+  {
+   "img": "photos/i02550.jpg",
+   "az": 176,
+   "el": 2,
+   "how": "fly",
+   "zoom": 1.5,
+   "note": "NH 102550, TBD-1 of VT-6, late 1941"
+  },
+  {
+   "img": "photos/tbd_t5.jpg",
+   "az": 160,
+   "el": 2,
+   "how": "deck",
+   "zoom": 1.9,
+   "note": "TBD-1 of VT-8, USS Hornet, 15 May 1942"
+  },
+  {
+   "img": "photos/g41686.jpg",
+   "az": 85,
+   "el": 14,
+   "how": "deck",
+   "zoom": 1.4,
+   "note": "80-G-41686, TBD-1s of VT-6, USS Enterprise, 4 June 1942"
+  },
+  {
+   "img": "photos/g16518.jpg",
+   "az": -140,
+   "el": 35,
+   "how": "deck",
+   "zoom": 1.4,
+   "note": "80-G-16518, USS Enterprise, April 1942"
+  }
+ ],
+ "parts": [
+  [
+   "fuselage, canopy, deck behind it",
+   "inferred",
+   "modern three-view (Wikimedia Commons), scaled on 50 ft of span; agrees with the wartime silhouette and NH 102550"
+  ],
+  [
+   "wing, big root fillet, tips",
+   "inferred",
+   "modern three-view (Wikimedia Commons), scaled on 50 ft of span; silhouette the same to about half a foot"
+  ],
+  [
+   "fin, rudder, tailplane",
+   "inferred",
+   "modern three-view (Wikimedia Commons), scaled on 50 ft of span; NH 102550"
+  ],
+  [
+   "length 35 ft 10 in. as drawn",
+   "inferred",
+   "published figure is 35 ft 0 in.; the silhouette gives 35 ft 8 in."
+  ],
+  [
+   "fold: hinge at 11 ft 10 in., tips meet over the canopy",
+   "inferred",
+   "modern three-view (Wikimedia Commons), scaled on 50 ft of span; 80-G-41686 shows them nearly touching"
+  ],
+  [
+   "skin corrugated fore and aft, outboard only",
+   "measured",
+   "80-G-16518 (direction and extent); the pitch by rule"
+  ],
+  [
+   "wheels half out of the wing",
+   "measured",
+   "NH 102550; place from the three-view"
+  ],
+  [
+   "legs",
+   "inferred",
+   "one straight leg and a brace; the fork is left out (VT-8 colour photograph)"
+  ],
+  [
+   "number ahead of the star",
+   "measured",
+   "NH 102550, 80-G-16518"
+  ],
+  [
+   "torpedo nose down",
+   "inferred",
+   "angle by eye from the VT-8 photograph and the three-view; shown only in the air and as she takes off"
+  ],
+  [
+   "colours, fading",
+   "inferred",
+   "one colour photograph (VT-8, May 1942), faded"
+  ],
+  [
+   "intake and exhaust at the cowl's edge",
+   "inferred",
+   "80-G-16518, NH 102550, by eye"
+  ],
+  [
+   "bombardier's window, tail hook",
+   "open",
+   "not modelled"
+  ]
+ ]
+}

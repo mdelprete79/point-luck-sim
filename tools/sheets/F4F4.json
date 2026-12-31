@@ -1,0 +1,131 @@
+{
+ "type": "F4F4",
+ "name": "Grumman F4F-4 Wildcat, wings folded",
+ "src": "us-src",
+ "views": [
+  {
+   "view": "side",
+   "img": "f4fd/buaer.png",
+   "ppf": 22.31,
+   "at": [
+    624.5,
+    1362.5
+   ],
+   "nose": "left",
+   "how": "deck",
+   "note": "BuAer Descriptive Arrangement F4F-4, 1 July 1943 (folded wing: thin broken line)"
+  },
+  {
+   "view": "top",
+   "img": "f4fd/buaer.png",
+   "ppf": 22.31,
+   "at": [
+    644.7,
+    441
+   ],
+   "nose": "down",
+   "how": "deck",
+   "note": "same sheet"
+  },
+  {
+   "view": "front",
+   "img": "f4fd/buaer.png",
+   "ppf": 22.31,
+   "at": [
+    645.5,
+    971
+   ],
+   "nose": "right",
+   "how": "deck",
+   "note": "same sheet"
+  }
+ ],
+ "photos": [
+  {
+   "img": "photos/g66154.jpg",
+   "az": 5,
+   "el": 4,
+   "how": "deck",
+   "zoom": 1.6,
+   "note": "80-G-66154, F4F-4 of VF-3, Kaneohe, 29 May 1942"
+  },
+  {
+   "img": "photos/g14524.jpg",
+   "az": -92,
+   "el": 14,
+   "how": "deck",
+   "zoom": 1.5,
+   "note": "80-G-14524, F4F-4 of VGS-1, USS Long Island, 17 June 1942"
+  },
+  {
+   "img": "photos/g16511.jpg",
+   "az": -65,
+   "el": 38,
+   "how": "field",
+   "zoom": 1.5,
+   "note": "80-G-16511, F4F-4 of VF-6, USS Enterprise, 10 April 1942"
+  }
+ ],
+ "parts": [
+  [
+   "fuselage, cowl, turtledeck, belly bulge",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943, side and top"
+  ],
+  [
+   "wing outline, square tips, dihedral, thickness",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943, three views"
+  ],
+  [
+   "fin, rudder, tailplane with its cut-out",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943"
+  ],
+  [
+   "canopy and frames",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943; how round it is on top is judged by the front view"
+  ],
+  [
+   "wheels, track, tail wheel, propeller 9 ft 9 in., hub",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943"
+  ],
+  [
+   "legs' struts",
+   "inferred",
+   "where they meet is read off the front view and 80-G-14548; the small links are left out"
+  ],
+  [
+   "folded wing: its four corners, 14 ft 4 in. across",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943, side, top and front in thin line"
+  ],
+  [
+   "upper side outward, leading edge down",
+   "measured",
+   "80-G-66154, 80-G-14524"
+  ],
+  [
+   "six guns",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943; 80-G-16511"
+  ],
+  [
+   "15 April 1942 as the day all have them",
+   "inferred",
+   "VF-6 had them on 10 April; VF-3 changed only before Midway (VF-42 from memory)"
+  ],
+  [
+   "hinge fittings, the open ends",
+   "rule",
+   "plain green ribs"
+  ],
+  [
+   "oil coolers under the wing, tail hook",
+   "open",
+   "not modelled"
+  ]
+ ]
+}

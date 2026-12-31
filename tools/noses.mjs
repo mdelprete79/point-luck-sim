@@ -1,0 +1,11 @@
+// Can one see through a carrier plane's nose? Rays go in through the ring of her engine cover from ahead, at up to 70 degrees off the nose, all round: where the first surface is the back of a face, which is not drawn, there must be a drawn one behind it, still inside the cover.
+// usage: node tools/noses.mjs [types]   a few seconds, no drawing; every line must say 0 (the plain far model is left out: from where it is drawn a nose is a point or two); LIST=1 names each hole
+import * as THREE from 'three'; import { planeGeo, SPEC } from '../carrier/planes.js';
+const L = process.argv[2]?.split(',') || Object.keys(SPEC), ray = new THREE.Raycaster(), d = new THREE.Vector3(), o = new THREE.Vector3(); let bad = 0;
+for (const k of L) for (const lod of [0, 1]) { const [x0, r] = SPEC[k].cowl[0], c1 = SPEC[k].cowl.at(-1)[0], g = planeGeo(k, { lod, parked: true }).body, a = g.attributes.position.array, near = []; let n = 0, miss = 0, w = {};
+  for (let i = 0; i < a.length; i += 9) if (Math.max(a[i], a[i + 3], a[i + 6]) > c1 - .06) near.push(...a.slice(i, i + 9)); // the nose alone, or it takes minutes
+  const m = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(near, 3)), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  for (let e = 0; e <= 70; e += 10) for (let b = 0; b < 360; b += e ? 45 : 360) for (const f of [.9, .7, .5]) for (let j = 0; j < 12; j++) { const t = (j + f) / 12 * 6.2832, E = e * Math.PI / 180, A = b * Math.PI / 180;
+    d.set(-Math.cos(E), Math.sin(E) * Math.cos(A), Math.sin(E) * Math.sin(A)); o.set(x0, r * f * Math.cos(t), r * f * Math.sin(t)).addScaledVector(d, -.15); ray.set(o, d); n++; const H = ray.intersectObject(m), h = H[0], back = q => q.face.normal.dot(d) > 1e-6, seen = H.find(q => !back(q)); if (h && back(h) && !(seen && seen.point.x > c1 - .01 && Math.hypot(seen.point.y, seen.point.z) < r * 1.12)) { miss++; w[e] = (w[e] || 0) + 1; if (process.env.LIST) console.log(k, lod, e, 'at', h.point.toArray().map(v => v.toFixed(4)).join(' '), 'face', h.face.normal.toArray().map(v => v.toFixed(2)).join(' ')); } }
+  bad += miss; console.log(k.padEnd(5), 'lod', lod, 'rays', n, 'through', miss, miss ? JSON.stringify(w) : ''); }
+console.log(bad ? 'SEE-THROUGH' : 'all closed');

@@ -1,0 +1,5632 @@
+{
+ "meta": {
+  "start": "1942-01-01",
+  "end": "1942-12-31",
+  "notes": "Historical starting data for a 1942 Pacific campaign with the player as Nimitz (CINCPAC/CINCPOA). Extent 95E to 117W, 45S to 60N. Out of scope as player units: SWPA (MacArthur) forces, submarines, Indian Ocean; these appear only with background:true. Entries with approx:true are estimates or contested; base ratings are designer estimates on the 0-5/0-3 rubric in SOURCES.md. Dates are local (east longitude dates for the western Pacific; Midway events dated in Midway local time, one day behind Japan). Extra optional keys used: approx, note, status, background, available/unavailable/killed (admirals and ships), count (summarized destroyer groups), division, flag.",
+  "version": 1
+ },
+ "bases": [
+  {
+   "id": "pearl",
+   "name": "Pearl Harbor (Oahu)",
+   "lat": 21.35,
+   "lon": -157.95,
+   "owner": "us",
+   "airfield": 5,
+   "port": 5,
+   "repair": 3,
+   "fuel": 5,
+   "garrison": 5, "beach": [21.3771,-157.9569,16],
+   "notes": "Main Pacific Fleet base and CINCPAC HQ. Oahu air complex (Hickam, Wheeler, Ewa, Kaneohe, Ford Island). Navy yard and drydocks survived 7 Dec 1941; tank farm intact.",
+   "changes": []
+  },
+  {
+   "id": "midway",
+   "b26": { "from": "1942-05-29", "n": 4, "source": "Air & Space Forces Magazine, Valor: Marauders at Midway; one account has two of them come on 2 June" },
+   "name": "Midway (Sand and Eastern Islands)",
+   "lat": 28.21,
+   "lon": -177.38,
+   "owner": "us",
+   "airfield": 3,
+   "port": 1,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 3, "beach": [28.1948,-177.3505,204],
+   "notes": "Eastern Island airstrip, PBY seaplane base, lagoon too shallow for large ships. 6th Defense Battalion USMC. Reinforced heavily late May 1942.",
+   "changes": [
+    {
+     "date": "1942-05-31",
+     "owner": "us",
+     "note": "Reinforced before Japanese MI operation: ~120 aircraft incl. PBYs, B-17s, B-26s, TBFs, Marine SBD/SB2U/F2A/F4F",
+     "airfield": 4,
+     "garrison": 4,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "johnston",
+   "name": "Johnston Island",
+   "lat": 16.73,
+   "lon": -169.53,
+   "owner": "us",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1, "beach": [16.7221,-169.5542,248],
+   "notes": "Small airstrip and seaplane facilities; patrol plane staging point SW of Oahu.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "palmyra",
+   "name": "Palmyra Atoll",
+   "lat": 5.88,
+   "lon": -162.08,
+   "owner": "us",
+   "airfield": 2,
+   "port": 1,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [5.9043,-162.0638,14],
+   "notes": "Naval air station and seaplane base; 1st Defense Battalion detachment. Lexington flew off 14 F2A of VMF-211 here in April 1942.",
+   "changes": []
+  },
+  {
+   "id": "christmas_is",
+   "name": "Christmas Island (Line Islands)",
+   "lat": 1.87,
+   "lon": -157.4,
+   "owner": "us",
+   "airfield": 1,
+   "port": 0,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1, "beach": [2.0023,-157.3335,6],
+   "notes": "Army garrison and airstrip built early 1942 on the ferry route to Australia.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "canton",
+   "name": "Canton Island",
+   "lat": -2.81,
+   "lon": -171.67,
+   "owner": "us",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1, "beach": [-2.7535,-171.7242,329],
+   "notes": "Pan Am airfield; Army garrison from early 1942; ferry-route staging base.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "samoa",
+   "name": "Pago Pago (Tutuila, American Samoa)",
+   "lat": -14.28,
+   "lon": -170.7,
+   "owner": "us",
+   "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 3, "beach": [-14.3314,-170.6882,114],
+   "notes": "Naval station. 2nd Marine Brigade landed 23 Jan 1942 (TF 8/TF 17 escort). Tafuna airfield completed ~Mar 1942; MAG-13 squadrons later.",
+   "changes": [
+    {
+     "date": "1942-01-23",
+     "owner": "us",
+     "note": "2nd Marine Brigade arrives from San Diego (Yorktown TF 17 escort)",
+     "garrison": 3,
+     "approx": true
+    },
+    {
+     "date": "1942-03-15",
+     "owner": "us",
+     "note": "Tafuna airfield operational",
+     "airfield": 2,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "apia",
+   "name": "Apia (Upolu, Western Samoa)",
+   "lat": -13.83,
+   "lon": -171.76,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1,
+   "notes": "New Zealand mandate; US Marines (3rd Brigade) arrived ~Mar-May 1942; Faleolo airstrip later.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "bora_bora",
+   "name": "Bora Bora (Society Islands)",
+   "lat": -16.5,
+   "lon": -151.74,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 2,
+   "repair": 0,
+   "fuel": 3,
+   "garrison": 2, "beach": [-16.428,-151.7669,335],
+   "notes": "Free French territory. US 'Bobcat' fuel and convoy base established Feb 1942 (survey ship Sumner arrived 22 Jan 1942 per USN chronology).",
+   "changes": [
+    {
+     "date": "1942-02-17",
+     "owner": "allied",
+     "note": "US Bobcat expedition lands; fuel depot established",
+     "fuel": 3,
+     "garrison": 2,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "tongatapu",
+   "name": "Tongatapu (Nukualofa, Tonga)",
+   "lat": -21.14,
+   "lon": -175.2,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 3,
+   "repair": 1,
+   "fuel": 2,
+   "garrison": 2, "beach": [-21.271,-175.1715,210],
+   "notes": "British protectorate; US fleet anchorage from May 1942. Washington arrived 14 Sep and South Dakota 4 Sep 1942. Saratoga temporarily repaired here 6-12 Sep 1942.",
+   "changes": [
+    {
+     "date": "1942-05-09",
+     "owner": "allied",
+     "note": "US Army task force arrives; anchorage and airstrip developed",
+     "port": 3,
+     "repair": 1,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "wallis",
+   "name": "Wallis Island (Uvea)",
+   "lat": -13.28,
+   "lon": -176.18,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-13.2262,-176.1714,61],
+   "notes": "Vichy French until US Marines landed ~28 May 1942; airstrip later.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "funafuti",
+   "name": "Funafuti (Ellice Islands)",
+   "lat": -8.52,
+   "lon": 179.2,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 2,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-8.5044,179.2108,51],
+   "notes": "British colony; occupied by US Marines 2 Oct 1942; airfield built later (1943).",
+   "changes": [
+    {
+     "date": "1942-10-02",
+     "owner": "allied",
+     "note": "US 5th Defense Battalion detachment occupies",
+     "garrison": 2,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "suva",
+   "name": "Suva (Viti Levu, Fiji)",
+   "lat": -18.14,
+   "lon": 178.44,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 3,
+   "repair": 1,
+   "fuel": 2,
+   "garrison": 3,
+   "notes": "British colony; NZ garrison. US 37th Division arrived June 1942. Main harbor of Fiji.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "nandi",
+   "name": "Nandi (Viti Levu, Fiji)",
+   "lat": -17.76,
+   "lon": 177.44,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 1,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 2, "beach": [-17.7528,177.4207,291],
+   "notes": "Main Fiji airfield (RNZAF Hudsons; US 70th Pursuit Sqn P-39s ~mid-1942); bomber staging on ferry route.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "noumea",
+   "name": "Noumea (New Caledonia)",
+   "lat": -22.27,
+   "lon": 166.44,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 4,
+   "repair": 1,
+   "fuel": 2,
+   "garrison": 2,
+   "notes": "Free French. Task Force 6814 (later Americal Division) arrived 12 Mar 1942. COMSOPAC HQ moved here (Ghormley; Halsey from 18 Oct 1942). Tontouta and Plaine des Gaiacs airfields. Repair ship Vestal patched Enterprise here 30 Oct-11 Nov 1942.",
+   "changes": [
+    {
+     "date": "1942-03-12",
+     "owner": "allied",
+     "note": "US Army Task Force 6814 arrives",
+     "garrison": 4,
+     "approx": true
+    },
+    {
+     "date": "1942-10-30",
+     "owner": "allied",
+     "note": "Forward fleet repair (Vestal) and expanded port in use",
+     "repair": 2
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "efate",
+   "name": "Efate (Vila, New Hebrides)",
+   "lat": -17.74,
+   "lon": 168.31,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [-17.7166,168.2823,252],
+   "notes": "Anglo-French condominium. US Army engineers arrived 18 Mar 1942 to build an airfield (ww2db); Havannah Harbor seaplane base.",
+   "changes": [
+    {
+     "date": "1942-03-18",
+     "owner": "allied",
+     "note": "US engineers and garrison arrive; airfield construction begins",
+     "garrison": 2
+    },
+    {
+     "date": "1942-05-31",
+     "owner": "allied",
+     "note": "Vila airfield operational",
+     "airfield": 2,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "espiritu_santo",
+   "name": "Espiritu Santo (Luganville / Segond Channel)",
+   "lat": -15.52,
+   "lon": 167.18,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1, "beach": [-15.535,167.2192,187],
+   "notes": "About 500 US Army troops moved from Efate on 28 May 1942 to build an airfield (ww2db). Became 'Button', main forward base for the Guadalcanal campaign; heavy bombers by late 1942.",
+   "changes": [
+    {
+     "date": "1942-05-28",
+     "owner": "allied",
+     "note": "US troops arrive to build airfield",
+     "garrison": 2
+    },
+    {
+     "date": "1942-07-28",
+     "owner": "allied",
+     "note": "First bomber strip usable (B-17s staging for Guadalcanal strikes)",
+     "airfield": 2,
+     "fuel": 2,
+     "approx": true
+    },
+    {
+     "date": "1942-10-01",
+     "owner": "allied",
+     "note": "Seabees (7th, 15th Bns) expand base; fleet anchorage in Segond Channel",
+     "airfield": 3,
+     "port": 3,
+     "repair": 1,
+     "fuel": 3,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "auckland",
+   "name": "Auckland (New Zealand)",
+   "lat": -36.85,
+   "lon": 174.76,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 4,
+   "repair": 2,
+   "fuel": 3,
+   "garrison": 3,
+   "notes": "COMSOPAC HQ initially (Ghormley, spring-summer 1942) before moving to Noumea. Calliope drydock.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "wellington",
+   "name": "Wellington (New Zealand)",
+   "lat": -41.29,
+   "lon": 174.78,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 4,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 2, "beach": [-41.3507,174.805,188],
+   "notes": "1st Marine Division staged here (June-July 1942) before Watchtower.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "dutch_harbor",
+   "name": "Dutch Harbor (Unalaska)",
+   "lat": 53.89,
+   "lon": -166.54,
+   "owner": "us",
+   "airfield": 1,
+   "port": 3,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 3, "beach": [53.9201,-166.5647,313],
+   "notes": "Naval operating base; bombed by Ryujo and Junyo 3-4 Jun 1942. No airfield on Unalaska itself.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "umnak",
+   "name": "Fort Glenn / Otter Point (Umnak)",
+   "lat": 53.38,
+   "lon": -167.89,
+   "owner": "us",
+   "airfield": 2,
+   "port": 0,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [53.3616,-167.8583,144],
+   "notes": "Secret Army airfield, recently built as of 1 Jun 1942; 11th AF P-40s split between here and Cold Bay.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "cold_bay",
+   "name": "Fort Randall (Cold Bay)",
+   "lat": 55.2,
+   "lon": -162.72,
+   "owner": "us",
+   "airfield": 2,
+   "port": 1,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 3, "beach": [55.2128,-162.6852,45],
+   "notes": "Army airfield; ~13,000 troops in the area as of 1 Jun 1942 (Wikipedia, Aleutian Islands campaign).",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "kodiak",
+   "name": "Kodiak",
+   "lat": 57.79,
+   "lon": -152.4,
+   "owner": "us",
+   "airfield": 2,
+   "port": 3,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 3, "beach": [57.727,-152.4881,141],
+   "notes": "Naval Air Station and operating base; HQ of Theobald's North Pacific Force (TF 8) from late May 1942.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "adak",
+   "name": "Adak",
+   "lat": 51.86,
+   "lon": -176.65,
+   "owner": "neutral",
+   "airfield": 0,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [51.8733,-176.6032,83],
+   "notes": "Unoccupied until US landing 30 Aug 1942 (Wikipedia gives 31 Aug); airfield built in ~2 weeks, used against Kiska from mid-Sept 1942.",
+   "changes": [
+    {
+     "date": "1942-08-30",
+     "owner": "us",
+     "note": "US Army occupies (some sources 31 Aug)",
+     "garrison": 2,
+     "port": 1,
+     "approx": true
+    },
+    {
+     "date": "1942-09-14",
+     "owner": "us",
+     "note": "Airfield operational; strikes on Kiska begin",
+     "airfield": 2,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "sitka",
+   "name": "Sitka",
+   "lat": 57.05,
+   "lon": -135.33,
+   "owner": "us",
+   "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 1, "beach": [57.0335,-135.3612,199],
+   "notes": "Naval Air Station (patrol planes).",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "san_diego",
+   "name": "San Diego",
+   "lat": 32.71,
+   "lon": -117.17,
+   "owner": "us",
+   "airfield": 4,
+   "port": 5,
+   "repair": 2,
+   "fuel": 5,
+   "garrison": 4, "beach": [32.6741,-117.207,182],
+   "notes": "Major fleet and naval air base (North Island). Yorktown arrived 30 Dec 1941; Hornet 20 Mar 1942; Wasp 19 Jun 1942.",
+   "changes": []
+  },
+  {
+   "id": "san_pedro",
+   "name": "San Pedro / Long Beach",
+   "lat": 33.74,
+   "lon": -118.27,
+   "owner": "us",
+   "airfield": 2,
+   "port": 4,
+   "repair": 2,
+   "fuel": 4,
+   "garrison": 3, "beach": [33.7489,-118.1659,194],
+   "notes": "Fleet anchorage and Terminal Island Navy Yard.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "san_francisco",
+   "name": "San Francisco Bay (Mare Island, Hunters Point, Alameda)",
+   "lat": 37.8,
+   "lon": -122.4,
+   "owner": "us",
+   "airfield": 4,
+   "port": 5,
+   "repair": 3,
+   "fuel": 5,
+   "garrison": 4, "beach": [37.764,-122.3161,198],
+   "notes": "Mare Island Navy Yard, Hunters Point drydock (Pennsylvania docked 1-12 Jan 1942), NAS Alameda (Hornet loaded B-25s 1 Apr 1942). TF 1 battleships based here.",
+   "changes": []
+  },
+  {
+   "id": "puget_sound",
+   "name": "Puget Sound Navy Yard (Bremerton)",
+   "lat": 47.56,
+   "lon": -122.63,
+   "owner": "us",
+   "airfield": 3,
+   "port": 5,
+   "repair": 3,
+   "fuel": 5,
+   "garrison": 3,
+   "notes": "Major repair yard: Maryland 30 Dec 1941-26 Feb 1942; Tennessee to Feb 1942; Saratoga repaired and modernized, departed 22 May 1942; Nevada and California later.",
+   "changes": []
+  },
+  {
+   "id": "brisbane",
+   "name": "Brisbane",
+   "lat": -27.47,
+   "lon": 153.03,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 4,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 3,
+   "notes": "Pensacola convoy arrived Dec 1941; major US Army/SWPA base and submarine base. SWPA (background).",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.86,
+   "lon": 151.21,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 5,
+   "repair": 2,
+   "fuel": 4,
+   "garrison": 3, "beach": [-33.9645,151.1798,176],
+   "notes": "Major port and naval base. Captain Cook graving dock not complete until 1945, so large-ship drydocking limited in 1942.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.82,
+   "lon": 144.96,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 4,
+   "repair": 2,
+   "fuel": 3,
+   "garrison": 3, "beach": [-37.883,144.8178,122],
+   "notes": "Allied HQ in Australia early 1942; MacArthur HQ until July 1942. SWPA background.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "townsville",
+   "b26": { "from": "1942-03-28", "n": 10, "source": "19th Squadron, 22nd Bomb Group, ozatwar.com/22ndbomb.htm; how many stood there at once is INFERRED" },
+   "name": "Townsville",
+   "lat": -19.26,
+   "lon": 146.82,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 2,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 3, "beach": [-19.2275,146.7971,41],
+   "notes": "Main RAAF/USAAF bomber base for strikes on Rabaul and New Guinea (B-17, B-26). SWPA background.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "port_moresby",
+   "name": "Port Moresby",
+   "lat": -9.44,
+   "lon": 147.18,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 3, "beach": [-9.4981,147.2551,147],
+   "notes": "Australian territory of Papua. Jackson (7-Mile) field and satellite strips; frequently bombed from Rabaul/Lae. Objective of Operation MO and the Kokoda advance.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "milne_bay",
+   "name": "Milne Bay (Gili Gili)",
+   "lat": -10.33,
+   "lon": 150.43,
+   "owner": "neutral",
+   "airfield": 0,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [-10.342,150.3554,124],
+   "notes": "Allied forces landed early June 1942 and built airfields; Japanese landing 25 Aug-7 Sep 1942 defeated.",
+   "changes": [
+    {
+     "date": "1942-06-25",
+     "owner": "allied",
+     "note": "Allied garrison and airfield construction (early June per Wikipedia)",
+     "garrison": 2,
+     "approx": true
+    },
+    {
+     "date": "1942-07-31",
+     "owner": "allied",
+     "note": "No.1 strip (Gurney) in use by RAAF Kittyhawks",
+     "airfield": 2,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "darwin",
+   "name": "Darwin",
+   "lat": -12.46,
+   "lon": 130.84,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 2,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 2, "beach": [-12.3941,130.8334,297],
+   "notes": "Struck by Kido Butai (Akagi, Kaga, Soryu, Hiryu) 19 Feb 1942. SWPA background.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "fremantle",
+   "name": "Fremantle / Perth",
+   "lat": -32.05,
+   "lon": 115.74,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 4,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 2, "beach": [-32.0739,115.7353,240],
+   "notes": "Indian Ocean coast; US submarine base from Mar 1942 (submarines out of scope). Background only.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "manila",
+   "name": "Manila / Cavite",
+   "lat": 14.58,
+   "lon": 120.97,
+   "owner": "us",
+   "airfield": 3,
+   "port": 4,
+   "repair": 1,
+   "fuel": 2,
+   "garrison": 2, "beach": [14.5172,120.9759,278],
+   "notes": "US Asiatic Fleet base already abandoned; Manila declared open city; occupied by Japan 2 Jan 1942. Background.",
+   "changes": [
+    {
+     "date": "1942-01-02",
+     "owner": "jp",
+     "note": "Japanese occupy Manila",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "corregidor",
+   "name": "Corregidor / Bataan",
+   "lat": 14.38,
+   "lon": 120.57,
+   "owner": "us",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 4, "beach": [14.3981,120.6263,49],
+   "notes": "US-Filipino holdout. Bataan fell 9 Apr, Corregidor 6 May 1942. MacArthur's forces: background only.",
+   "changes": [
+    {
+     "date": "1942-04-09",
+     "owner": "us",
+     "note": "Bataan surrenders",
+     "garrison": 2,
+     "approx": true
+    },
+    {
+     "date": "1942-05-06",
+     "owner": "jp",
+     "note": "Corregidor surrenders",
+     "garrison": 2,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "davao",
+   "name": "Davao (Mindanao)",
+   "lat": 7.07,
+   "lon": 125.61,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [7.0969,125.6582,138],
+   "notes": "Taken by Japan 20 Dec 1941; staging base for the eastern DEI advance; Zuiho ferried Zeros here 22 Feb 1942.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "hong_kong",
+   "name": "Hong Kong",
+   "lat": 22.3,
+   "lon": 114.17,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 4,
+   "repair": 2,
+   "fuel": 2,
+   "garrison": 3, "beach": [22.3022,114.1992,175],
+   "notes": "British colony surrendered 25 Dec 1941.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore (Seletar)",
+   "lat": 1.29,
+   "lon": 103.85,
+   "owner": "allied",
+   "airfield": 4,
+   "port": 5,
+   "repair": 3,
+   "fuel": 4,
+   "garrison": 5,
+   "notes": "British naval base; surrendered 15 Feb 1942. Background (outside Nimitz command).",
+   "changes": [
+    {
+     "date": "1942-02-15",
+     "owner": "jp",
+     "note": "British surrender",
+     "garrison": 3,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "camranh",
+   "name": "Camranh Bay (French Indochina)",
+   "lat": 11.9,
+   "lon": 109.2,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 4,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 2, "beach": [12.0128,109.2419,60],
+   "notes": "Vichy French territory used by Japan; Southern Force main body (Kondo: Atago, Kongo) here on 1 Jan 1942 (combinedfleet).",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "saigon",
+   "name": "Saigon (French Indochina)",
+   "lat": 10.77,
+   "lon": 106.7,
+   "owner": "jp",
+   "airfield": 3,
+   "port": 3,
+   "repair": 1,
+   "fuel": 2,
+   "garrison": 3,
+   "notes": "Japanese use since July 1941; 22nd Air Flotilla bombers (Malaya). Background.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "takao",
+   "name": "Takao (Formosa)",
+   "lat": 22.62,
+   "lon": 120.27,
+   "owner": "jp",
+   "airfield": 4,
+   "port": 4,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 4, "beach": [22.7676,120.2166,253],
+   "notes": "Major IJN air base (11th Air Fleet units) and port.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "mako",
+   "name": "Mako (Pescadores)",
+   "lat": 23.56,
+   "lon": 119.57,
+   "owner": "jp",
+   "airfield": 1,
+   "port": 4,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 2, "beach": [23.6112,119.6284,355],
+   "notes": "IJN anchorage; Ryujo arrived 1 Jan 1942 (combinedfleet).",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "tarakan",
+   "name": "Tarakan (Borneo)",
+   "lat": 3.3,
+   "lon": 117.63,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 3,
+   "garrison": 2, "beach": [3.3081,117.5463,214],
+   "notes": "Dutch oil island; assaulted 11 Jan 1942, Japanese airbase by 17 Jan (Wikipedia, DEI campaign).",
+   "changes": [
+    {
+     "date": "1942-01-12",
+     "owner": "jp",
+     "note": "Dutch garrison surrenders after 11 Jan landing",
+     "garrison": 2,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "manado",
+   "name": "Manado (Celebes)",
+   "lat": 1.49,
+   "lon": 124.84,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [1.4874,124.8197,283],
+   "notes": "Landed by Japanese (incl. naval paratroops) 11 Jan 1942.",
+   "changes": [
+    {
+     "date": "1942-01-11",
+     "owner": "jp",
+     "note": "Captured",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "balikpapan",
+   "name": "Balikpapan (Borneo)",
+   "lat": -1.27,
+   "lon": 116.83,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 2,
+   "repair": 0,
+   "fuel": 4,
+   "garrison": 2, "beach": [-1.2773,116.9123,152],
+   "notes": "Oil refineries. Landed 23-24 Jan 1942; US destroyers attacked the invasion convoy 24 Jan. Airfields under Japanese control by 28 Jan.",
+   "changes": [
+    {
+     "date": "1942-01-24",
+     "owner": "jp",
+     "note": "Captured",
+     "fuel": 2,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "kendari",
+   "name": "Kendari / Staring Bay (Celebes)",
+   "lat": -3.97,
+   "lon": 122.51,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 3,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1, "beach": [-3.9742,122.5626,322],
+   "notes": "Excellent airfield; landed 24 Jan 1942. Staring Bay became Kido Butai's forward anchorage (21 Feb-26 Mar 1942).",
+   "changes": [
+    {
+     "date": "1942-01-24",
+     "owner": "jp",
+     "note": "Captured",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "ambon",
+   "name": "Ambon (Amboina)",
+   "lat": -3.7,
+   "lon": 128.17,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 3, "beach": [-3.7119,128.1139,118],
+   "notes": "Dutch and Australian (Gull Force) garrison. CarDiv 2 struck 24 Jan; landings 30-31 Jan, resistance ended 3 Feb 1942.",
+   "changes": [
+    {
+     "date": "1942-02-03",
+     "owner": "jp",
+     "note": "Captured",
+     "garrison": 2,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "makassar",
+   "name": "Makassar (Celebes)",
+   "lat": -5.14,
+   "lon": 119.41,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 3,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1, "beach": [-5.1151,119.3951,298],
+   "notes": "Landed 8-9 Feb 1942.",
+   "changes": [
+    {
+     "date": "1942-02-09",
+     "owner": "jp",
+     "note": "Captured",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "bandjarmasin",
+   "name": "Bandjarmasin (Borneo)",
+   "lat": -3.32,
+   "lon": 114.59,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 1,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1,
+   "notes": "Taken overland about 10 Feb 1942.",
+   "changes": [
+    {
+     "date": "1942-02-10",
+     "owner": "jp",
+     "note": "Captured",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "palembang",
+   "name": "Palembang (Sumatra)",
+   "lat": -2.99,
+   "lon": 104.76,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 1,
+   "repair": 0,
+   "fuel": 4,
+   "garrison": 2,
+   "notes": "Refineries and airfields; Japanese paratroops 14 Feb, seaborne force 15-16 Feb 1942. Ryujo supported (combinedfleet).",
+   "changes": [
+    {
+     "date": "1942-02-15",
+     "owner": "jp",
+     "note": "Captured",
+     "fuel": 2,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "bali",
+   "name": "Bali (Denpasar)",
+   "lat": -8.65,
+   "lon": 115.22,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 0,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-8.7307,115.1505,301],
+   "notes": "Landed 19 Feb 1942 (Badung Strait action 19-20 Feb).",
+   "changes": [
+    {
+     "date": "1942-02-19",
+     "owner": "jp",
+     "note": "Captured",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "koepang",
+   "name": "Koepang (Dutch Timor)",
+   "lat": -10.17,
+   "lon": 123.58,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 2, "beach": [-10.1335,123.6464,341],
+   "notes": "Landed 20 Feb 1942 (incl. paratroops).",
+   "changes": [
+    {
+     "date": "1942-02-23",
+     "owner": "jp",
+     "note": "Allied garrison (Sparrow Force main body) surrenders",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "dili",
+   "name": "Dili (Portuguese Timor)",
+   "lat": -8.56,
+   "lon": 125.57,
+   "owner": "neutral",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-8.5252,125.5375,2],
+   "notes": "Portuguese colony occupied by Allied troops Dec 1941; Japanese landed 20 Feb 1942; Australian guerrilla campaign continued.",
+   "changes": [
+    {
+     "date": "1942-02-20",
+     "owner": "jp",
+     "note": "Japanese landing",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "batavia",
+   "name": "Batavia / Tanjung Priok (Java)",
+   "lat": -6.1,
+   "lon": 106.88,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 4,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 3, "beach": [-6.1109,106.8414,356],
+   "notes": "Java landings 1 Mar 1942; Batavia fell ~5 Mar; Dutch capitulation at Kalijati 8 Mar, announced 9 Mar (Wikipedia, DEI campaign).",
+   "changes": [
+    {
+     "date": "1942-03-05",
+     "owner": "jp",
+     "note": "Captured",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "surabaya",
+   "name": "Surabaya (Java)",
+   "lat": -7.2,
+   "lon": 112.73,
+   "owner": "allied",
+   "airfield": 3,
+   "port": 4,
+   "repair": 2,
+   "fuel": 3,
+   "garrison": 3, "beach": [-7.1998,112.7059,305],
+   "notes": "Main Dutch naval base with drydock; ABDA striking force base before the Battle of the Java Sea (27 Feb 1942).",
+   "changes": [
+    {
+     "date": "1942-03-08",
+     "owner": "jp",
+     "note": "Dutch forces in Java capitulate (8-9 Mar)",
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "tjilatjap",
+   "name": "Tjilatjap (Java south coast)",
+   "lat": -7.73,
+   "lon": 109.0,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1, "beach": [-7.7087,109.0639,156],
+   "notes": "Allied evacuation port; struck by Kido Butai 5 Mar 1942 (combinedfleet).",
+   "changes": [
+    {
+     "date": "1942-03-08",
+     "owner": "jp",
+     "note": "Captured",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "kuching",
+   "name": "Kuching (Sarawak)",
+   "lat": 1.55,
+   "lon": 110.35,
+   "owner": "jp",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1,
+   "notes": "Taken late Dec 1941 (Borneo range 15 Dec 1941-19 Jan 1942).",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "yokosuka",
+   "name": "Tokyo Bay / Yokosuka",
+   "lat": 35.28,
+   "lon": 139.67,
+   "owner": "jp",
+   "airfield": 5,
+   "port": 5,
+   "repair": 3,
+   "fuel": 5,
+   "garrison": 5, "beach": [35.321,139.6716,84],
+   "notes": "Yokosuka Navy Yard; Doolittle raid 18 Apr 1942 damaged Taigei (Ryuho) in dock. Shokaku repaired here from 6 Nov 1942.",
+   "changes": []
+  },
+  {
+   "id": "kure",
+   "name": "Kure / Hashirajima (Inland Sea)",
+   "lat": 34.24,
+   "lon": 132.56,
+   "owner": "jp",
+   "airfield": 4,
+   "port": 5,
+   "repair": 3,
+   "fuel": 5,
+   "garrison": 5,
+   "notes": "Main Combined Fleet base; Hashirajima fleet anchorage. Kido Butai at Kure on 1 Jan 1942 (combinedfleet).",
+   "changes": []
+  },
+  {
+   "id": "sasebo",
+   "name": "Sasebo",
+   "lat": 33.16,
+   "lon": 129.72,
+   "owner": "jp",
+   "airfield": 3,
+   "port": 5,
+   "repair": 3,
+   "fuel": 4,
+   "garrison": 4,
+   "notes": "Navy yard; Kaga docked here 27 Mar-4 May 1942; Zuiho repaired here Nov-Dec 1942.",
+   "changes": []
+  },
+  {
+   "id": "ominato",
+   "name": "Ominato / Mutsu Bay",
+   "lat": 41.25,
+   "lon": 141.15,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 3,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 3, "beach": [41.2111,141.1366,138],
+   "notes": "Northern base; AL force (Ryujo, Junyo) sortied 26 May 1942.",
+   "changes": []
+  },
+  {
+   "id": "paramushiro",
+   "name": "Paramushiro (Kuriles)",
+   "lat": 50.4,
+   "lon": 156.2,
+   "owner": "jp",
+   "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 2,
+   "notes": "Northern anchorage supporting the Aleutians garrisons.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "truk",
+   "name": "Truk",
+   "lat": 7.42,
+   "lon": 151.78,
+   "owner": "jp",
+   "airfield": 3,
+   "port": 5,
+   "repair": 1,
+   "fuel": 4,
+   "garrison": 4, "beach": [7.3405,151.8773,193],
+   "notes": "4th Fleet HQ (Inoue). Combined Fleet forward base for the Solomons from Aug 1942 (Yamato arrived Aug 1942). Repair limited to tenders/repair ship Akashi.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "saipan",
+   "name": "Saipan",
+   "lat": 15.18,
+   "lon": 145.75,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 3,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 3, "beach": [15.0937,145.7282,194],
+   "notes": "Mandate administrative center; staging for Guam and Midway transports.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "tinian",
+   "name": "Tinian",
+   "lat": 15.0,
+   "lon": 145.63,
+   "owner": "jp",
+   "airfield": 3,
+   "port": 1,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 2, "beach": [15.093,145.6174,315],
+   "notes": "11th Air Fleet HQ (Tsukahara) at Midway time; Misawa Ku bombers moved to Rabaul 7-8 Aug 1942.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "guam",
+   "name": "Guam",
+   "lat": 13.44,
+   "lon": 144.79,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 3, "beach": [13.4276,144.6187,223],
+   "notes": "US territory captured 10 Dec 1941.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "palau",
+   "name": "Palau (Koror / Peleliu)",
+   "lat": 7.34,
+   "lon": 134.47,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 4,
+   "repair": 1,
+   "fuel": 3,
+   "garrison": 3,
+   "notes": "Fleet anchorage and staging base for the eastern DEI advance; CarDiv 2 and Kondo's Main Body here Jan-Feb 1942; Kaga struck a reef here 9 Feb 1942 (combinedfleet).",
+   "changes": []
+  },
+  {
+   "id": "kwajalein",
+   "name": "Kwajalein / Roi (Marshalls)",
+   "lat": 8.72,
+   "lon": 167.73,
+   "owner": "jp",
+   "airfield": 3,
+   "port": 4,
+   "repair": 0,
+   "fuel": 2,
+   "garrison": 3,
+   "notes": "24th Air Flotilla HQ; Roi airfield, Kwajalein seaplane base and anchorage. Struck by Enterprise 1 Feb 1942.",
+   "changes": []
+  },
+  {
+   "id": "wotje",
+   "name": "Wotje",
+   "lat": 9.45,
+   "lon": 170.24,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [9.4369,170.2501,129],
+   "notes": "Airfield and seaplane base; bombarded by Spruance's cruisers 1 Feb 1942.",
+   "changes": []
+  },
+  {
+   "id": "maloelap",
+   "name": "Maloelap (Taroa)",
+   "lat": 8.72,
+   "lon": 171.23,
+   "owner": "jp",
+   "airfield": 3,
+   "port": 1,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [8.6928,171.2122,238],
+   "notes": "Taroa airfield (fighters and bombers); bombarded by Chester group 1 Feb 1942.",
+   "changes": []
+  },
+  {
+   "id": "jaluit",
+   "name": "Jaluit (Jabor)",
+   "lat": 5.92,
+   "lon": 169.64,
+   "owner": "jp",
+   "strip": false, "seaplanes": true, "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [5.9084,169.6534,126],
+   "notes": "Seaplane base (H6K flying boats) and submarine base; struck by Yorktown 1 Feb 1942.",
+   "changes": []
+  },
+  {
+   "id": "mili",
+   "name": "Mili",
+   "lat": 6.08,
+   "lon": 171.73,
+   "owner": "jp",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [6.106,171.7443,46],
+   "notes": "Struck by Yorktown 1 Feb 1942; airfield developed later.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "eniwetok",
+   "name": "Eniwetok",
+   "lat": 11.44,
+   "lon": 162.24,
+   "owner": "jp",
+   "airfield": 0,
+   "port": 3,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 1,
+   "notes": "Lightly held anchorage in 1942.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "ponape",
+   "name": "Ponape",
+   "lat": 6.96,
+   "lon": 158.21,
+   "owner": "jp",
+   "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [6.9598,158.166,297],
+   "notes": "Mandate seaplane base and anchorage.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "wake",
+   "name": "Wake Island",
+   "lat": 19.29,
+   "lon": 166.62,
+   "owner": "jp",
+   "airfield": 2,
+   "port": 0,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 3, "beach": [19.2744,166.6117,209],
+   "notes": "US base captured 23 Dec 1941; Japanese garrison and airfield. Raided by Enterprise 24 Feb 1942. Midway Expeditionary Force G4Ms staged here (June 1942).",
+   "changes": []
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus Island (Minami-Torishima)",
+   "lat": 24.29,
+   "lon": 153.98,
+   "owner": "jp",
+   "airfield": 1,
+   "port": 0,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [24.2705,153.9939,140],
+   "notes": "Weather/radio station and airstrip; raided by Enterprise 4 Mar 1942.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "chichi_jima",
+   "name": "Chichi Jima (Bonins)",
+   "lat": 27.09,
+   "lon": 142.19,
+   "owner": "jp",
+   "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [27.0765,142.1679,275],
+   "notes": "Seaplane base and radio station.",
+   "changes": [],
+   "approx": true
+  },
+  {
+   "id": "makin",
+   "name": "Makin (Butaritari, Gilberts)",
+   "lat": 3.07,
+   "lon": 172.79,
+   "owner": "jp",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [3.1086,172.8169,333],
+   "notes": "Seaplane base occupied 10 Dec 1941 (some sources 9 Dec). Carlson's Makin raid 17-18 Aug 1942 prompted reinforcement of the Gilberts.",
+   "changes": []
+  },
+  {
+   "id": "tarawa",
+   "name": "Tarawa (Betio)",
+   "lat": 1.42,
+   "lon": 172.98,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 2,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [1.3614,172.9034,282],
+   "notes": "British Gilbert colony with NZ coastwatchers; Japanese occupied 15 Sep 1942 and began Betio airfield.",
+   "changes": [
+    {
+     "date": "1942-09-15",
+     "owner": "jp",
+     "note": "Japanese occupy after the Makin raid",
+     "garrison": 2
+    },
+    {
+     "date": "1942-12-31",
+     "owner": "jp",
+     "note": "Betio airfield under construction",
+     "airfield": 1,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "abemama",
+   "name": "Abemama (Gilberts)",
+   "lat": 0.4,
+   "lon": 173.9,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [0.502,173.8523,31],
+   "notes": "Japanese occupied 31 Aug 1942.",
+   "changes": [
+    {
+     "date": "1942-08-31",
+     "owner": "jp",
+     "note": "Japanese occupy",
+     "garrison": 1
+    }
+   ]
+  },
+  {
+   "id": "nauru",
+   "name": "Nauru",
+   "lat": -0.53,
+   "lon": 166.93,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 0,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-0.5198,166.8995,294],
+   "notes": "Australian mandate, phosphate. First invasion attempt (RY, from Rabaul 11 May 1942) aborted; landed 29 Aug 1942; airfield operational Jan 1943.",
+   "changes": [
+    {
+     "date": "1942-08-29",
+     "owner": "jp",
+     "note": "43rd Guard Force company lands unopposed",
+     "garrison": 2
+    }
+   ]
+  },
+  {
+   "id": "ocean_island",
+   "name": "Ocean Island (Banaba)",
+   "lat": -0.86,
+   "lon": 169.54,
+   "owner": "allied",
+   "strip": false, "airfield": 0,
+   "port": 0,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-0.8572,169.5619,84],
+   "notes": "Phosphate island; occupied by Japan late Aug 1942 (exact date not confirmed).",
+   "changes": [
+    {
+     "date": "1942-08-30",
+     "owner": "jp",
+     "note": "Japanese occupy (date approximate)",
+     "garrison": 1,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "rabaul",
+   "name": "Rabaul (New Britain)",
+   "lat": -4.2,
+   "lon": 152.18,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 4,
+   "repair": 0,
+   "fuel": 1,
+   "garrison": 2, "beach": [-4.2368,152.1686,252],
+   "notes": "Australian (Lark Force). Kido Butai struck 20-22 Jan; captured 23 Jan 1942. Became the main Japanese South Pacific base: Vunakanau and Lakunai airfields, Simpson Harbor; 4th Air Group formed Feb 1942; 25th Air Flotilla (Apr), 8th Fleet HQ (14 Jul), 11th Air Fleet HQ (by Oct 1942).",
+   "changes": [
+    {
+     "date": "1942-01-23",
+     "owner": "jp",
+     "note": "Captured (Operation R)",
+     "garrison": 3
+    },
+    {
+     "date": "1942-02-20",
+     "owner": "jp",
+     "note": "4th Air Group G4Ms at Vunakanau",
+     "airfield": 3,
+     "fuel": 2
+    },
+    {
+     "date": "1942-08-07",
+     "owner": "jp",
+     "note": "Major air complex (25th, later 26th Air Flotillas) and 8th Fleet base",
+     "airfield": 4,
+     "port": 5,
+     "repair": 1,
+     "fuel": 3,
+     "garrison": 4
+    }
+   ]
+  },
+  {
+   "id": "kavieng",
+   "name": "Kavieng (New Ireland)",
+   "lat": -2.57,
+   "lon": 150.8,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 2,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-2.5611,150.8325,49],
+   "notes": "Captured 23 Jan 1942. Seaplane and bomber base; CruDiv 6 used nearby Moewe Passage anchorage.",
+   "changes": [
+    {
+     "date": "1942-01-23",
+     "owner": "jp",
+     "note": "Captured",
+     "garrison": 2
+    },
+    {
+     "date": "1942-08-20",
+     "owner": "jp",
+     "note": "Kisarazu and Chitose Ku bombers based here",
+     "airfield": 2,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "gasmata",
+   "name": "Gasmata (New Britain)",
+   "lat": -6.28,
+   "lon": 150.33,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 0,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [-6.307,150.3143,191],
+   "notes": "Japanese landed Feb 1942; forward airstrip.",
+   "changes": [
+    {
+     "date": "1942-02-09",
+     "owner": "jp",
+     "note": "Japanese landing",
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "lae",
+   "name": "Lae (New Guinea)",
+   "lat": -6.73,
+   "lon": 147.0,
+   "owner": "allied",
+   "airfield": 2,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-6.7547,146.9837,180],
+   "notes": "Entered unopposed 8 Mar 1942; Tainan Ku Zeros based here from ~Apr 1942.",
+   "changes": [
+    {
+     "date": "1942-03-08",
+     "owner": "jp",
+     "note": "Occupied (Operation SR); US carrier raid hits shipping 10 Mar",
+     "garrison": 2
+    },
+    {
+     "date": "1942-04-10",
+     "owner": "jp",
+     "note": "Tainan Ku fighter base",
+     "airfield": 2,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "salamaua",
+   "name": "Salamaua (New Guinea)",
+   "lat": -7.05,
+   "lon": 147.05,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-7.0666,147.0593,60],
+   "notes": "Occupied 8 Mar 1942.",
+   "changes": [
+    {
+     "date": "1942-03-08",
+     "owner": "jp",
+     "note": "Occupied (Operation SR)",
+     "garrison": 2
+    }
+   ]
+  },
+  {
+   "id": "finschhafen",
+   "name": "Finschhafen",
+   "lat": -6.6,
+   "lon": 147.85,
+   "owner": "allied",
+   "strip": false, "airfield": 0,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [-6.5855,147.8657,50],
+   "notes": "Occupied ~10 Mar 1942.",
+   "changes": [
+    {
+     "date": "1942-03-10",
+     "owner": "jp",
+     "note": "Occupied",
+     "garrison": 1,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "buna",
+   "name": "Buna / Gona (Papua)",
+   "lat": -8.67,
+   "lon": 148.4,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 0,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [-8.6532,148.4045,40],
+   "notes": "Japanese occupied 21 Jul 1942 (Operation RI) as the start point for the Kokoda overland advance on Port Moresby. Gona retaken by Australians 9 Dec 1942; Buna 2 Jan 1943 (Wikipedia, New Guinea campaign).",
+   "changes": [
+    {
+     "date": "1942-07-21",
+     "owner": "jp",
+     "note": "Occupied by ~1,500 men",
+     "garrison": 3,
+     "airfield": 1
+    },
+    {
+     "date": "1942-12-09",
+     "owner": "jp",
+     "note": "Gona falls to Australians; Buna still held",
+     "garrison": 2
+    }
+   ]
+  },
+  {
+   "id": "manus",
+   "name": "Manus (Lorengau, Admiralties)",
+   "lat": -2.03,
+   "lon": 147.27,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 3,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [-2.0022,147.2541,12],
+   "notes": "Occupied 7-8 Apr 1942 (CruDiv 6 covering).",
+   "changes": [
+    {
+     "date": "1942-04-08",
+     "owner": "jp",
+     "note": "Occupied",
+     "garrison": 1,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "buka",
+   "name": "Buka (Bougainville)",
+   "lat": -5.42,
+   "lon": 154.67,
+   "owner": "allied",
+   "airfield": 1,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [-5.4088,154.6959,77],
+   "notes": "Occupied ~30 Mar 1942 (Aoba record: Shortland/Kieta landings 30-31 Mar); airfield used for Guadalcanal strikes.",
+   "changes": [
+    {
+     "date": "1942-03-30",
+     "owner": "jp",
+     "note": "Occupied",
+     "garrison": 1,
+     "approx": true
+    },
+    {
+     "date": "1942-09-01",
+     "owner": "jp",
+     "note": "Airfield in use for staging",
+     "airfield": 2,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "shortland",
+   "name": "Shortland / Faisi / Buin",
+   "lat": -7.05,
+   "lon": 155.88,
+   "owner": "allied",
+   "airfield": 0,
+   "port": 3,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0,
+   "notes": "Occupied 30-31 Mar 1942 (Aoba TROM). Tokyo Express staging anchorage for Guadalcanal; Buin airfield operational ~Oct 1942; R-Area seaplane force from 28 Aug.",
+   "changes": [
+    {
+     "date": "1942-03-31",
+     "owner": "jp",
+     "note": "Occupied",
+     "garrison": 1
+    },
+    {
+     "date": "1942-08-28",
+     "owner": "jp",
+     "note": "R-Area Air Force seaplane base; Tokyo Express anchorage",
+     "port": 3,
+     "airfield": 1,
+     "fuel": 1
+    },
+    {
+     "date": "1942-10-08",
+     "owner": "jp",
+     "note": "Buin airfield operational",
+     "airfield": 2,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "rekata_bay",
+   "name": "Rekata Bay (Santa Isabel)",
+   "lat": -7.95,
+   "lon": 158.9,
+   "owner": "neutral",
+   "strip": false, "seaplanes": true, "airfield": 0,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [-7.9926,158.8868,194],
+   "notes": "Japanese seaplane base (R-Area Air Force) from about late Aug 1942.",
+   "changes": [
+    {
+     "date": "1942-08-28",
+     "owner": "jp",
+     "note": "Seaplane base established",
+     "airfield": 1,
+     "garrison": 1,
+     "approx": true
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "tulagi",
+   "name": "Tulagi / Gavutu / Florida (Solomons)",
+   "lat": -9.1,
+   "lon": 160.15,
+   "owner": "allied",
+   "strip": false, "seaplanes": true, "airfield": 1,
+   "port": 3,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 1, "beach": [-9.1201,160.169,118],
+   "notes": "British Solomons capital. Japanese occupied 3 May 1942 (Shima force); struck by Yorktown 4 May. Seaplane base (Yokohama Ku). US Marines captured 7-8 Aug 1942; became PT base and anchorage.",
+   "changes": [
+    {
+     "date": "1942-05-03",
+     "owner": "jp",
+     "note": "Occupied (Operation MO)",
+     "garrison": 1,
+     "airfield": 1
+    },
+    {
+     "date": "1942-08-08",
+     "owner": "us",
+     "note": "Captured by US Marines (Watchtower)",
+     "garrison": 2,
+     "port": 3
+    }
+   ]
+  },
+  {
+   "id": "guadalcanal",
+   "name": "Guadalcanal (Lunga / Henderson Field)",
+   "lat": -9.43,
+   "lon": 160.05,
+   "owner": "neutral",
+   "airfield": 0,
+   "port": 0,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [-9.411,160.0735,25],
+   "notes": "British Solomons; no base in early 1942. Japanese construction units landed 6 Jul 1942; airfield nearly complete when US Marines landed 7 Aug. Henderson Field named 12 Aug; first Marine squadrons 20 Aug; Fighter 1 opened 9 Sep (Wikipedia, Henderson Field / Cactus Air Force).",
+   "changes": [
+    {
+     "date": "1942-07-06",
+     "owner": "jp",
+     "note": "Japanese construction units land; airfield work begins",
+     "garrison": 1
+    },
+    {
+     "date": "1942-08-07",
+     "owner": "us",
+     "note": "US 1st Marine Division captures the unfinished airfield",
+     "garrison": 4
+    },
+    {
+     "date": "1942-08-20",
+     "owner": "us",
+     "note": "Henderson Field operational (VMF-223, VMSB-232)",
+     "airfield": 2,
+     "fuel": 1
+    },
+    {
+     "date": "1942-09-09",
+     "owner": "us",
+     "note": "Fighter 1 strip opened",
+     "airfield": 3
+    },
+    {
+     "date": "1942-11-15",
+     "owner": "us",
+     "note": "Expanded air base; coral runways",
+     "airfield": 4,
+     "port": 1,
+     "fuel": 2,
+     "garrison": 5,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "kiska",
+   "name": "Kiska (Aleutians)",
+   "lat": 51.98,
+   "lon": 177.53,
+   "owner": "us",
+   "airfield": 0,
+   "port": 2,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [51.9816,177.595,97],
+   "notes": "US weather station only; Japanese occupied 6 Jun 1942; seaplane base and harbor.",
+   "changes": [
+    {
+     "date": "1942-06-06",
+     "owner": "jp",
+     "note": "Japanese occupy (Operation AL)",
+     "garrison": 2,
+     "airfield": 1,
+     "port": 2
+    }
+   ]
+  },
+  {
+   "id": "attu",
+   "name": "Attu (Aleutians)",
+   "lat": 52.93,
+   "lon": 173.2,
+   "owner": "us",
+   "airfield": 0,
+   "port": 1,
+   "repair": 0,
+   "fuel": 0,
+   "garrison": 0, "beach": [52.8177,173.2025,121],
+   "notes": "Aleut village; Japanese occupied 7 Jun 1942.",
+   "changes": [
+    {
+     "date": "1942-06-07",
+     "owner": "jp",
+     "note": "Japanese occupy (Operation AL)",
+     "garrison": 1
+    }
+   ]
+  }
+ ],
+ "us": {
+  "taskForces": [
+   {
+    "id": "tf8",
+    "name": "Task Force 8",
+    "commander": "Halsey",
+    "base": "pearl",
+    "lat": 21.35,
+    "lon": -157.95,
+    "status": "in port, sails 11 Jan to cover Samoa reinforcement",
+    "ships": [
+     {
+      "name": "Enterprise",
+      "class": "Yorktown",
+      "type": "CV"
+     },
+     {
+      "name": "Northampton",
+      "class": "Northampton",
+      "type": "CA",
+      "flag": "Spruance (CruDiv 5)"
+     },
+     {
+      "name": "Salt Lake City",
+      "class": "Pensacola",
+      "type": "CA"
+     },
+     {
+      "name": "Chester",
+      "class": "Northampton",
+      "type": "CA"
+     },
+     {
+      "name": "Balch",
+      "class": "Porter",
+      "type": "DD"
+     },
+     {
+      "name": "Maury",
+      "class": "Gridley",
+      "type": "DD"
+     },
+     {
+      "name": "Dunlap",
+      "class": "Mahan",
+      "type": "DD"
+     },
+     {
+      "name": "Ralph Talbot",
+      "class": "Bagley",
+      "type": "DD"
+     },
+     {
+      "name": "Blue",
+      "class": "Bagley",
+      "type": "DD"
+     },
+     {
+      "name": "McCall",
+      "class": "Gridley",
+      "type": "DD"
+     },
+     {
+      "name": "Craven",
+      "class": "Gridley",
+      "type": "DD"
+     },
+     {
+      "name": "Platte",
+      "class": "Cimarron",
+      "type": "AO"
+     }
+    ],
+    "notes": "Composition as for the 1 Feb 1942 Marshalls raid (ONI combat narrative 'Early Raids'). DesRon 6 elements; exact 1 Jan screen may differ slightly.",
+    "approx": true,
+    "airGroups": [
+     {
+      "carrier": "Enterprise",
+      "F": 18,
+      "D": 36,
+      "T": 18,
+      "types": {
+       "F": "F4F-3",
+       "D": "SBD-2/3",
+       "T": "TBD-1"
+      },
+      "approx": true,
+      "note": "VF-6, VB-6, VS-6, VT-6. Nominal 18/36/18; actual early-1942 strength lower after 7 Dec losses (Lundstrom, The First Team). On 1 Feb Enterprise launched 36 SBD + 9 TBD in first waves."
+     }
+    ]
+   },
+   {
+    "id": "tf11",
+    "name": "Task Force 11",
+    "commander": "Brown",
+    "base": "pearl",
+    "lat": 20.5,
+    "lon": -160.0,
+    "status": "at sea off Oahu (sortied 29 Dec 1941; back at Pearl 3 Jan for generator repair, sails 7 Jan)",
+    "ships": [
+     {
+      "name": "Lexington",
+      "class": "Lexington",
+      "type": "CV"
+     },
+     {
+      "name": "Indianapolis",
+      "class": "Portland",
+      "type": "CA"
+     },
+     {
+      "name": "Minneapolis",
+      "class": "New Orleans",
+      "type": "CA"
+     },
+     {
+      "name": "Phelps",
+      "class": "Porter",
+      "type": "DD"
+     },
+     {
+      "name": "Dewey",
+      "class": "Farragut",
+      "type": "DD"
+     },
+     {
+      "name": "MacDonough",
+      "class": "Farragut",
+      "type": "DD"
+     },
+     {
+      "name": "Hull",
+      "class": "Farragut",
+      "type": "DD"
+     },
+     {
+      "name": "Aylwin",
+      "class": "Farragut",
+      "type": "DD"
+     },
+     {
+      "name": "Dale",
+      "class": "Farragut",
+      "type": "DD"
+     },
+     {
+      "name": "Bagley",
+      "class": "Bagley",
+      "type": "DD"
+     },
+     {
+      "name": "Patterson",
+      "class": "Bagley",
+      "type": "DD"
+     },
+     {
+      "name": "Clark",
+      "class": "Porter",
+      "type": "DD"
+     },
+     {
+      "name": "Drayton",
+      "class": "Mahan",
+      "type": "DD"
+     }
+    ],
+    "notes": "Screen from ONI 'Early Raids' composition for the 20 Feb 1942 Rabaul attempt (where San Francisco and Pensacola were also present). Position on 1 Jan approximate. Lexington retained four twin 8-inch turrets until Mar-Apr 1942 refit.",
+    "approx": true,
+    "airGroups": [
+     {
+      "carrier": "Lexington",
+      "F": 17,
+      "D": 32,
+      "T": 13,
+      "types": {
+       "F": "F2A-3",
+       "D": "SBD-2/3",
+       "T": "TBD-1"
+      },
+      "approx": true,
+      "note": "VF-2 still flying F2A Buffalos (converted to F4F-3 early 1942), VB-2, VS-2, VT-2. At Coral Sea (1 May) she had 21 F4F, 37 SBD, 12 TBD (Wikipedia, USS Lexington)."
+     }
+    ]
+   },
+   {
+    "id": "tf14",
+    "name": "Task Force 14",
+    "commander": "Leary",
+    "base": "pearl",
+    "lat": 19.5,
+    "lon": -163.0,
+    "status": "operating SW of Oahu; Saratoga torpedoed by I-16 on 11 Jan ~500 nm SW of Oahu (DANFS)",
+    "ships": [
+     {
+      "name": "Saratoga",
+      "class": "Lexington",
+      "type": "CV"
+     },
+     {
+      "name": "Astoria",
+      "class": "New Orleans",
+      "type": "CA"
+     },
+     {
+      "name": "San Francisco",
+      "class": "New Orleans",
+      "type": "CA"
+     },
+     {
+      "name": "DesRon 4 (approx 6-8 DD)",
+      "class": "Mahan/Bagley",
+      "type": "DD",
+      "count": 7,
+      "approx": true
+     }
+    ],
+    "notes": "TF 14 was Fletcher's Wake relief force in Dec 1941; Leary (Commander Cruisers, Battle Force) commanded when Saratoga was hit. Cruiser and destroyer assignment approximate.",
+    "approx": true,
+    "airGroups": [
+     {
+      "carrier": "Saratoga",
+      "F": 13,
+      "D": 36,
+      "T": 12,
+      "types": {
+       "F": "F4F-3",
+       "D": "SBD-3",
+       "T": "TBD-1"
+      },
+      "approx": true,
+      "note": "VF-3, VB-3, VS-3, VT-3 (approx). VMF-221 F2As had been flown to Midway from Saratoga on 25 Dec 1941."
+     }
+    ]
+   },
+   {
+    "id": "tf17",
+    "name": "Task Force 17",
+    "commander": "Fletcher",
+    "base": "san_diego",
+    "lat": 32.71,
+    "lon": -117.17,
+    "status": "at San Diego (arrived 30 Dec 1941); sails 6 Jan escorting 2nd Marine Brigade to Samoa",
+    "ships": [
+     {
+      "name": "Yorktown",
+      "class": "Yorktown",
+      "type": "CV"
+     },
+     {
+      "name": "Louisville",
+      "class": "Northampton",
+      "type": "CA"
+     },
+     {
+      "name": "St. Louis",
+      "class": "St. Louis",
+      "type": "CL"
+     },
+     {
+      "name": "Hughes",
+      "class": "Sims",
+      "type": "DD"
+     },
+     {
+      "name": "Sims",
+      "class": "Sims",
+      "type": "DD"
+     },
+     {
+      "name": "Russell",
+      "class": "Sims",
+      "type": "DD"
+     },
+     {
+      "name": "Walke",
+      "class": "Sims",
+      "type": "DD"
+     },
+     {
+      "name": "Sabine",
+      "class": "Cimarron",
+      "type": "AO"
+     },
+     {
+      "name": "Mahan",
+      "class": "Mahan",
+      "type": "DD"
+     }
+    ],
+    "notes": "Composition per ONI 'Early Raids' for the 1 Feb 1942 raid (Task Force FOX).",
+    "airGroups": [
+     {
+      "carrier": "Yorktown",
+      "F": 18,
+      "D": 36,
+      "T": 12,
+      "types": {
+       "F": "F4F-3",
+       "D": "SBD-3",
+       "T": "TBD-1"
+      },
+      "approx": true,
+      "note": "VF-42, VB-5, VS-5, VT-5. On 4 May 1942 at Tulagi Yorktown flew 18 F4F, 28 SBD, 12 TBD (Wikipedia, USS Yorktown)."
+     }
+    ]
+   }
+  ],
+  "surfaceGroups": [
+   {
+    "id": "tf1",
+    "name": "Task Force 1 (battleships, West Coast)",
+    "commander": "Pye",
+    "base": "san_francisco",
+    "lat": 37.8,
+    "lon": -122.4,
+    "status": "forming: ships repairing or arriving through Mar 1942; assembled at San Francisco ~1 Apr 1942; sortied 14 Apr and again 5 Jun 1942 (USNI Naval History, 'Market Street Commandos')",
+    "ships": [
+     {
+      "name": "Pennsylvania",
+      "class": "Pennsylvania",
+      "type": "BB",
+      "available": "1942-01-12",
+      "note": "Hunters Point dock 1-12 Jan 1942"
+     },
+     {
+      "name": "Maryland",
+      "class": "Colorado",
+      "type": "BB",
+      "available": "1942-02-26",
+      "note": "Puget Sound 30 Dec 1941-26 Feb 1942 (DANFS)"
+     },
+     {
+      "name": "Tennessee",
+      "class": "Tennessee",
+      "type": "BB",
+      "available": "1942-02-26",
+      "approx": true,
+      "note": "Puget Sound; returned Feb 1942"
+     },
+     {
+      "name": "Colorado",
+      "class": "Colorado",
+      "type": "BB",
+      "available": "1942-03-31",
+      "approx": true,
+      "note": "In Puget Sound overhaul since mid-1941"
+     }
+    ],
+    "notes": "Too slow (21 kn) and fuel-hungry to accompany carriers; historically held on the West Coast until Aug 1942, then Pearl, then Fiji/New Hebrides from Nov 1942. New Mexico, Idaho, Mississippi join from the Atlantic (see reinforcements)."
+   },
+   {
+    "id": "pearl_local",
+    "name": "Pearl Harbor local / convoy escort group",
+    "commander": "Pye",
+    "base": "pearl",
+    "lat": 21.35,
+    "lon": -157.95,
+    "ships": [
+     {
+      "name": "Honolulu",
+      "class": "Brooklyn",
+      "type": "CL",
+      "note": "Minor damage 7 Dec"
+     },
+     {
+      "name": "Detroit",
+      "class": "Omaha",
+      "type": "CL"
+     },
+     {
+      "name": "Phoenix",
+      "class": "Brooklyn",
+      "type": "CL",
+      "note": "Convoy escort to Australia early 1942"
+     },
+     {
+      "name": "New Orleans",
+      "class": "New Orleans",
+      "type": "CA",
+      "note": "Minor damage 7 Dec"
+     },
+     {
+      "name": "Portland",
+      "class": "Portland",
+      "type": "CA"
+     },
+     {
+      "name": "Chicago",
+      "class": "Northampton",
+      "type": "CA",
+      "note": "Joined ANZAC Squadron Feb 1942"
+     },
+     {
+      "name": "Pensacola",
+      "class": "Pensacola",
+      "type": "CA",
+      "note": "Returned from Brisbane convoy; with TF 11 by 17 Feb"
+     },
+     {
+      "name": "Destroyers (approx 12)",
+      "class": "various",
+      "type": "DD",
+      "count": 12,
+      "approx": true
+     }
+    ],
+    "approx": true,
+    "notes": "Catch-all for cruisers and destroyers not in carrier task forces on 1 Jan; assignments rotated constantly. Helena and Raleigh were under repair (see losses_and_repairs_reference)."
+   },
+   {
+    "id": "asiatic_abda",
+    "name": "US Asiatic Fleet / ABDA naval forces (background, SWPA)",
+    "commander": "Glassford",
+    "base": "surabaya",
+    "lat": -7.2,
+    "lon": 112.73,
+    "background": true,
+    "ships": [
+     {
+      "name": "Houston",
+      "class": "Northampton",
+      "type": "CA"
+     },
+     {
+      "name": "Marblehead",
+      "class": "Omaha",
+      "type": "CL"
+     },
+     {
+      "name": "Boise",
+      "class": "Brooklyn",
+      "type": "CL"
+     },
+     {
+      "name": "Langley",
+      "class": "Langley",
+      "type": "AV"
+     },
+     {
+      "name": "DesRon 29 (approx 13 four-stack DD)",
+      "class": "Clemson",
+      "type": "DD",
+      "count": 13,
+      "approx": true
+     }
+    ],
+    "notes": "Not player-controlled. Houston sunk 1 Mar 1942 (Sunda Strait); Langley and Pecos sunk late Feb-1 Mar 1942; Marblehead damaged and sent home; Boise damaged by grounding Jan 1942."
+   },
+   {
+    "id": "anzac",
+    "name": "ANZAC Squadron (background; Leary from Feb 1942)",
+    "commander": "Crace",
+    "base": "sydney",
+    "lat": -33.86,
+    "lon": 151.21,
+    "background": true,
+    "ships": [
+     {
+      "name": "HMAS Australia",
+      "class": "County",
+      "type": "CA"
+     },
+     {
+      "name": "HMAS Canberra",
+      "class": "County",
+      "type": "CA"
+     },
+     {
+      "name": "HMNZS Achilles",
+      "class": "Leander",
+      "type": "CL"
+     },
+     {
+      "name": "HMNZS Leander",
+      "class": "Leander",
+      "type": "CL"
+     },
+     {
+      "name": "HMAS Hobart",
+      "class": "Leander (mod.)",
+      "type": "CL"
+     }
+    ],
+    "approx": true,
+    "notes": "Formed late Jan-Feb 1942; Chicago attached. Joined TF 11 on 16 Feb 1942. Crace's TG 17.3 at Coral Sea (Chicago, Australia, Hobart, Perkins, Walke). Became TF 44 under SWPA."
+   }
+  ],
+  "landAir": [
+   {
+    "base": "pearl",
+    "unit": "PatWings 1 & 2",
+    "type": "patrol",
+    "aircraft": "PBY-5 Catalina",
+    "count": 25,
+    "approx": true,
+    "note": "Heavy losses 7 Dec; rebuilt rapidly in Jan 1942"
+   },
+   {
+    "base": "pearl",
+    "unit": "Hawaiian Air Force (7th AF) fighters",
+    "type": "fighter",
+    "aircraft": "P-40B/E",
+    "count": 110,
+    "approx": true,
+    "note": "Rebuilding after 7 Dec; reinforced by ship. 179 fighters in Hawaii on 2 April (Strategic Planning for Coalition Warfare, Chart 2)"
+   },
+   {
+    "base": "pearl",
+    "unit": "Hawaiian Air Force bombers",
+    "type": "bomber",
+    "aircraft": "B-17D/E, B-18",
+    "count": 20,
+    "approx": true
+   },
+   {
+    "base": "pearl",
+    "unit": "MAG-21 (Ewa)",
+    "type": "dive",
+    "aircraft": "SBD-1/2, SB2U",
+    "count": 15,
+    "approx": true
+   },
+   {
+    "base": "midway",
+    "unit": "VMF-221",
+    "type": "fighter",
+    "aircraft": "F2A-3 Buffalo",
+    "count": 14,
+    "approx": true,
+    "note": "Flown in from Saratoga 25 Dec 1941"
+   },
+   {
+    "base": "midway",
+    "unit": "VMSB-231 (later VMSB-241 cadre)",
+    "type": "dive",
+    "aircraft": "SB2U-3 Vindicator",
+    "count": 17,
+    "approx": true,
+    "note": "Flew in from Oahu 17 Dec 1941"
+   },
+   {
+    "base": "midway",
+    "unit": "VP detachment",
+    "type": "patrol",
+    "aircraft": "PBY-5",
+    "count": 6,
+    "approx": true
+   },
+   {
+    "base": "dutch_harbor",
+    "unit": "PatWing 4 detachment",
+    "type": "patrol",
+    "aircraft": "PBY-5A",
+    "count": 6,
+    "approx": true
+   },
+   {
+    "base": "kodiak",
+    "unit": "PatWing 4",
+    "type": "patrol",
+    "aircraft": "PBY-5A",
+    "count": 10,
+    "approx": true
+   },
+   {
+    "base": "san_diego",
+    "unit": "West Coast training/replacement pool",
+    "type": "fighter",
+    "aircraft": "F4F-3/4, SBD, TBD/TBF",
+    "count": 100,
+    "approx": true,
+    "note": "Abstract replacement pool, not combat-ready squadrons"
+   },
+   {
+    "base": "townsville",
+    "unit": "RAAF / USAAF (background SWPA)",
+    "type": "bomber",
+    "aircraft": "Hudson, B-17 (Mar+)",
+    "count": 20,
+    "approx": true,
+    "background": true
+   },
+   {
+    "base": "port_moresby",
+    "unit": "RAAF 75 Sqn (from 21 Mar 1942)",
+    "type": "fighter",
+    "aircraft": "P-40E Kittyhawk",
+    "count": 0,
+    "approx": true,
+    "background": true,
+    "note": "Arrives 21 Mar 1942 with ~17 aircraft; zero at start"
+   },
+   {
+    "base": "nandi",
+    "unit": "RNZAF",
+    "type": "patrol",
+    "aircraft": "Hudson, Vincent",
+    "count": 10,
+    "approx": true,
+    "background": true
+   }
+  ],
+  "admirals": [
+   {
+    "name": "Chester W. Nimitz",
+    "rank": "ADM",
+    "traits": [
+     "calculated risk",
+     "delegator",
+     "steady"
+    ],
+    "available": "1942-01-01",
+    "notes": "Player character. CINCPAC from 31 Dec 1941; CINCPOA (Pacific Ocean Areas) from Apr 1942."
+   },
+   {
+    "name": "William F. Halsey Jr.",
+    "rank": "VADM",
+    "traits": [
+     "aggressive",
+     "offensive-minded",
+     "inspiring",
+     "impulsive"
+    ],
+    "available": "1942-01-01",
+    "notes": "TF 8/TF 16. Led Feb-Mar raids and Doolittle raid. Hospitalized with dermatitis from ~26 May 1942 (missed Midway) until ~Sep 1942. COMSOPAC from 18 Oct 1942 ('Attack, repeat, attack'). Sources: Potter, Bull Halsey; Lundstrom."
+   },
+   {
+    "name": "Raymond A. Spruance",
+    "rank": "RADM",
+    "traits": [
+     "measured",
+     "methodical",
+     "cool under pressure",
+     "accepts calculated risk"
+    ],
+    "available": "1942-01-01",
+    "notes": "CruDiv 5 (Northampton) in TF 8 at start; commanded TF 16 at Midway; Nimitz's chief of staff from mid-June 1942 (not a sea commander for rest of 1942)."
+   },
+   {
+    "name": "Frank Jack Fletcher",
+    "rank": "RADM",
+    "traits": [
+     "cautious",
+     "fuel-conscious",
+     "carrier-preserving",
+     "steady"
+    ],
+    "available": "1942-01-01",
+    "notes": "TF 17 (Yorktown); OTC at Coral Sea and Midway; VADM and TF 61 commander at Watchtower and Eastern Solomons. Withdrew carriers from Guadalcanal 8 Aug. Lightly wounded when Saratoga torpedoed 31 Aug; sent ashore (13th Naval District) Nov 1942. Lundstrom, Black Shoe Carrier Admiral."
+   },
+   {
+    "name": "Wilson Brown",
+    "rank": "VADM",
+    "traits": [
+     "cautious",
+     "elderly",
+     "conservative"
+    ],
+    "available": "1942-01-01",
+    "unavailable": "1942-04-01",
+    "notes": "TF 11 (Lexington); aborted Rabaul raid 20 Feb; Lae-Salamaua 10 Mar. Relieved by Fitch 1 Apr 1942 (Wikipedia, USS Lexington)."
+   },
+   {
+    "name": "Herbert F. Leary",
+    "rank": "VADM",
+    "traits": [
+     "administrator",
+     "cautious"
+    ],
+    "available": "1942-01-01",
+    "notes": "Commanded TF 14 when Saratoga was torpedoed (approx); from Feb 1942 commanded ANZAC Area naval forces, then Allied Naval Forces SWPA under MacArthur until Sep 1942. Mostly background.",
+    "approx": true
+   },
+   {
+    "name": "Aubrey W. Fitch",
+    "rank": "RADM",
+    "traits": [
+     "aviator",
+     "calm",
+     "team player"
+    ],
+    "available": "1942-04-01",
+    "notes": "Took TF 11 on 1 Apr 1942; tactical air commander in Lexington at Coral Sea. TF 11 (Saratoga) summer 1942; COMAIRSOPAC from ~21 Sep 1942 (land-based air, Espiritu Santo).",
+    "approx": true
+   },
+   {
+    "name": "Thomas C. Kinkaid",
+    "rank": "RADM",
+    "traits": [
+     "non-aviator",
+     "aggressive",
+     "steady",
+     "dependable"
+    ],
+    "available": "1942-01-01",
+    "notes": "Cruiser commander (TG 17.2 at Coral Sea, TG 16.2 at Midway). Commanded TF 16 (Enterprise) at Eastern Solomons and the carriers at Santa Cruz (26 Oct). North Pacific command from Jan 1943.",
+    "approx": true
+   },
+   {
+    "name": "Robert L. Ghormley",
+    "rank": "VADM",
+    "traits": [
+     "pessimistic",
+     "overly cautious",
+     "remote",
+     "administrator"
+    ],
+    "available": "1942-05-17",
+    "notes": "COMSOPAC; per Wikipedia moved to Noumea 17 May 1942 (most accounts put HQ at Auckland until Aug, then Noumea aboard Argonne). Relieved by Halsey 18 Oct 1942. Recent scholarship (Reardon 2022) more charitable.",
+    "approx": true
+   },
+   {
+    "name": "Richmond Kelly Turner",
+    "rank": "RADM",
+    "traits": [
+     "abrasive",
+     "driving",
+     "amphibious planner",
+     "domineering"
+    ],
+    "available": "1942-07-18",
+    "notes": "Commander Amphibious Force South Pacific (TF 62) for Watchtower; ran Guadalcanal reinforcement convoys through the campaign.",
+    "approx": true
+   },
+   {
+    "name": "Daniel J. Callaghan",
+    "rank": "RADM",
+    "traits": [
+     "brave",
+     "staff officer",
+     "inexperienced in night combat"
+    ],
+    "available": "1942-01-01",
+    "notes": "Captain of San Francisco in Jan-Feb 1942 (ONI 'Early Raids'); Ghormley's chief of staff from ~May 1942; commanded TG 67.4 in the first Naval Battle of Guadalcanal; killed 13 Nov 1942.",
+    "killed": "1942-11-13"
+   },
+   {
+    "name": "Norman Scott",
+    "rank": "RADM",
+    "traits": [
+     "trained for night action",
+     "aggressive",
+     "deliberate"
+    ],
+    "available": "1942-08-01",
+    "notes": "Cruiser group commander at Watchtower; won Cape Esperance 11-12 Oct 1942 (TF 64); killed aboard Atlanta 13 Nov 1942.",
+    "killed": "1942-11-13",
+    "approx": true
+   },
+   {
+    "name": "Willis A. Lee",
+    "rank": "RADM",
+    "traits": [
+     "radar expert",
+     "gunnery expert",
+     "cool",
+     "aggressive at night"
+    ],
+    "available": "1942-09-14",
+    "notes": "Commander BatDiv 6 (Washington), arrived Tonga 14 Sep 1942; won the battleship night action 14-15 Nov 1942."
+   },
+   {
+    "name": "Robert A. Theobald",
+    "rank": "RADM",
+    "traits": [
+     "contrarian",
+     "abrasive",
+     "cautious"
+    ],
+    "available": "1942-05-25",
+    "notes": "Extra: North Pacific Force (TF 8) commander during Operation AL; mis-positioned south of Kodiak during Dutch Harbor raids; relieved Jan 1943.",
+    "approx": true
+   },
+   {
+    "name": "George D. Murray",
+    "rank": "RADM",
+    "traits": [
+     "aviator",
+     "steady"
+    ],
+    "available": "1942-07-01",
+    "notes": "Extra: Captain of Enterprise early 1942; as RADM commanded TF 17 (Hornet) at Santa Cruz.",
+    "approx": true
+   },
+   {
+    "name": "Leigh Noyes",
+    "rank": "RADM",
+    "traits": [
+     "aviator",
+     "cautious"
+    ],
+    "available": "1942-06-15",
+    "notes": "Extra: TF 18 (Wasp) from 15 Jun 1942; air tactical commander at Watchtower; Wasp sunk 15 Sep 1942 and he left sea command.",
+    "approx": true
+   },
+   {
+    "name": "William S. Pye",
+    "rank": "VADM",
+    "traits": [
+     "cautious",
+     "by the book"
+    ],
+    "available": "1942-01-01",
+    "notes": "Commander Battle Force; acting CINCPAC 17-31 Dec 1941, when he recalled the Wake relief. Commands TF 1, the old battleships on the West Coast (from memory, not yet sourced)."
+   }
+  ]
+ },
+ "jp": {
+  "taskForces": [
+   {
+    "id": "kido_butai",
+    "name": "Kido Butai (1st Air Fleet Striking Force)",
+    "commander": "Nagumo",
+    "base": "kure",
+    "lat": 34.24,
+    "lon": 132.56,
+    "status": "back from Pearl Harbor and Wake; at Kure/Inland Sea (Akagi, Kaga, Shokaku arrived ~25 Dec, Soryu 29 Dec). CarDivs 1 and 5 leave 5-9 Jan for Truk; CarDiv 2 leaves Kure 12 Jan for Palau (combinedfleet TROMs).",
+    "ships": [
+     {
+      "name": "Akagi",
+      "class": "Akagi",
+      "type": "CV",
+      "division": "CarDiv 1"
+     },
+     {
+      "name": "Kaga",
+      "class": "Kaga",
+      "type": "CV",
+      "division": "CarDiv 1"
+     },
+     {
+      "name": "Soryu",
+      "class": "Soryu",
+      "type": "CV",
+      "division": "CarDiv 2"
+     },
+     {
+      "name": "Hiryu",
+      "class": "Hiryu",
+      "type": "CV",
+      "division": "CarDiv 2"
+     },
+     {
+      "name": "Shokaku",
+      "class": "Shokaku",
+      "type": "CV",
+      "division": "CarDiv 5"
+     },
+     {
+      "name": "Zuikaku",
+      "class": "Shokaku",
+      "type": "CV",
+      "division": "CarDiv 5"
+     },
+     {
+      "name": "Hiei",
+      "class": "Kongo",
+      "type": "BB",
+      "division": "BatDiv 3/2"
+     },
+     {
+      "name": "Kirishima",
+      "class": "Kongo",
+      "type": "BB",
+      "division": "BatDiv 3/2"
+     },
+     {
+      "name": "Tone",
+      "class": "Tone",
+      "type": "CA",
+      "division": "CruDiv 8"
+     },
+     {
+      "name": "Chikuma",
+      "class": "Tone",
+      "type": "CA",
+      "division": "CruDiv 8"
+     },
+     {
+      "name": "Abukuma",
+      "class": "Nagara",
+      "type": "CL",
+      "division": "DesRon 1"
+     },
+     {
+      "name": "DesRon 1 / attached (approx 9 DD)",
+      "class": "Kagero/Asashio etc.",
+      "type": "DD",
+      "count": 9,
+      "approx": true
+     }
+    ],
+    "airGroups": [
+     {
+      "carrier": "Akagi",
+      "F": 18,
+      "D": 18,
+      "T": 27,
+      "types": {
+       "F": "A6M2",
+       "D": "D3A1",
+       "T": "B5N2"
+      },
+      "approx": true,
+      "note": "Pearl Harbor-era operational complement (Parshall & Tully; approx). At Midway: 18/18/18 + 6 Zeros of 6th Ku (combinedfleet)."
+     },
+     {
+      "carrier": "Kaga",
+      "F": 18,
+      "D": 27,
+      "T": 27,
+      "types": {
+       "F": "A6M2",
+       "D": "D3A1",
+       "T": "B5N2"
+      },
+      "approx": true,
+      "note": "At Midway: 18 A6M, 18 D3A, 27 B5N + 9 6th Ku Zeros (combinedfleet)."
+     },
+     {
+      "carrier": "Soryu",
+      "F": 18,
+      "D": 18,
+      "T": 18,
+      "types": {
+       "F": "A6M2",
+       "D": "D3A1",
+       "T": "B5N2"
+      },
+      "approx": true,
+      "note": "At Midway: 18/16/18 + 3 6th Ku Zeros, 1-2 D4Y1 recon (combinedfleet)."
+     },
+     {
+      "carrier": "Hiryu",
+      "F": 18,
+      "D": 18,
+      "T": 18,
+      "types": {
+       "F": "A6M2",
+       "D": "D3A1",
+       "T": "B5N2"
+      },
+      "approx": true
+     },
+     {
+      "carrier": "Shokaku",
+      "F": 18,
+      "D": 27,
+      "T": 27,
+      "types": {
+       "F": "A6M2",
+       "D": "D3A1",
+       "T": "B5N2"
+      },
+      "approx": true,
+      "note": "At Coral Sea 21/20/19 (Wikipedia OOB)."
+     },
+     {
+      "carrier": "Zuikaku",
+      "F": 18,
+      "D": 27,
+      "T": 27,
+      "types": {
+       "F": "A6M2",
+       "D": "D3A1",
+       "T": "B5N2"
+      },
+      "approx": true,
+      "note": "At Coral Sea 25/22/20 (Wikipedia OOB)."
+     }
+    ]
+   },
+   {
+    "id": "ryujo_group",
+    "name": "CarDiv 4 (Ryujo) with Southern/Malaya Force",
+    "commander": "Kakuta",
+    "base": "mako",
+    "lat": 23.56,
+    "lon": 119.57,
+    "status": "arrived Mako 1 Jan 1942; to Camranh Bay 7 Jan; supports Malaya, Palembang, Java ops (combinedfleet)",
+    "ships": [
+     {
+      "name": "Ryujo",
+      "class": "Ryujo",
+      "type": "CVL"
+     },
+     {
+      "name": "Destroyer escort (approx 2)",
+      "class": "various",
+      "type": "DD",
+      "count": 2,
+      "approx": true
+     }
+    ],
+    "airGroups": [
+     {
+      "carrier": "Ryujo",
+      "F": 12,
+      "D": 0,
+      "T": 15,
+      "types": {
+       "F": "A5M4",
+       "D": "-",
+       "T": "B5N1"
+      },
+      "note": "7 Jan 1942 at Camranh: 12 A5M4, 15 B5N1 (combinedfleet). Re-equipped with A6M2 by May (12 A6M2 + 18 B5N)."
+     }
+    ]
+   },
+   {
+    "id": "main_body_cvl",
+    "name": "Main Body light carriers",
+    "commander": "Yamamoto",
+    "base": "kure",
+    "lat": 34.24,
+    "lon": 132.56,
+    "status": "Hashirajima; Zuiho used as an aircraft ferry Feb 1942 (Yokosuka-Davao)",
+    "ships": [
+     {
+      "name": "Zuiho",
+      "class": "Zuiho",
+      "type": "CVL"
+     },
+     {
+      "name": "Hosho",
+      "class": "Hosho",
+      "type": "CVL"
+     },
+     {
+      "name": "Taiyo",
+      "class": "Taiyo",
+      "type": "CVE",
+      "note": "Ex-Kasuga Maru; aircraft ferry/training only",
+      "approx": true
+     }
+    ],
+    "airGroups": [
+     {
+      "carrier": "Zuiho",
+      "F": 12,
+      "D": 0,
+      "T": 12,
+      "types": {
+       "F": "A5M4/A6M2",
+       "D": "-",
+       "T": "B5N"
+      },
+      "approx": true,
+      "note": "At Midway: 6 A5M, 6 A6M, 12 B5N (combinedfleet)."
+     },
+     {
+      "carrier": "Hosho",
+      "F": 0,
+      "D": 0,
+      "T": 8,
+      "types": {
+       "F": "-",
+       "D": "-",
+       "T": "B4Y1"
+      },
+      "approx": true,
+      "note": "At Midway: 8 B4Y1 Jean (Wikipedia OOB). Training/ASW value only."
+     }
+    ]
+   }
+  ],
+  "surfaceGroups": [
+   {
+    "id": "main_body",
+    "name": "Combined Fleet Main Body (1st Fleet)",
+    "commander": "Yamamoto",
+    "base": "kure",
+    "lat": 34.24,
+    "lon": 132.56,
+    "ships": [
+     {
+      "name": "Nagato",
+      "class": "Nagato",
+      "type": "BB",
+      "division": "BatDiv 1",
+      "note": "Fleet flagship until Yamato"
+     },
+     {
+      "name": "Mutsu",
+      "class": "Nagato",
+      "type": "BB",
+      "division": "BatDiv 1"
+     },
+     {
+      "name": "Yamato",
+      "class": "Yamato",
+      "type": "BB",
+      "division": "BatDiv 1",
+      "note": "Commissioned 16 Dec 1941; working up; flagship from Feb 1942",
+      "approx": true
+     },
+     {
+      "name": "Ise",
+      "class": "Ise",
+      "type": "BB",
+      "division": "BatDiv 2"
+     },
+     {
+      "name": "Hyuga",
+      "class": "Ise",
+      "type": "BB",
+      "division": "BatDiv 2"
+     },
+     {
+      "name": "Fuso",
+      "class": "Fuso",
+      "type": "BB",
+      "division": "BatDiv 2"
+     },
+     {
+      "name": "Yamashiro",
+      "class": "Fuso",
+      "type": "BB",
+      "division": "BatDiv 2"
+     },
+     {
+      "name": "Oi",
+      "class": "Kuma",
+      "type": "CL",
+      "division": "CruDiv 9"
+     },
+     {
+      "name": "Kitakami",
+      "class": "Kuma",
+      "type": "CL",
+      "division": "CruDiv 9"
+     },
+     {
+      "name": "Sendai + DesRon 3 elements (approx 8 DD)",
+      "class": "Sendai/Fubuki",
+      "type": "DD",
+      "count": 8,
+      "approx": true
+     }
+    ],
+    "notes": "Hashirajima anchorage. Takasu (1st Fleet) under Yamamoto. Rarely committed in 1942 except Midway (Yamato, Nagato, Mutsu with Hosho) and Aleutian screen (Ise, Hyuga, Fuso, Yamashiro under Takasu); Yamato and Mutsu to Truk Aug 1942."
+   },
+   {
+    "id": "southern_main",
+    "name": "Southern Force Main Body (2nd Fleet)",
+    "commander": "Kondo",
+    "base": "camranh",
+    "lat": 11.9,
+    "lon": 109.2,
+    "ships": [
+     {
+      "name": "Atago",
+      "class": "Takao",
+      "type": "CA",
+      "division": "CruDiv 4",
+      "note": "Kondo flagship"
+     },
+     {
+      "name": "Takao",
+      "class": "Takao",
+      "type": "CA",
+      "division": "CruDiv 4"
+     },
+     {
+      "name": "Kongo",
+      "class": "Kongo",
+      "type": "BB",
+      "division": "BatDiv 3/1"
+     },
+     {
+      "name": "Haruna",
+      "class": "Kongo",
+      "type": "BB",
+      "division": "BatDiv 3/1"
+     },
+     {
+      "name": "Destroyers (approx 6)",
+      "class": "various",
+      "type": "DD",
+      "count": 6,
+      "approx": true
+     }
+    ],
+    "notes": "At Camranh Bay 1 Jan 1942 (combinedfleet Atago/Kongo); to Palau 18 Jan, Staring Bay 21 Feb, Java south-coast sweeps 25 Feb-7 Mar."
+   },
+   {
+    "id": "malaya_force",
+    "name": "Malaya Force (Southern Expeditionary Fleet)",
+    "commander": "Ozawa",
+    "base": "camranh",
+    "lat": 11.9,
+    "lon": 109.2,
+    "background": true,
+    "ships": [
+     {
+      "name": "Chokai",
+      "class": "Takao",
+      "type": "CA",
+      "division": "CruDiv 4/2"
+     },
+     {
+      "name": "Kumano",
+      "class": "Mogami",
+      "type": "CA",
+      "division": "CruDiv 7"
+     },
+     {
+      "name": "Suzuya",
+      "class": "Mogami",
+      "type": "CA",
+      "division": "CruDiv 7"
+     },
+     {
+      "name": "Mogami",
+      "class": "Mogami",
+      "type": "CA",
+      "division": "CruDiv 7"
+     },
+     {
+      "name": "Mikuma",
+      "class": "Mogami",
+      "type": "CA",
+      "division": "CruDiv 7"
+     },
+     {
+      "name": "Kashii",
+      "class": "Katori",
+      "type": "CL"
+     },
+     {
+      "name": "DesRon 3 elements (approx 8 DD)",
+      "class": "Fubuki",
+      "type": "DD",
+      "count": 8,
+      "approx": true
+     }
+    ],
+    "approx": true,
+    "notes": "Western (Malaya/Sumatra) operations; largely west of the player's area but CruDiv 7 returns for Midway (Kurita) and later Solomons."
+   },
+   {
+    "id": "third_fleet",
+    "name": "3rd Fleet / Philippines-Eastern DEI Force",
+    "commander": "Takahashi",
+    "base": "davao",
+    "lat": 7.07,
+    "lon": 125.61,
+    "ships": [
+     {
+      "name": "Ashigara",
+      "class": "Myoko",
+      "type": "CA",
+      "note": "Takahashi flagship"
+     },
+     {
+      "name": "Nachi",
+      "class": "Myoko",
+      "type": "CA",
+      "division": "CruDiv 5"
+     },
+     {
+      "name": "Haguro",
+      "class": "Myoko",
+      "type": "CA",
+      "division": "CruDiv 5"
+     },
+     {
+      "name": "Myoko",
+      "class": "Myoko",
+      "type": "CA",
+      "division": "CruDiv 5",
+      "note": "Bomb damage at Davao 4 Jan 1942, out until ~Feb",
+      "approx": true
+     },
+     {
+      "name": "Jintsu",
+      "class": "Sendai",
+      "type": "CL",
+      "division": "DesRon 2 (Tanaka)"
+     },
+     {
+      "name": "Naka",
+      "class": "Sendai",
+      "type": "CL",
+      "division": "DesRon 4 (Nishimura)"
+     },
+     {
+      "name": "Destroyers DesRons 2 and 4 (approx 16)",
+      "class": "Kagero/Asashio/Shiratsuyu",
+      "type": "DD",
+      "count": 16,
+      "approx": true
+     },
+     {
+      "name": "Chitose",
+      "class": "Chitose",
+      "type": "AV"
+     },
+     {
+      "name": "Mizuho",
+      "class": "Mizuho",
+      "type": "AV"
+     }
+    ],
+    "approx": true,
+    "notes": "Eastern DEI advance (Manado, Kendari, Ambon, Makassar, Bali, Timor, Java Sea 27 Feb). Takagi led CruDiv 5 at the Java Sea battle."
+   },
+   {
+    "id": "fourth_fleet",
+    "name": "4th Fleet (South Seas Force)",
+    "commander": "Inoue",
+    "base": "truk",
+    "lat": 7.42,
+    "lon": 151.78,
+    "ships": [
+     {
+      "name": "Kashima",
+      "class": "Katori",
+      "type": "CL",
+      "note": "Inoue flagship"
+     },
+     {
+      "name": "Aoba",
+      "class": "Aoba",
+      "type": "CA",
+      "division": "CruDiv 6 (Goto)"
+     },
+     {
+      "name": "Kinugasa",
+      "class": "Aoba",
+      "type": "CA",
+      "division": "CruDiv 6"
+     },
+     {
+      "name": "Kako",
+      "class": "Furutaka",
+      "type": "CA",
+      "division": "CruDiv 6"
+     },
+     {
+      "name": "Furutaka",
+      "class": "Furutaka",
+      "type": "CA",
+      "division": "CruDiv 6"
+     },
+     {
+      "name": "Tenryu",
+      "class": "Tenryu",
+      "type": "CL",
+      "division": "CruDiv 18"
+     },
+     {
+      "name": "Tatsuta",
+      "class": "Tenryu",
+      "type": "CL",
+      "division": "CruDiv 18"
+     },
+     {
+      "name": "Yubari",
+      "class": "Yubari",
+      "type": "CL",
+      "division": "DesRon 6 (Kajioka)"
+     },
+     {
+      "name": "DesRon 6 (approx 8 old DD)",
+      "class": "Mutsuki/Kamikaze",
+      "type": "DD",
+      "count": 8,
+      "approx": true
+     },
+     {
+      "name": "Okinoshima",
+      "class": "Okinoshima",
+      "type": "CM"
+     },
+     {
+      "name": "Tsugaru",
+      "class": "Tsugaru",
+      "type": "CM"
+     },
+     {
+      "name": "Kiyokawa Maru",
+      "class": "auxiliary",
+      "type": "AV",
+      "approx": true
+     }
+    ],
+    "notes": "CruDiv 6 at Truk area after Wake (back at Truk 10 Jan per combinedfleet). Covers Rabaul (R), Lae-Salamaua (SR), Shortlands, Manus, Tulagi and MO."
+   },
+   {
+    "id": "fifth_fleet",
+    "name": "5th Fleet (Northern Force)",
+    "commander": "Hosogaya",
+    "base": "ominato",
+    "lat": 41.25,
+    "lon": 141.15,
+    "ships": [
+     {
+      "name": "Tama",
+      "class": "Kuma",
+      "type": "CL",
+      "division": "CruDiv 21"
+     },
+     {
+      "name": "Kiso",
+      "class": "Kuma",
+      "type": "CL",
+      "division": "CruDiv 21"
+     },
+     {
+      "name": "Destroyers (approx 4)",
+      "class": "various",
+      "type": "DD",
+      "count": 4,
+      "approx": true
+     }
+    ],
+    "approx": true,
+    "notes": "Northern patrol force. Nachi became Hosogaya's flagship for Operation AL (Wikipedia Midway OOB)."
+   }
+  ],
+  "landAir": [
+   {
+    "base": "kwajalein",
+    "unit": "Chitose Ku (24th Air Flotilla)",
+    "type": "bomber",
+    "aircraft": "G3M Nell",
+    "count": 9,
+    "approx": true,
+    "note": "Roi; 24th Air Flotilla (Goto Eiji) totaled ~51 aircraft in the Marshalls (Wikipedia, Marshalls-Gilberts raids infobox)"
+   },
+   {
+    "base": "maloelap",
+    "unit": "Chitose Ku fighter detachment",
+    "type": "fighter",
+    "aircraft": "A5M4 Claude",
+    "count": 15,
+    "approx": true
+   },
+   {
+    "base": "maloelap",
+    "unit": "Chitose Ku (24th Air Flotilla)",
+    "type": "bomber",
+    "aircraft": "G3M Nell",
+    "count": 9,
+    "approx": true,
+    "note": "Taroa: about 12 twin-engined bombers parked and eight seen taking off on 1 February 1942 (US Navy Combat Narrative, Early Raids in the Pacific Ocean)"
+   },
+   {
+    "base": "jaluit",
+    "unit": "Yokohama Ku",
+    "type": "patrol",
+    "aircraft": "H6K Mavis",
+    "count": 8,
+    "approx": true,
+    "note": "Also detachments at Makin, Wotje, Wake"
+   },
+   {
+    "base": "truk",
+    "unit": "Chitose Ku (24th Air Flotilla)",
+    "type": "bomber",
+    "aircraft": "G3M Nell",
+    "count": 9,
+    "approx": true,
+    "note": "Moved up from Roi for the raids on Rabaul in the first days of January (Pacific Wrecks); half the unit, the other half still counted at Kwajalein"
+   },
+   {
+    "base": "truk",
+    "unit": "Chitose Ku fighter detachment",
+    "type": "fighter",
+    "aircraft": "A5M4 Claude",
+    "count": 9,
+    "approx": true,
+    "note": "Strength inferred: no source found for the fighters at Truk that month"
+   },
+   {
+    "base": "truk",
+    "unit": "Yokohama Ku detachment",
+    "type": "patrol",
+    "aircraft": "H6K Mavis",
+    "count": 4,
+    "approx": true,
+    "note": "Inferred; taken from the unit at Jaluit"
+   },
+   {
+    "base": "wake",
+    "unit": "Chitose Ku detachment",
+    "type": "fighter",
+    "aircraft": "A5M4 Claude",
+    "count": 6,
+    "approx": true
+   },
+   {
+    "base": "davao",
+    "unit": "23rd Air Flotilla (Tainan Ku, 3rd Ku, Takao Ku)",
+    "type": "fighter",
+    "aircraft": "A6M2 Zero / C5M",
+    "count": 60,
+    "approx": true,
+    "note": "11th Air Fleet (Tsukahara). Moving south with the DEI advance (Jolo, Manado, Kendari, Balikpapan, Bali)"
+   },
+   {
+    "base": "davao",
+    "unit": "21st/23rd Air Flotilla bombers (Kanoya, 1st Ku, Takao Ku)",
+    "type": "bomber",
+    "aircraft": "G4M Betty / G3M Nell",
+    "count": 90,
+    "approx": true
+   },
+   {
+    "base": "saigon",
+    "unit": "22nd Air Flotilla (Genzan, Mihoro Ku)",
+    "type": "bomber",
+    "aircraft": "G3M Nell",
+    "count": 60,
+    "approx": true,
+    "background": true,
+    "note": "Malaya/Sumatra; Genzan Ku later to Rabaul (25 G3M at Coral Sea time)"
+   },
+   {
+    "base": "saipan",
+    "unit": "Seaplane/patrol units",
+    "type": "patrol",
+    "aircraft": "H6K / E13A",
+    "count": 8,
+    "approx": true
+   }
+  ],
+  "admirals": [
+   {
+    "name": "Isoroku Yamamoto",
+    "rank": "ADM",
+    "traits": [
+     "gambler",
+     "strategic",
+     "decisive-battle seeker",
+     "complex plans"
+    ],
+    "available": "1942-01-01",
+    "notes": "C-in-C Combined Fleet. Drove the Midway plan to force a decisive battle; favored dispersed, multi-phase operations. Afloat in Yamato at Midway, at Truk from Aug 1942."
+   },
+   {
+    "name": "Chuichi Nagumo",
+    "rank": "VADM",
+    "traits": [
+     "cautious",
+     "conservative",
+     "by-the-book",
+     "hesitant under ambiguity"
+    ],
+    "available": "1942-01-01",
+    "notes": "1st Air Fleet; 3rd Fleet (carriers) from 14 Jul 1942; led carriers at Eastern Solomons and Santa Cruz. Relieved by Ozawa 11 Nov 1942 (approx).",
+    "unavailable": "1942-11-11"
+   },
+   {
+    "name": "Tamon Yamaguchi",
+    "rank": "RADM",
+    "traits": [
+     "aggressive",
+     "air-minded",
+     "decisive",
+     "pushes superiors"
+    ],
+    "available": "1942-01-01",
+    "notes": "CarDiv 2 (Hiryu). Urged immediate strike at Midway; went down with Hiryu 5 Jun 1942 (JST).",
+    "killed": "1942-06-05"
+   },
+   {
+    "name": "Nobutake Kondo",
+    "rank": "VADM",
+    "traits": [
+     "orthodox",
+     "surface-minded",
+     "competent",
+     "deliberate"
+    ],
+    "available": "1942-01-01",
+    "notes": "2nd Fleet throughout 1942: Southern Force Main Body, Midway Invasion Force, Advance Force in the Solomons; commanded the 14-15 Nov 1942 battleship action (Kirishima lost)."
+   },
+   {
+    "name": "Shigeyoshi Inoue",
+    "rank": "VADM",
+    "traits": [
+     "intellectual",
+     "air-power theorist",
+     "cautious operationally"
+    ],
+    "available": "1942-01-01",
+    "notes": "4th Fleet at Truk; overall commander of Operation MO; postponed the Port Moresby landing after Shoho's loss (criticized as timid). Left for the Naval Academy late Oct 1942.",
+    "unavailable": "1942-10-26",
+    "approx": true
+   },
+   {
+    "name": "Takeo Takagi",
+    "rank": "VADM",
+    "traits": [
+     "surface officer",
+     "methodical",
+     "competent"
+    ],
+    "available": "1942-01-01",
+    "notes": "CruDiv 5; won the Battle of the Java Sea (27 Feb 1942); commanded the MO Carrier Striking Force (with Hara as air OTC) at Coral Sea; CruDiv 5 in the Midway Invasion Force."
+   },
+   {
+    "name": "Chuichi Hara",
+    "rank": "RADM",
+    "traits": [
+     "blunt",
+     "aggressive",
+     "self-critical"
+    ],
+    "available": "1942-01-01",
+    "notes": "CarDiv 5 (Shokaku, Zuikaku) through Coral Sea; from 14 Jul 1942 CruDiv 8 (Tone, Chikuma) and led the detached Ryujo group at Eastern Solomons.",
+    "approx": true
+   },
+   {
+    "name": "Gunichi Mikawa",
+    "rank": "VADM",
+    "traits": [
+     "night-fighting expert",
+     "bold in plan",
+     "cautious in exploitation"
+    ],
+    "available": "1942-01-01",
+    "notes": "BatDiv 3 (Indian Ocean, Midway); 8th Fleet (Rabaul/Kavieng) from 14 Jul 1942 to 1 Apr 1943. Won Savo Island but withdrew without attacking transports; bombarded Henderson 13-14 Nov (Wikipedia)."
+   },
+   {
+    "name": "Raizo Tanaka",
+    "rank": "RADM",
+    "traits": [
+     "tenacious",
+     "torpedo specialist",
+     "night-fighter",
+     "resourceful"
+    ],
+    "available": "1942-01-01",
+    "notes": "DesRon 2 (Jintsu). Midway transport escort; ran Guadalcanal reinforcement and the Tokyo Express; wounded 25 Aug and 12 Dec; won Tassafaronga 30 Nov; relieved 29 Dec 1942 (Wikipedia).",
+    "unavailable": "1942-12-29"
+   },
+   {
+    "name": "Kakuji Kakuta",
+    "rank": "RADM",
+    "traits": [
+     "aggressive",
+     "hard-driving",
+     "risk-taking"
+    ],
+    "available": "1942-01-01",
+    "notes": "CarDiv 4 (Ryujo; Junyo from May) for Dutch Harbor raids; CarDiv 2 (Junyo, Hiyo) from Jul 1942; flag in Junyo at Santa Cruz (combinedfleet: from 22 Oct)."
+   },
+   {
+    "name": "Boshiro Hosogaya",
+    "rank": "VADM",
+    "traits": [
+     "cautious",
+     "methodical",
+     "northern specialist"
+    ],
+    "available": "1942-01-01",
+    "notes": "5th Fleet / Northern Area Force; commanded Operation AL (Kiska, Attu occupation) in Nachi. Relieved after the Komandorski action (Mar 1943)."
+   },
+   {
+    "name": "Aritomo Goto",
+    "rank": "RADM",
+    "traits": [
+     "experienced",
+     "confident",
+     "surprised at night"
+    ],
+    "available": "1942-01-01",
+    "notes": "Extra: CruDiv 6 (Aoba); covered Rabaul, Lae, MO (Main Body with Shoho); mortally wounded at Cape Esperance, died 12 Oct 1942 (combinedfleet).",
+    "killed": "1942-10-12"
+   },
+   {
+    "name": "Hiroaki Abe",
+    "rank": "RADM",
+    "traits": [
+     "cautious",
+     "conservative"
+    ],
+    "available": "1942-01-01",
+    "notes": "Extra: CruDiv 8 at Pearl Harbor and Midway; Vanguard Force commander at Eastern Solomons and Santa Cruz; lost Hiei 13 Nov 1942 and was retired.",
+    "unavailable": "1942-11-14",
+    "approx": true
+   },
+   {
+    "name": "Nishizo Tsukahara",
+    "rank": "VADM",
+    "traits": [
+     "air commander",
+     "persistent"
+    ],
+    "available": "1942-01-01",
+    "unavailable": "1942-10-01",
+    "notes": "Extra: 11th Air Fleet commander from 10 Sep 1941; relieved by Jin'ichi Kusaka 1 Oct 1942 (Wikipedia, 11th Air Fleet)."
+   },
+   {
+    "name": "Jisaburo Ozawa",
+    "rank": "VADM",
+    "traits": [
+     "innovative",
+     "air-minded",
+     "aggressive"
+    ],
+    "available": "1942-01-01",
+    "notes": "Extra: Malaya Force (background) early 1942; succeeded Nagumo at 3rd Fleet in Nov 1942.",
+    "approx": true
+   }
+  ]
+ },
+ "reinforcements": [
+  {
+   "date": "1942-01-12",
+   "side": "us",
+   "kind": "ship",
+   "name": "Pennsylvania",
+   "class": "Pennsylvania",
+   "type": "BB",
+   "arrives": "san_francisco",
+   "notes": "Hunters Point repairs 1-12 Jan 1942; joins TF 1 (Wikipedia, USS Pennsylvania)."
+  },
+  {
+   "date": "1942-01-22",
+   "side": "us",
+   "kind": "ship",
+   "name": "Mississippi",
+   "class": "New Mexico",
+   "type": "BB",
+   "arrives": "san_francisco",
+   "notes": "Transferred from Atlantic (left Iceland 9 Dec 1941); West Coast convoy escort and TF 1 (Wikipedia)."
+  },
+  {
+   "date": "1942-01-22",
+   "side": "us",
+   "kind": "ship",
+   "name": "New Mexico",
+   "class": "New Mexico",
+   "type": "BB",
+   "arrives": "san_francisco",
+   "notes": "Transferred from Atlantic with Mississippi and Idaho; arrival date assumed same as Mississippi.",
+   "approx": true
+  },
+  {
+   "date": "1942-01-22",
+   "side": "us",
+   "kind": "ship",
+   "name": "Idaho",
+   "class": "New Mexico",
+   "type": "BB",
+   "arrives": "san_francisco",
+   "notes": "Transferred from Atlantic; arrival date assumed same as Mississippi.",
+   "approx": true
+  },
+  {
+   "date": "1942-01-26",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Shoho",
+   "class": "Zuiho",
+   "type": "CVL",
+   "arrives": "yokosuka",
+   "notes": "Converted from sub tender Tsurugisaki. Sources differ on completion (combinedfleet as summarized: 30 Nov 1941; Wikipedia: 26 Jan 1942). Ferried Zeros to Rabaul Feb 1942; MO air group 12 fighters (A6M2/A5M4) + 6 B5N (combinedfleet 24 Apr).",
+   "approx": true
+  },
+  {
+   "date": "1942-01-30",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "Yokohama Air Group flying boats",
+   "type": "patrol",
+   "arrives": "rabaul",
+   "notes": "H6K flying boats of the Yokohama Ku moved up to Rabaul in late January 1942 and searched from there; one found TF 11 on 20 Feb and brought on the 4th Ku attack (Lundstrom, The First Team; Wikipedia, Action off Bougainville). Count approximate.",
+   "aircraft": "H6K Mavis",
+   "count": 6,
+   "approx": true
+  },
+  {
+   "date": "1942-02-10",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "4th Air Group (4th Ku)",
+   "type": "bomber",
+   "arrives": "rabaul",
+   "notes": "Formed at Rabaul ~10 Feb 1942; 17 G4M attacked TF 11 on 20 Feb (15 lost) (Wikipedia, Action off Bougainville).",
+   "aircraft": "G4M1 Betty",
+   "count": 18,
+   "approx": true
+  },
+  {
+   "date": "1942-02-17",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "4th Ku / Chitose fighters ferried by Shoho",
+   "type": "fighter",
+   "arrives": "rabaul",
+   "notes": "Unassembled A6M2 delivered to Rabaul 17 Feb (combinedfleet Shoho).",
+   "aircraft": "A6M2 / A5M4",
+   "count": 12,
+   "approx": true
+  },
+  {
+   "date": "1942-02-26",
+   "side": "us",
+   "kind": "ship",
+   "name": "Maryland",
+   "class": "Colorado",
+   "type": "BB",
+   "arrives": "puget_sound",
+   "notes": "Left Puget Sound repaired 26 Feb 1942 (DANFS via hyperwar)."
+  },
+  {
+   "date": "1942-02-26",
+   "side": "us",
+   "kind": "ship",
+   "name": "Tennessee",
+   "class": "Tennessee",
+   "type": "BB",
+   "arrives": "puget_sound",
+   "notes": "Returned Feb 1942 (navalgazing.net, Battleships of Pearl Harbor pt 2); exact day assumed.",
+   "approx": true
+  },
+  {
+   "date": "1942-03-20",
+   "side": "us",
+   "kind": "ship",
+   "name": "Hornet",
+   "class": "Yorktown",
+   "type": "CV",
+   "arrives": "san_diego",
+   "notes": "Left Norfolk 4 Mar, Panama 11 Mar, San Diego 20 Mar; loaded 16 B-25s at Alameda 1 Apr (DANFS). Air group VF-8/VB-8/VS-8/VT-8 inexperienced."
+  },
+  {
+   "date": "1942-03-20",
+   "side": "us",
+   "kind": "airGroup",
+   "name": "Hornet Air Group",
+   "arrives": "san_diego",
+   "notes": "At Midway: 27 F4F-4, 19 SBD (VB-8), 18 SBD (VS-8), 15 TBD (VT-8) (Wikipedia Midway OOB). Unable to operate normally during Doolittle raid (deck full of B-25s).",
+   "F": 27,
+   "D": 37,
+   "T": 15,
+   "types": {
+    "F": "F4F-4",
+    "D": "SBD-3",
+    "T": "TBD-1"
+   }
+  },
+  {
+   "date": "1942-03-26",
+   "side": "us",
+   "kind": "ship",
+   "name": "Lexington (refit)",
+   "class": "Lexington",
+   "type": "CV",
+   "arrives": "pearl",
+   "notes": "Arrived Pearl 26 Mar; 8-inch turrets removed, AA added; sails 15 Apr (Wikipedia). Treat as ~3-week availability gap."
+  },
+  {
+   "date": "1942-03-31",
+   "side": "us",
+   "kind": "ship",
+   "name": "Colorado",
+   "class": "Colorado",
+   "type": "BB",
+   "arrives": "puget_sound",
+   "notes": "Overhaul begun mid-1941 completed early 1942; exact date not confirmed.",
+   "approx": true
+  },
+  {
+   "date": "1942-04-01",
+   "side": "us",
+   "kind": "admiral",
+   "name": "Aubrey W. Fitch",
+   "arrives": "pearl",
+   "notes": "Assumes TF 11 (Lexington)."
+  },
+  {
+   "date": "1942-04-01",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "25th Air Flotilla (Tainan Ku)",
+   "type": "fighter",
+   "arrives": "lae",
+   "notes": "As of 1 May 1942: Tainan Ku 18 A6M + 6 A5M at Lae/Rabaul (Wikipedia Coral Sea OOB). Formation ~1 Apr approximate.",
+   "aircraft": "A6M2 Zero",
+   "count": 24,
+   "approx": true
+  },
+  {
+   "date": "1942-04-15",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "Genzan Ku",
+   "type": "bomber",
+   "arrives": "rabaul",
+   "notes": "25 G3M Nell at Rabaul as of 1 May 1942 (27 per another source).",
+   "aircraft": "G3M Nell",
+   "count": 25,
+   "approx": true
+  },
+  {
+   "date": "1942-04-15",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "Yokohama Ku (Rabaul/Shortland/Tulagi)",
+   "type": "patrol",
+   "arrives": "rabaul",
+   "notes": "12 H6K + 9 A6M2-N as of 1 May 1942.",
+   "aircraft": "H6K Mavis / A6M2-N Rufe",
+   "count": 21,
+   "approx": true
+  },
+  {
+   "date": "1942-04-20",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VMF-211 (F2A-3)",
+   "type": "fighter",
+   "arrives": "palmyra",
+   "notes": "14 F2A flown off Lexington at Palmyra (Lexington departed Pearl 15 Apr; Wikipedia).",
+   "aircraft": "F2A-3 Buffalo",
+   "count": 14,
+   "approx": true
+  },
+  {
+   "date": "1942-05-03",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Junyo",
+   "class": "Hiyo",
+   "type": "CV",
+   "arrives": "kure",
+   "notes": "Commissioned 3 May 1942, CarDiv 4 with Ryujo; AL force (Dutch Harbor 3-4 Jun) with 18 A6M2 + 15 D3A1; Truk 9 Oct; Santa Cruz (combinedfleet). Speed ~25.5 kn."
+  },
+  {
+   "date": "1942-05-03",
+   "side": "jp",
+   "kind": "airGroup",
+   "name": "Junyo Air Group",
+   "arrives": "kure",
+   "notes": "Oct 1942: 21 A6M2, 18 D3A1, 9 B5N2 (combinedfleet).",
+   "F": 21,
+   "D": 18,
+   "T": 9,
+   "types": {
+    "F": "A6M2",
+    "D": "D3A1",
+    "T": "B5N2"
+   }
+  },
+  {
+   "date": "1942-05-04",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Kaga (repaired)",
+   "class": "Kaga",
+   "type": "CV",
+   "arrives": "kure",
+   "notes": "Palau reef grounding 9 Feb; Sasebo dock 27 Mar-4 May 1942; missed Indian Ocean raid (combinedfleet)."
+  },
+  {
+   "date": "1942-05-15",
+   "side": "us",
+   "kind": "ship",
+   "name": "San Diego",
+   "class": "Atlanta",
+   "type": "CL",
+   "arrives": "pearl",
+   "notes": "AA cruiser; in Pacific by mid-1942 (screened Hornet/Saratoga groups later); date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-05-17",
+   "side": "us",
+   "kind": "admiral",
+   "name": "Robert L. Ghormley",
+   "arrives": "noumea",
+   "notes": "COMSOPAC (date per Wikipedia; many accounts put HQ at Auckland first).",
+   "approx": true
+  },
+  {
+   "date": "1942-05-25",
+   "side": "us",
+   "kind": "ship",
+   "name": "Saratoga",
+   "class": "Lexington",
+   "type": "CV",
+   "arrives": "san_diego",
+   "notes": "Left Puget Sound 22 May, San Diego 25 May, Pearl 6 Jun 1942 (DANFS). 8-inch guns removed, modern AA battery. Transferred 34 aircraft to Hornet/Enterprise in June."
+  },
+  {
+   "date": "1942-05-26",
+   "side": "us",
+   "kind": "ship",
+   "name": "Atlanta",
+   "class": "Atlanta",
+   "type": "CL",
+   "arrives": "pearl",
+   "notes": "New AA cruiser; screened TF 16 at Midway (NHHC narrative). Arrival date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-05-26",
+   "side": "us",
+   "kind": "landAir",
+   "name": "Midway reinforcement (MAG-22 VMF-221 F4Fs, VMSB-241 SBDs)",
+   "type": "dive",
+   "arrives": "midway",
+   "notes": "By 3 Jun: VMF-221 21 F2A-3 + 7 F4F-3; VMSB-241 18 SBD-2 + 16 SB2U-3 (NHHC combat narrative). Delivered largely by aircraft transport Kitty Hawk ~26 May (approx).",
+   "aircraft": "SBD-2 / F4F-3",
+   "count": 25,
+   "approx": true
+  },
+  {
+   "date": "1942-05-31",
+   "side": "us",
+   "kind": "landAir",
+   "name": "Army bombers at Midway (B-17E, B-26)",
+   "type": "bomber",
+   "arrives": "midway",
+   "notes": "17 B-17 and 4 B-26 on 3 Jun (NHHC combat narrative).",
+   "aircraft": "B-17E / B-26",
+   "count": 21
+  },
+  {
+   "date": "1942-05-31",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VT-8 detachment (TBF-1)",
+   "type": "bomber",
+   "arrives": "midway",
+   "notes": "6 TBF-1 (NHHC narrative); 5 lost 4 Jun.",
+   "aircraft": "TBF-1 Avenger",
+   "count": 6
+  },
+  {
+   "date": "1942-05-31",
+   "side": "us",
+   "kind": "landAir",
+   "name": "Midway PBY patrol force",
+   "type": "patrol",
+   "arrives": "midway",
+   "notes": "14 PBY-5 + 16 PBY-5A on 3 Jun (NHHC narrative).",
+   "aircraft": "PBY-5/5A",
+   "count": 30
+  },
+  {
+   "date": "1942-05-31",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Unyo",
+   "class": "Taiyo",
+   "type": "CVE",
+   "arrives": "yokosuka",
+   "notes": "Escort carrier, aircraft ferry/transport only. Date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-06-01",
+   "side": "us",
+   "kind": "ship",
+   "name": "Long Island",
+   "class": "Long Island",
+   "type": "CVE",
+   "arrives": "san_francisco",
+   "notes": "Escort carrier; sortied with TF 1 on 5 Jun 1942 (USNI 'Market Street Commandos'). Ferried VMF-223/VMSB-232 to Guadalcanal 20 Aug. Wikipedia's North Carolina article instead lists her transiting Panama with Wasp on 10 Jun; arrival date uncertain.",
+   "approx": true
+  },
+  {
+   "date": "1942-06-01",
+   "side": "us",
+   "kind": "landAir",
+   "name": "11th Air Force (Alaska)",
+   "type": "fighter",
+   "arrives": "cold_bay",
+   "notes": "As of 1 Jun 1942: 95 P-40 split between Fort Randall and Fort Glenn; 10 B-17 and 34 B-18 at Elmendorf (Wikipedia, Aleutian Islands campaign).",
+   "aircraft": "P-40",
+   "count": 95
+  },
+  {
+   "date": "1942-06-06",
+   "side": "us",
+   "kind": "airGroup",
+   "name": "Saratoga Air Group (VF-5, VB-3, VS-3, VT-8 det.)",
+   "arrives": "pearl",
+   "notes": "Composition varied; at Watchtower ~34 F4F-4, 37 SBD-3, 16 TBF-1 (approx, Lundstrom).",
+   "F": 34,
+   "D": 37,
+   "T": 16,
+   "types": {
+    "F": "F4F-4",
+    "D": "SBD-3",
+    "T": "TBF-1"
+   },
+   "approx": true
+  },
+  {
+   "date": "1942-06-15",
+   "side": "us",
+   "kind": "landAir",
+   "name": "67th Fighter Squadron (P-39/P-400)",
+   "type": "fighter",
+   "arrives": "noumea",
+   "notes": "Army fighters on New Caledonia from ~Mar 1942; 5 P-400 to Guadalcanal 22 Aug (Wikipedia, Cactus Air Force). Date approximate.",
+   "aircraft": "P-39 / P-400",
+   "count": 40,
+   "approx": true
+  },
+  {
+   "date": "1942-06-19",
+   "side": "us",
+   "kind": "ship",
+   "name": "Wasp",
+   "class": "Wasp",
+   "type": "CV",
+   "arrives": "san_diego",
+   "notes": "Left Norfolk 6 Jun, Panama 10 Jun, San Diego 19 Jun; sailed for Tonga 1 Jul (DANFS). Air group VF-71, VS-71, VS-72, VT-7 (F4F-4, SBD-3, TBF-1)."
+  },
+  {
+   "date": "1942-06-19",
+   "side": "us",
+   "kind": "airGroup",
+   "name": "Wasp Air Group",
+   "arrives": "san_diego",
+   "notes": "Approx 29 F4F-4, 30 SBD-3, 10 TBF-1 at Watchtower (Lundstrom; approx). DANFS: first strike 7 Aug was 16 F4F and 15 SBD.",
+   "F": 29,
+   "D": 30,
+   "T": 10,
+   "types": {
+    "F": "F4F-4",
+    "D": "SBD-3",
+    "T": "TBF-1"
+   },
+   "approx": true
+  },
+  {
+   "date": "1942-06-19",
+   "side": "us",
+   "kind": "ship",
+   "name": "San Juan",
+   "class": "Atlanta",
+   "type": "CL",
+   "arrives": "san_diego",
+   "notes": "AA cruiser accompanying Wasp to the Pacific; date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-06-19",
+   "side": "us",
+   "kind": "ship",
+   "name": "Quincy",
+   "class": "New Orleans",
+   "type": "CA",
+   "arrives": "san_diego",
+   "notes": "Came from Atlantic with Wasp group (sunk at Savo 9 Aug). Date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-06-19",
+   "side": "us",
+   "kind": "ship",
+   "name": "North Carolina",
+   "class": "North Carolina",
+   "type": "BB",
+   "arrives": "san_diego",
+   "notes": "Transited Panama 10 Jun with Wasp; TF 18 (Noyes) 15 Jun; at Pearl ~11 Jul; screened Enterprise at Watchtower and Eastern Solomons (Wikipedia). Fast BB able to escort carriers.",
+   "approx": true
+  },
+  {
+   "date": "1942-06-27",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Shokaku (repaired)",
+   "class": "Shokaku",
+   "type": "CV",
+   "arrives": "kure",
+   "notes": "Coral Sea damage; Kure 17 May, drydock 16-27 Jun 1942 (combinedfleet). Air group rebuilt for Aug."
+  },
+  {
+   "date": "1942-07-01",
+   "side": "us",
+   "kind": "ship",
+   "name": "Raleigh",
+   "class": "Omaha",
+   "type": "CL",
+   "arrives": "pearl",
+   "notes": "Repaired at Mare Island after 7 Dec torpedo/bomb damage; served in Aleutians later 1942. Date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-07-14",
+   "side": "jp",
+   "kind": "admiral",
+   "name": "Gunichi Mikawa (8th Fleet, Rabaul)",
+   "arrives": "rabaul",
+   "notes": "8th Fleet formed 14 Jul 1942 (Wikipedia). Same day the carriers were reorganized as Nagumo's 3rd Fleet: CarDiv 1 (Shokaku, Zuikaku, Zuiho), CarDiv 2 (Junyo, Hiyo, Ryujo)."
+  },
+  {
+   "date": "1942-07-18",
+   "side": "us",
+   "kind": "admiral",
+   "name": "Richmond Kelly Turner",
+   "arrives": "wellington",
+   "notes": "Amphibious Force South Pacific.",
+   "approx": true
+  },
+  {
+   "date": "1942-07-28",
+   "side": "us",
+   "kind": "landAir",
+   "name": "11th Bombardment Group (B-17E)",
+   "type": "bomber",
+   "arrives": "espiritu_santo",
+   "notes": "B-17s staging through Efate/Espiritu Santo against Guadalcanal before and during Watchtower (approx).",
+   "aircraft": "B-17E",
+   "count": 27,
+   "approx": true
+  },
+  {
+   "date": "1942-07-31",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Hiyo",
+   "class": "Hiyo",
+   "type": "CV",
+   "arrives": "kure",
+   "notes": "Commissioned 31 Jul 1942; Truk 9 Oct; generator-room fire 21 Oct, missed Santa Cruz; air group sent to Rabaul (combinedfleet)."
+  },
+  {
+   "date": "1942-07-31",
+   "side": "jp",
+   "kind": "airGroup",
+   "name": "Hiyo Air Group",
+   "arrives": "kure",
+   "notes": "4 Oct 1942: 21 A6M2, 18 D3A1, 9 B5N2 (combinedfleet).",
+   "F": 21,
+   "D": 18,
+   "T": 9,
+   "types": {
+    "F": "A6M2",
+    "D": "D3A1",
+    "T": "B5N2"
+   }
+  },
+  {
+   "date": "1942-08-01",
+   "side": "us",
+   "kind": "ship",
+   "name": "Helena",
+   "class": "St. Louis",
+   "type": "CL",
+   "arrives": "pearl",
+   "notes": "Repaired at Mare Island after 7 Dec torpedo; with SoPac forces by Sep 1942 (Cape Esperance). Date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-08-01",
+   "side": "us",
+   "kind": "ship",
+   "name": "Boise",
+   "class": "Brooklyn",
+   "type": "CL",
+   "arrives": "pearl",
+   "notes": "Ex-Asiatic Fleet, repaired after Jan 1942 grounding; Cape Esperance 11 Oct. Date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-08-05",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Musashi",
+   "class": "Yamato",
+   "type": "BB",
+   "arrives": "kure",
+   "notes": "Commissioned 5 Aug 1942; working up; did not reach Truk until Jan 1943 (approx). Not combat-ready in 1942.",
+   "approx": true
+  },
+  {
+   "date": "1942-08-07",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "Misawa Ku",
+   "type": "bomber",
+   "arrives": "rabaul",
+   "notes": "27 Type 1 bombers from Tinian to Rabaul 7-8 Aug (Lundstrom via Wikipedia).",
+   "aircraft": "G4M1 Betty",
+   "count": 27
+  },
+  {
+   "date": "1942-08-07",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "2nd Ku",
+   "type": "dive",
+   "arrives": "rabaul",
+   "notes": "D3A1 and A6M3 (count not stated in source).",
+   "aircraft": "D3A1 / A6M3",
+   "count": 16,
+   "approx": true
+  },
+  {
+   "date": "1942-08-20",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VMF-223",
+   "type": "fighter",
+   "arrives": "guadalcanal",
+   "notes": "From Long Island; Maj. John L. Smith (Wikipedia, Cactus Air Force).",
+   "aircraft": "F4F-4 Wildcat",
+   "count": 19
+  },
+  {
+   "date": "1942-08-20",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VMSB-232",
+   "type": "dive",
+   "arrives": "guadalcanal",
+   "notes": "From Long Island; Lt Col Mangrum.",
+   "aircraft": "SBD-3 Dauntless",
+   "count": 12
+  },
+  {
+   "date": "1942-08-20",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "Kisarazu Ku",
+   "type": "bomber",
+   "arrives": "kavieng",
+   "notes": "Type 1 bombers (~19, ambiguous in source).",
+   "aircraft": "G4M1 Betty",
+   "count": 19,
+   "approx": true
+  },
+  {
+   "date": "1942-08-22",
+   "side": "us",
+   "kind": "landAir",
+   "name": "67th Fighter Squadron detachment",
+   "type": "fighter",
+   "arrives": "guadalcanal",
+   "notes": "Maj. Dale Brannon.",
+   "aircraft": "P-400 Airacobra",
+   "count": 5
+  },
+  {
+   "date": "1942-08-24",
+   "side": "us",
+   "kind": "landAir",
+   "name": "Enterprise 'Flight 300'",
+   "type": "dive",
+   "arrives": "guadalcanal",
+   "notes": "Enterprise SBDs unable to land on carrier stayed at Henderson.",
+   "aircraft": "SBD-3",
+   "count": 11
+  },
+  {
+   "date": "1942-08-28",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "R-Area Air Force (Jojima)",
+   "type": "patrol",
+   "arrives": "shortland",
+   "notes": "Seaplane force at Shortland/Rekata Bay (Kamikawa Maru, Chitose etc. aircraft).",
+   "aircraft": "F1M Pete / E13A Jake / A6M2-N",
+   "count": 24,
+   "approx": true
+  },
+  {
+   "date": "1942-08-30",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VMF-224",
+   "type": "fighter",
+   "arrives": "guadalcanal",
+   "notes": "Maj. Robert Galer; 'late Aug' in source.",
+   "aircraft": "F4F-4",
+   "count": 19,
+   "approx": true
+  },
+  {
+   "date": "1942-08-30",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VMSB-231",
+   "type": "dive",
+   "arrives": "guadalcanal",
+   "notes": "'Late Aug' in source.",
+   "aircraft": "SBD-3",
+   "count": 12,
+   "approx": true
+  },
+  {
+   "date": "1942-08-31",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "6th Ku Zeros",
+   "type": "fighter",
+   "arrives": "rabaul",
+   "notes": "13 A6M joining 2nd Ku (Miller via Wikipedia).",
+   "aircraft": "A6M",
+   "count": 13
+  },
+  {
+   "date": "1942-09-02",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "Chitose Ku bombers",
+   "type": "bomber",
+   "arrives": "kavieng",
+   "notes": "10 Type 1 bombers (Lundstrom via Wikipedia).",
+   "aircraft": "G4M1",
+   "count": 10
+  },
+  {
+   "date": "1942-09-04",
+   "side": "us",
+   "kind": "ship",
+   "name": "South Dakota",
+   "class": "South Dakota",
+   "type": "BB",
+   "arrives": "tongatapu",
+   "notes": "Left Philadelphia 15 Aug; Tonga 4 Sep; grounded 6 Sep, repaired at Pearl 23-28 Sep; Santa Cruz 26 Oct (Wikipedia)."
+  },
+  {
+   "date": "1942-09-10",
+   "side": "us",
+   "kind": "ship",
+   "name": "Juneau",
+   "class": "Atlanta",
+   "type": "CL",
+   "arrives": "espiritu_santo",
+   "notes": "AA cruiser; at Espiritu Santo with Wasp survivors 16 Sep (ww2db); arrival in theater approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-09-11",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VF-5 (from Saratoga)",
+   "type": "fighter",
+   "arrives": "guadalcanal",
+   "notes": "Wikipedia table gives 4 Sep citing Lundstrom; most accounts give 11 Sep. Treat as ~24 F4F.",
+   "aircraft": "F4F-4",
+   "count": 24,
+   "approx": true
+  },
+  {
+   "date": "1942-09-13",
+   "side": "us",
+   "kind": "landAir",
+   "name": "Hornet/Wasp fighters, VS-3, VT-8",
+   "type": "dive",
+   "arrives": "guadalcanal",
+   "notes": "18 F4F, 12 SBD (VS-3), 6 TBF (VT-8) (Lundstrom via Wikipedia).",
+   "aircraft": "F4F / SBD / TBF",
+   "count": 36
+  },
+  {
+   "date": "1942-09-14",
+   "side": "us",
+   "kind": "ship",
+   "name": "Washington",
+   "class": "North Carolina",
+   "type": "BB",
+   "arrives": "tongatapu",
+   "notes": "Left Brooklyn 23 Aug, Panama 28 Aug, Tonga 14 Sep 1942 with Lee (BatDiv 6) (Wikipedia)."
+  },
+  {
+   "date": "1942-09-14",
+   "side": "us",
+   "kind": "admiral",
+   "name": "Willis A. Lee",
+   "arrives": "tongatapu",
+   "notes": "BatDiv 6 with Washington."
+  },
+  {
+   "date": "1942-09-15",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "26th Air Flotilla",
+   "type": "bomber",
+   "arrives": "rabaul",
+   "notes": "Second flotilla to Rabaul in Sep-Oct 1942; strength approximate.",
+   "aircraft": "G4M / A6M",
+   "count": 45,
+   "approx": true
+  },
+  {
+   "date": "1942-09-20",
+   "side": "us",
+   "kind": "ship",
+   "name": "Copahee",
+   "class": "Bogue",
+   "type": "CVE",
+   "arrives": "espiritu_santo",
+   "notes": "Aircraft ferry: flew Marine aircraft to Guadalcanal late Sep-Oct 1942; date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-10-01",
+   "side": "jp",
+   "kind": "admiral",
+   "name": "Jin'ichi Kusaka",
+   "arrives": "rabaul",
+   "notes": "Commander 11th Air Fleet from 1 Oct 1942 (Southeast Area Fleet from 24 Dec 1942)."
+  },
+  {
+   "date": "1942-10-09",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VMF-121 (MAG-14)",
+   "type": "fighter",
+   "arrives": "guadalcanal",
+   "notes": "Delivered by Copahee; date approximate.",
+   "aircraft": "F4F-4",
+   "count": 20,
+   "approx": true
+  },
+  {
+   "date": "1942-10-15",
+   "side": "us",
+   "kind": "ship",
+   "name": "Nassau",
+   "class": "Bogue",
+   "type": "CVE",
+   "arrives": "pearl",
+   "notes": "Aircraft ferry/transport in the Pacific from autumn 1942; date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-10-16",
+   "side": "us",
+   "kind": "ship",
+   "name": "Enterprise (repaired)",
+   "class": "Yorktown",
+   "type": "CV",
+   "arrives": "pearl",
+   "notes": "Repaired at Pearl 10 Sep-16 Oct 1942 after Eastern Solomons (Wikipedia citing DANFS). New air group CVG-10 (VF-10, VB-10, VS-10, VT-10)."
+  },
+  {
+   "date": "1942-10-16",
+   "side": "us",
+   "kind": "airGroup",
+   "name": "Air Group 10 (Enterprise)",
+   "arrives": "pearl",
+   "notes": "Approx 34 F4F-4, 36 SBD-3, 13 TBF-1 at Santa Cruz (approx; Lundstrom). Santa Cruz US total 63 F4F, 47 SBD, 26 TBF across Enterprise and Hornet (Wikipedia footnote).",
+   "F": 34,
+   "D": 36,
+   "T": 13,
+   "types": {
+    "F": "F4F-4",
+    "D": "SBD-3",
+    "T": "TBF-1"
+   },
+   "approx": true
+  },
+  {
+   "date": "1942-10-16",
+   "side": "us",
+   "kind": "landAir",
+   "name": "VMF-212",
+   "type": "fighter",
+   "arrives": "guadalcanal",
+   "notes": "Moved up from Efate; date approximate.",
+   "aircraft": "F4F-4",
+   "count": 19,
+   "approx": true
+  },
+  {
+   "date": "1942-10-18",
+   "side": "us",
+   "kind": "admiral",
+   "name": "William F. Halsey Jr. (COMSOPAC)",
+   "arrives": "noumea",
+   "notes": "Relieves Ghormley; returns from illness (out from ~26 May)."
+  },
+  {
+   "date": "1942-10-23",
+   "side": "jp",
+   "kind": "landAir",
+   "name": "Hiyo air group ashore",
+   "type": "fighter",
+   "arrives": "rabaul",
+   "notes": "16 A6M2 + 17 D3A2 sent to Rabaul after Hiyo's breakdown (combinedfleet).",
+   "aircraft": "A6M2 / D3A2",
+   "count": 33
+  },
+  {
+   "date": "1942-11-11",
+   "side": "us",
+   "kind": "ship",
+   "name": "Enterprise (Noumea patch)",
+   "class": "Yorktown",
+   "type": "CV",
+   "arrives": "noumea",
+   "notes": "Sailed 11 Nov with Vestal repair crews still aboard; forward elevator inoperable (Wikipedia). Treat as reduced-capability carrier."
+  },
+  {
+   "date": "1942-11-11",
+   "side": "jp",
+   "kind": "admiral",
+   "name": "Jisaburo Ozawa",
+   "arrives": "kure",
+   "notes": "Succeeds Nagumo at 3rd Fleet (approx date).",
+   "approx": true
+  },
+  {
+   "date": "1942-11-12",
+   "side": "us",
+   "kind": "landAir",
+   "name": "Cactus Air Force aggregate",
+   "type": "fighter",
+   "arrives": "guadalcanal",
+   "notes": "Peak 12 Nov: 47 fighters, 23 tactical bombers, 12 medium bombers (Bergerud via Wikipedia). 26 Dec: 161 aircraft of all types (Frank). Use as a sanity check on build-up.",
+   "aircraft": "mixed",
+   "count": 82
+  },
+  {
+   "date": "1942-11-17",
+   "side": "us",
+   "kind": "ship",
+   "name": "North Carolina (repaired)",
+   "class": "North Carolina",
+   "type": "BB",
+   "arrives": "pearl",
+   "notes": "Pearl repairs 30 Sep-17 Nov 1942 after I-19 torpedo (Wikipedia)."
+  },
+  {
+   "date": "1942-11-25",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Chuyo",
+   "class": "Taiyo",
+   "type": "CVE",
+   "arrives": "yokosuka",
+   "notes": "Escort carrier; ferry only. Date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-11-26",
+   "side": "us",
+   "kind": "landAir",
+   "name": "No. 3 Squadron RNZAF",
+   "type": "patrol",
+   "arrives": "guadalcanal",
+   "notes": "Allied reconnaissance squadron (Wikipedia).",
+   "aircraft": "Lockheed Hudson",
+   "count": 6,
+   "approx": true
+  },
+  {
+   "date": "1942-11-28",
+   "side": "us",
+   "kind": "ship",
+   "name": "Indiana",
+   "class": "South Dakota",
+   "type": "BB",
+   "arrives": "tongatapu",
+   "notes": "Fast battleship arriving South Pacific late Nov 1942; date approximate.",
+   "approx": true
+  },
+  {
+   "date": "1942-11-30",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Ryuho",
+   "class": "Ryuho",
+   "type": "CVL",
+   "arrives": "yokosuka",
+   "notes": "Ex-Taigei; damaged in dock by Doolittle raid 18 Apr; commissioned 30 Nov 1942; torpedoed by USS Drum 12 Dec and returned to Yokosuka (combinedfleet). Effectively unavailable in 1942."
+  },
+  {
+   "date": "1942-12-05",
+   "side": "us",
+   "kind": "ship",
+   "name": "Saratoga (repaired)",
+   "class": "Lexington",
+   "type": "CV",
+   "arrives": "noumea",
+   "notes": "Repaired at Pearl from 21 Sep; sailed 10 Nov, Noumea 5 Dec 1942 (DANFS)."
+  },
+  {
+   "date": "1942-12-16",
+   "side": "jp",
+   "kind": "ship",
+   "name": "Zuiho (repaired)",
+   "class": "Zuiho",
+   "type": "CVL",
+   "arrives": "sasebo",
+   "notes": "Santa Cruz bomb hits; Sasebo dock 29 Nov-16 Dec 1942 (combinedfleet)."
+  }
+ ],
+ "losses_and_repairs_reference": [
+  {
+   "date": "1941-12-07",
+   "side": "us",
+   "ship": "Arizona, Oklahoma",
+   "event": "sunk at Pearl Harbor",
+   "out_until": "never",
+   "notes": "historical, used only to sanity-check the game"
+  },
+  {
+   "date": "1941-12-07",
+   "side": "us",
+   "ship": "California",
+   "event": "sunk at moorings",
+   "out_until": "1944-01",
+   "notes": "Left Pearl Oct 1942 for Puget Sound (navalgazing.net). Out for all of 1942."
+  },
+  {
+   "date": "1941-12-07",
+   "side": "us",
+   "ship": "West Virginia",
+   "event": "sunk at moorings",
+   "out_until": "1944-07",
+   "notes": "Out for all of 1942."
+  },
+  {
+   "date": "1941-12-07",
+   "side": "us",
+   "ship": "Nevada",
+   "event": "beached",
+   "out_until": "1942-10",
+   "approx": true,
+   "notes": "Puget Sound repair/modernization; returned Oct 1942 but went to the Atlantic/Aleutians in 1943. Treat as unavailable in 1942."
+  },
+  {
+   "date": "1941-12-07",
+   "side": "us",
+   "ship": "Helena, Raleigh, Honolulu, Curtiss, Vestal, Shaw, Cassin, Downes",
+   "event": "damaged at Pearl Harbor",
+   "out_until": "1942 (varied)",
+   "approx": true,
+   "notes": "Honolulu minor; Helena and Raleigh repaired at Mare Island by mid-1942; Cassin and Downes rebuilt (1943-44)."
+  },
+  {
+   "date": "1942-01-11",
+   "side": "us",
+   "ship": "Saratoga",
+   "event": "torpedoed by I-16 ~500 nm SW of Oahu",
+   "out_until": "1942-06-06",
+   "notes": "Bremerton repair and AA modernization; left Puget Sound 22 May, Pearl 6 Jun (DANFS)."
+  },
+  {
+   "date": "1942-01-23",
+   "side": "us",
+   "ship": "Neches (AO)",
+   "event": "sunk by I-72 off Hawaii",
+   "out_until": "never",
+   "notes": "Forced cancellation of TF 11's Wake raid; illustrates oiler scarcity."
+  },
+  {
+   "date": "1942-02-01",
+   "side": "us",
+   "ship": "Chester",
+   "event": "bomb hit off Maloelap",
+   "out_until": "1942-03",
+   "approx": true,
+   "notes": "8 killed, 34 wounded (ONI 'Early Raids'); light damage."
+  },
+  {
+   "date": "1942-02-09",
+   "side": "jp",
+   "ship": "Kaga",
+   "event": "struck reef at Palau",
+   "out_until": "1942-05-04",
+   "notes": "18 kn max until Sasebo repair 27 Mar-4 May (combinedfleet)."
+  },
+  {
+   "date": "1942-02-27",
+   "side": "us",
+   "ship": "Langley (AV)",
+   "event": "sunk by land-based air south of Java",
+   "out_until": "never",
+   "notes": "Background."
+  },
+  {
+   "date": "1942-03-01",
+   "side": "us",
+   "ship": "Houston (and HMAS Perth)",
+   "event": "sunk in Sunda Strait",
+   "out_until": "never",
+   "notes": "SWPA/ABDA background."
+  },
+  {
+   "date": "1942-04-18",
+   "side": "jp",
+   "ship": "Taigei (becoming Ryuho)",
+   "event": "bomb hit in Yokosuka dock (Doolittle raid)",
+   "out_until": "1942-11-30",
+   "notes": "combinedfleet."
+  },
+  {
+   "date": "1942-05-07",
+   "side": "us",
+   "ship": "Sims, Neosho",
+   "event": "Sims sunk, Neosho sunk/scuttled by carrier aircraft",
+   "out_until": "never",
+   "notes": "Coral Sea; Japanese mistook Neosho for a carrier."
+  },
+  {
+   "date": "1942-05-07",
+   "side": "jp",
+   "ship": "Shoho",
+   "event": "sunk by Lexington and Yorktown aircraft",
+   "out_until": "never",
+   "notes": "Coral Sea."
+  },
+  {
+   "date": "1942-05-08",
+   "side": "us",
+   "ship": "Lexington",
+   "event": "torpedoes and bombs, then gasoline explosions; scuttled",
+   "out_until": "never",
+   "notes": "216 killed; 42 aircraft lost with ship (Wikipedia)."
+  },
+  {
+   "date": "1942-05-08",
+   "side": "us",
+   "ship": "Yorktown",
+   "event": "one bomb hit, near misses",
+   "out_until": "1942-05-30",
+   "notes": "Pearl 27 May, drydock 28 May; ~72-hour patch; sortied for Midway 30 May (approx)."
+  },
+  {
+   "date": "1942-05-08",
+   "side": "jp",
+   "ship": "Shokaku",
+   "event": "three bomb hits",
+   "out_until": "1942-06-27",
+   "notes": "Zuikaku undamaged but air group depleted, so neither CarDiv 5 carrier went to Midway."
+  },
+  {
+   "date": "1942-06-04",
+   "side": "us",
+   "ship": "Yorktown",
+   "event": "bombed and torpedoed by Hiryu aircraft; torpedoed by I-168 on 6 Jun",
+   "out_until": "never",
+   "notes": "Sank 7 Jun 1942; Hammann sunk 6 Jun."
+  },
+  {
+   "date": "1942-06-04",
+   "side": "jp",
+   "ship": "Akagi, Kaga, Soryu, Hiryu",
+   "event": "sunk at Midway",
+   "out_until": "never",
+   "notes": "Akagi scuttled 5 Jun JST; Hiryu sank 5 Jun."
+  },
+  {
+   "date": "1942-06-06",
+   "side": "jp",
+   "ship": "Mikuma sunk; Mogami heavily damaged",
+   "event": "air attacks after collision",
+   "out_until": "1943-04",
+   "approx": true,
+   "notes": "Mogami rebuilt as aviation cruiser."
+  },
+  {
+   "date": "1942-08-09",
+   "side": "us",
+   "ship": "Vincennes, Quincy, Astoria (and HMAS Canberra)",
+   "event": "sunk at Savo Island",
+   "out_until": "never",
+   "notes": "Chicago damaged (bow torpedo) and out until ~early 1943; Jarvis sunk 9 Aug.",
+   "approx": true
+  },
+  {
+   "date": "1942-08-10",
+   "side": "jp",
+   "ship": "Kako",
+   "event": "sunk by S-44 returning from Savo",
+   "out_until": "never",
+   "notes": "Submarine kill (subs out of scope; keep as scripted risk or ignore)."
+  },
+  {
+   "date": "1942-08-24",
+   "side": "us",
+   "ship": "Enterprise",
+   "event": "three bomb hits at Eastern Solomons",
+   "out_until": "1942-10-16",
+   "notes": "74 killed; Pearl repairs 10 Sep-16 Oct (Wikipedia/DANFS)."
+  },
+  {
+   "date": "1942-08-24",
+   "side": "jp",
+   "ship": "Ryujo",
+   "event": "sunk by Saratoga aircraft",
+   "out_until": "never",
+   "notes": "Eastern Solomons; Jintsu damaged and Mutsuki and Kinryu Maru sunk 25 Aug."
+  },
+  {
+   "date": "1942-08-31",
+   "side": "us",
+   "ship": "Saratoga",
+   "event": "torpedoed by I-26",
+   "out_until": "1942-11-10",
+   "notes": "Turbo-electric damage; Tongatapu 6-12 Sep, Pearl 21 Sep, sailed 10 Nov, Noumea 5 Dec (DANFS)."
+  },
+  {
+   "date": "1942-09-06",
+   "side": "us",
+   "ship": "South Dakota",
+   "event": "struck uncharted reef, Lahai Passage, Tonga",
+   "out_until": "1942-10-12",
+   "approx": true,
+   "notes": "Vestal patch; Pearl permanent repairs 23-28 Sep; back for Santa Cruz (Wikipedia)."
+  },
+  {
+   "date": "1942-09-15",
+   "side": "us",
+   "ship": "Wasp",
+   "event": "torpedoed by I-19, sunk",
+   "out_until": "never",
+   "notes": "Same spread hit North Carolina and destroyer O'Brien (O'Brien later broke up, 19 Oct)."
+  },
+  {
+   "date": "1942-09-15",
+   "side": "us",
+   "ship": "North Carolina",
+   "event": "torpedoed by I-19",
+   "out_until": "1942-11-17",
+   "notes": "Pearl repairs 30 Sep-17 Nov (Wikipedia)."
+  },
+  {
+   "date": "1942-10-11",
+   "side": "us",
+   "ship": "Boise; Duncan",
+   "event": "Boise heavily damaged, Duncan sunk at Cape Esperance",
+   "out_until": "1943-03",
+   "approx": true,
+   "notes": "Boise repaired at Philadelphia."
+  },
+  {
+   "date": "1942-10-11",
+   "side": "jp",
+   "ship": "Furutaka, Fubuki sunk; Aoba heavily damaged",
+   "event": "Cape Esperance",
+   "out_until": "1943-02",
+   "approx": true,
+   "notes": "Goto killed; Aoba to Kure 22 Oct (combinedfleet)."
+  },
+  {
+   "date": "1942-10-26",
+   "side": "us",
+   "ship": "Hornet; Porter",
+   "event": "Hornet disabled by bombs/torpedoes and abandoned, sunk by Japanese destroyers early 27 Oct; Porter sunk",
+   "out_until": "never",
+   "notes": "Santa Cruz. US lost 81 of 175 aircraft (Wikipedia)."
+  },
+  {
+   "date": "1942-10-26",
+   "side": "us",
+   "ship": "Enterprise",
+   "event": "two bomb hits at Santa Cruz",
+   "out_until": "1942-11-11",
+   "notes": "Noumea 30 Oct; sailed 11 Nov with Vestal crews aboard (Wikipedia). Reduced capability."
+  },
+  {
+   "date": "1942-10-26",
+   "side": "jp",
+   "ship": "Shokaku",
+   "event": "bomb hits from Hornet SBDs",
+   "out_until": "1943-03",
+   "notes": "Yokosuka 6 Nov 1942; out of dock 28 Feb 1943 (combinedfleet)."
+  },
+  {
+   "date": "1942-10-26",
+   "side": "jp",
+   "ship": "Zuiho",
+   "event": "two bomb hits aft",
+   "out_until": "1942-12-16",
+   "notes": "Flight deck disabled; Sasebo dock 29 Nov-16 Dec (combinedfleet)."
+  },
+  {
+   "date": "1942-10-26",
+   "side": "jp",
+   "ship": "Chikuma",
+   "event": "bomb damage",
+   "out_until": "1943-02",
+   "approx": true,
+   "notes": "Santa Cruz; Japan lost 99 of 203 aircraft and 148 aircrew (Wikipedia)."
+  },
+  {
+   "date": "1942-11-13",
+   "side": "us",
+   "ship": "Atlanta, Juneau, Barton, Cushing, Laffey, Monssen",
+   "event": "sunk in First Naval Battle of Guadalcanal (Juneau by I-26 afterward)",
+   "out_until": "never",
+   "notes": "Callaghan and Scott killed; San Francisco and Portland badly damaged."
+  },
+  {
+   "date": "1942-11-13",
+   "side": "jp",
+   "ship": "Hiei",
+   "event": "crippled at night, sunk by aircraft from Henderson and Enterprise",
+   "out_until": "never",
+   "notes": "Akatsuki and Yudachi also sunk."
+  },
+  {
+   "date": "1942-11-14",
+   "side": "jp",
+   "ship": "Kinugasa; 7 transports",
+   "event": "sunk by Henderson and Enterprise aircraft",
+   "out_until": "never",
+   "notes": "Tanaka's 11-transport convoy largely destroyed; 4 beached."
+  },
+  {
+   "date": "1942-11-15",
+   "side": "us",
+   "ship": "Walke, Preston, Benham; South Dakota damaged",
+   "event": "battleship night action",
+   "out_until": "1943-02",
+   "approx": true,
+   "notes": "South Dakota to New York (arrived 18 Dec 1942)."
+  },
+  {
+   "date": "1942-11-15",
+   "side": "jp",
+   "ship": "Kirishima, Ayanami",
+   "event": "sunk by Washington and destroyers",
+   "out_until": "never",
+   "notes": "Lee vs Kondo."
+  },
+  {
+   "date": "1942-11-30",
+   "side": "us",
+   "ship": "Northampton sunk; Minneapolis, New Orleans, Pensacola damaged",
+   "event": "Tassafaronga (Tanaka torpedo attack)",
+   "out_until": "1943 (varied)",
+   "approx": true,
+   "notes": "Illustrates Long Lance night threat."
+  },
+  {
+   "date": "1942-11-30",
+   "side": "jp",
+   "ship": "Takanami",
+   "event": "sunk at Tassafaronga",
+   "out_until": "never",
+   "notes": "Only Japanese loss in that battle."
+  },
+  {
+   "date": "1942-12-12",
+   "side": "jp",
+   "ship": "Teruzuki",
+   "event": "sunk by PT boats on a Tokyo Express run",
+   "out_until": "never",
+   "notes": "Tanaka wounded."
+  }
+ ],
+ "jp_operations": [
+  {
+   "id": "southern_advance",
+   "name": "Southern Operation (Philippines and Dutch East Indies)",
+   "historical_dates": [
+    "1941-12-08",
+    "1942-03-09"
+   ],
+   "objective_bases": [
+    "manila",
+    "corregidor",
+    "tarakan",
+    "manado",
+    "balikpapan",
+    "kendari",
+    "ambon",
+    "makassar",
+    "bandjarmasin",
+    "palembang",
+    "singapore",
+    "bali",
+    "koepang",
+    "dili",
+    "batavia",
+    "surabaya",
+    "tjilatjap"
+   ],
+   "forces": "Southern Force (Kondo, 2nd Fleet): Kongo, Haruna, CruDiv 4; 3rd Fleet (Takahashi): CruDiv 5, DesRons 2 and 4; Ryujo; 11th Air Fleet land-based air (21st, 22nd, 23rd Air Flotillas). Kido Butai (CarDivs 1 and 2) joined from Palau in Feb.",
+   "phases": [
+    "Eastern prong: Tarakan and Manado 11 Jan; Balikpapan and Kendari 24 Jan; Ambon 30 Jan-3 Feb; Makassar 9 Feb; Bali 19 Feb; Timor 20 Feb",
+    "Western prong: Palembang 14-16 Feb; Singapore surrender 15 Feb (Malaya Force, background)",
+    "Darwin neutralized by Kido Butai 19 Feb",
+    "Java: Battle of the Java Sea 27 Feb (Takagi); landings 1 Mar; Dutch capitulation 8-9 Mar",
+    "South-of-Java sweeps by Kondo and Nagumo 25 Feb-7 Mar to catch escaping shipping; Tjilatjap struck 5 Mar"
+   ],
+   "variants_plausible": [
+    "Use Kido Butai earlier against Darwin/Java and release it to the Central Pacific sooner",
+    "Accelerated schedule if Allied naval strength collapses early",
+    "Slower advance if US carriers threaten the Marshalls or Bismarcks, forcing carriers to stay at Truk"
+   ],
+   "triggers_and_preconditions": "Pre-war plan: seize oil (Borneo, Sumatra) and the Malay Barrier in about 150 days, using land-based air leapfrogging airfield to airfield; every landing stayed under land-based fighter cover.",
+   "outcome_historical": "Completed ahead of schedule by 9 Mar 1942. Allied ABDA naval forces destroyed. Mostly outside Nimitz's area; in game, treat as background with ownership changes.",
+   "approx": true,
+   "note": "Individual landing dates are from standard references (Morison vol. III; Remmelink trans. of Senshi Sosho) and Wikipedia; some not opened in this session."
+  },
+  {
+   "id": "r",
+   "name": "Operation R (Rabaul and Kavieng)",
+   "historical_dates": [
+    "1942-01-20",
+    "1942-01-23"
+   ],
+   "objective_bases": [
+    "rabaul",
+    "kavieng"
+   ],
+   "forces": "South Seas Detachment (army, ~5,000) in transports; 4th Fleet (Inoue) with CruDiv 6 covering 60 nm NW of Rabaul; Kido Butai CarDivs 1 and 5 (Akagi, Kaga, Shokaku, Zuikaku) from Truk striking Rabaul 20 and 22 Jan, Kavieng and New Guinea airfields 21 Jan (combinedfleet).",
+   "phases": [
+    "Carrier strikes 20-22 Jan",
+    "Landings at Rabaul and Kavieng 23 Jan",
+    "Airfields (Lakunai, Vunakanau) repaired; Yokohama Ku flying boats and Chitose fighters move in late Jan; 4th Air Group forms Feb"
+   ],
+   "variants_plausible": [
+    "Land-based air only if carriers busy elsewhere",
+    "Earlier date if Kido Butai turnaround faster"
+   ],
+   "triggers_and_preconditions": "Protect Truk from bombers at Rabaul; secure a base for the southward perimeter. Low risk: only a small Australian garrison.",
+   "outcome_historical": "Captured 23 Jan 1942 with negligible losses; Rabaul became the hub of all 1942 South Pacific operations."
+  },
+  {
+   "id": "sr",
+   "name": "Operation SR (Lae and Salamaua) and northern Solomons/Admiralties",
+   "historical_dates": [
+    "1942-03-08",
+    "1942-04-08"
+   ],
+   "objective_bases": [
+    "lae",
+    "salamaua",
+    "finschhafen",
+    "buka",
+    "shortland",
+    "manus"
+   ],
+   "forces": "4th Fleet: DesRon 6 (Kajioka, Yubari), CruDiv 6 and CruDiv 18 cover, ~3,000 SNLF and army troops; land-based air from Rabaul. No carriers.",
+   "phases": [
+    "Lae and Salamaua landings 8 Mar",
+    "Finschhafen ~10 Mar",
+    "Buka, Shortland and Kieta 30-31 Mar",
+    "Manus 7-8 Apr"
+   ],
+   "variants_plausible": [
+    "Delay if US carriers appear in the Coral Sea",
+    "Add Tulagi earlier"
+   ],
+   "triggers_and_preconditions": "Secure airfields facing Port Moresby; did not expect US carriers in the Gulf of Papua.",
+   "outcome_historical": "Landings succeeded; Lexington and Yorktown struck from the Gulf of Papua on 10 Mar, sinking 3-4 ships and damaging others. This convinced Inoue that MO needed carrier support."
+  },
+  {
+   "id": "c_indian_ocean",
+   "name": "Operation C (Indian Ocean raid) - note only",
+   "historical_dates": [
+    "1942-03-26",
+    "1942-04-22"
+   ],
+   "objective_bases": [],
+   "forces": "Kido Butai less Kaga (Akagi, Soryu, Hiryu, Shokaku, Zuikaku) with Kongo-class battleships; Ryujo group in Bay of Bengal.",
+   "phases": [
+    "Depart Staring Bay 26 Mar",
+    "Colombo 5 Apr; Trincomalee 9 Apr",
+    "Return via Singapore to Japan by 22 Apr"
+   ],
+   "variants_plausible": [
+    "Out of map scope. In-game: Kido Butai off-map and unavailable 26 Mar-22 Apr, returning to Kure"
+   ],
+   "triggers_and_preconditions": "Strike the British Eastern Fleet and cover Burma; Kido Butai idle after Java.",
+   "outcome_historical": "Hermes, Cornwall, Dorsetshire and others sunk; Kido Butai lost experienced aircrew and needed refit, then split: CarDiv 5 to MO, CarDivs 1 and 2 home for MI."
+  },
+  {
+   "id": "mo",
+   "name": "Operation MO (Port Moresby) with Tulagi",
+   "historical_dates": [
+    "1942-04-30",
+    "1942-05-11"
+   ],
+   "objective_bases": [
+    "port_moresby",
+    "tulagi"
+   ],
+   "forces": "Overall: Inoue (4th Fleet) at Rabaul. Carrier Striking Force: Takagi (CruDiv 5 Myoko, Haguro) and Hara (CarDiv 5 Shokaku 21/20/19, Zuikaku 25/22/20 fighters/dive/torpedo) + 6 DD. Main Body: Goto (CruDiv 6, Shoho 8 A6M + 4 A5M + 6 B5N). Tulagi Invasion Group: Shima (~400 SNLF). Support Group: Marumo (CruDiv 18, seaplane tenders). Port Moresby Invasion Group: Kajioka (Yubari; 11 transports, ~5,000 South Seas Detachment + ~500 SNLF). 25th Air Flotilla: 4th Ku 17 G4M, Tainan Ku 18 A6M + 6 A5M, Yokohama Ku 12 H6K + 9 A6M2-N, Genzan Ku ~25 G3M (Wikipedia Coral Sea OOB).",
+   "phases": [
+    "Tulagi occupation 3 May (seaplane base)",
+    "Carrier Striking Force swings east around the Solomons into the Coral Sea to catch Allied carriers from behind",
+    "Port Moresby convoy departs Rabaul 4 May through Jomard Passage, landing planned ~10 May",
+    "Follow-on: RY (Nauru and Ocean Island) from Rabaul 11 May",
+    "Carriers then return for MI"
+   ],
+   "variants_plausible": [
+    "With Kaga or CarDiv 2 added (both were available on paper)",
+    "Strike Townsville/Australian airfields by carrier before landing (in the original plan, dropped)",
+    "Land at Port Moresby regardless after a carrier exchange if Allied carriers are crippled",
+    "Overland route via Buna-Kokoda (became Operation RI in July)"
+   ],
+   "triggers_and_preconditions": "Japan believed at most one or two US carriers in the area and underestimated Allied codebreaking. Required Lae/Salamaua and Rabaul air bases and Tulagi seaplane cover; CarDiv 5 available only briefly before MI.",
+   "outcome_historical": "Coral Sea 4-8 May: Shoho sunk 7 May; Lexington sunk and Yorktown damaged 8 May; Shokaku damaged, Zuikaku air group depleted. Inoue postponed the invasion (convoy recalled 7-8 May; formally postponed ~10 May). RY aborted after US carriers sighted. First Japanese strategic check."
+  },
+  {
+   "id": "mi",
+   "name": "Operation MI (Midway)",
+   "historical_dates": [
+    "1942-05-27",
+    "1942-06-07"
+   ],
+   "objective_bases": [
+    "midway"
+   ],
+   "forces": "Kido Butai (Nagumo): Akagi 18/18/18, Kaga 18/18/27, Soryu 18/16/18, Hiryu 18/18/18 (F/D/T) plus 21 6th Ku Zeros for the Midway garrison; Haruna, Kirishima, Tone, Chikuma, DesRon 10. Main Body (Yamamoto): Yamato, Nagato, Mutsu, Hosho. Invasion Force (Kondo): Kongo, Hiei, CruDivs 4 and 5, Zuiho (6 A5M, 6 A6M, 12 B5N). Close Support (Kurita): CruDiv 7. Transport Group (Tanaka): ~5,000 troops (Ichiki detachment and SNLF). Advance submarine cordon. 11th Air Fleet Midway Expeditionary Force (Zeros, 10 G4M at Wake, flying boats at Jaluit). (combinedfleet TROMs; Wikipedia Midway OOB.)",
+   "phases": [
+    "Submarine cordon and Operation K (H8K flying-boat recon of Pearl via French Frigate Shoals, refuelled by submarine) - cancelled when US ships occupied the shoals",
+    "AL diversion against Aleutians 3-4 Jun",
+    "Kido Butai strikes Midway 4 Jun (local) from the NW",
+    "Occupation of Sand and Eastern Islands planned ~6-7 Jun",
+    "Main Body to destroy the US fleet when it sorties"
+   ],
+   "variants_plausible": [
+    "Include CarDiv 5 (Zuikaku with a scratch air group was possible)",
+    "Concentrate AL carriers (Ryujo, Junyo) with Kido Butai",
+    "Delay to late June to rebuild air groups",
+    "Strike Pearl/Johnston first"
+   ],
+   "triggers_and_preconditions": "Yamamoto sought a decisive battle with the US carriers; the Doolittle raid (18 Apr) removed Naval General Staff resistance. Japan believed Yorktown was sunk or crippled at Coral Sea and expected the US fleet to react only after Midway was hit.",
+   "outcome_historical": "All four carriers sunk 4-5 Jun; Mikuma sunk; operation cancelled 5 Jun JST. US lost Yorktown and Hammann. Initiative passed toward the US."
+  },
+  {
+   "id": "al",
+   "name": "Operation AL (Aleutians)",
+   "historical_dates": [
+    "1942-06-03",
+    "1942-06-07"
+   ],
+   "objective_bases": [
+    "dutch_harbor",
+    "kiska",
+    "attu",
+    "adak"
+   ],
+   "forces": "Northern Force (Hosogaya, Nachi); 2nd Carrier Striking Force (Kakuta): Ryujo 12 A6M2 + 18 B5N, Junyo 18 A6M2 + 15 D3A1 (combinedfleet); CruDiv 4/2 (Maya, Takao); invasion forces for Kiska (SNLF) and Attu (army battalion). Aleutian screening force of 4 old battleships (Takasu).",
+   "phases": [
+    "Dutch Harbor strikes 3-4 Jun",
+    "Adak raid/occupation planned then dropped",
+    "Kiska occupied 6 Jun, Attu 7 Jun",
+    "Zuiho and CarDiv 5 sent north after Midway to cover the garrisons (Jun-Jul)"
+   ],
+   "variants_plausible": [
+    "Occupy Adak as originally planned",
+    "Abandon if MI fails",
+    "Carriers held with Kido Butai instead"
+   ],
+   "triggers_and_preconditions": "Diversion and northern flank guard for MI; prevent US bombers using the Aleutians.",
+   "outcome_historical": "Dutch Harbor damaged; Kiska and Attu occupied and held into 1943. US took Adak 30 Aug and bombed Kiska from mid-Sep."
+  },
+  {
+   "id": "fs",
+   "name": "Operation FS (Fiji, Samoa, New Caledonia) - planned, cancelled",
+   "historical_dates": [
+    "1942-07-08",
+    "1942-08-31"
+   ],
+   "objective_bases": [
+    "noumea",
+    "suva",
+    "nandi",
+    "samoa",
+    "apia"
+   ],
+   "forces": "17th Army (formed May 1942) with naval escort by 2nd Fleet and the carriers after MI; land-based air to follow into New Caledonia and Fiji.",
+   "phases": [
+    "New Caledonia",
+    "Fiji",
+    "Samoa (raids or occupation)",
+    "Possibly cut the US-Australia route permanently"
+   ],
+   "variants_plausible": [
+    "Proceed after a successful MI or MO",
+    "Reduced form: raid Noumea/Suva with carriers and land-based air from Guadalcanal/Tulagi",
+    "Seize Espiritu Santo or Efate as a stepping stone"
+   ],
+   "triggers_and_preconditions": "Planned for July-August 1942 after MO, RY and MI (Wikipedia). Required Port Moresby or at least Tulagi/Guadalcanal air cover and surviving carriers.",
+   "outcome_historical": "Postponed after Coral Sea and cancelled after Midway (Wikipedia: June 1942; Imperial GHQ formally cancelled 11 Jul 1942 per standard accounts). 17th Army redirected to Port Moresby (overland) and the Solomons.",
+   "approx": true
+  },
+  {
+   "id": "rxi_guadalcanal",
+   "name": "Guadalcanal airfield construction (RXI)",
+   "historical_dates": [
+    "1942-07-06",
+    "1942-08-07"
+   ],
+   "objective_bases": [
+    "guadalcanal",
+    "tulagi"
+   ],
+   "forces": "Two construction units (~1,379 and ~1,145 men) landed 6 Jul plus Hama civilian unit mid-Jul; small SNLF guard (Wikipedia, Henderson Field).",
+   "phases": [
+    "Survey early May",
+    "Landing 6 Jul; work starts after 9 Jul",
+    "Airfield almost complete 6 Aug; aircraft planned from mid-Aug"
+   ],
+   "variants_plausible": [
+    "Faster if prioritized after MI",
+    "Garrison and air units moved in before the US could react"
+   ],
+   "triggers_and_preconditions": "Extend land-based air cover over the southern Solomons and New Hebrides as a substitute for lost carriers and a step toward FS-type objectives.",
+   "outcome_historical": "Captured nearly complete by US Marines 7 Aug 1942, triggering the Guadalcanal campaign."
+  },
+  {
+   "id": "ri",
+   "name": "Operation RI / Kokoda (overland Port Moresby)",
+   "historical_dates": [
+    "1942-07-21",
+    "1942-11-30"
+   ],
+   "objective_bases": [
+    "buna",
+    "port_moresby"
+   ],
+   "forces": "South Seas Detachment (Horii) landed at Buna-Gona (initial ~1,500 men, built up to more), 18th Fleet/8th Fleet escorts, Rabaul air cover.",
+   "phases": [
+    "Buna occupied 21 Jul",
+    "Kokoda track advance; reached Ioribaiwa ~17 Sep",
+    "Ordered to halt and withdraw as Guadalcanal took priority; Australian counter-drive from 26 Sep",
+    "Beachhead battles Nov-Dec; Gona falls 9 Dec"
+   ],
+   "variants_plausible": [
+    "Combined with a renewed seaborne MO if carriers available",
+    "Abandoned early in favor of Guadalcanal"
+   ],
+   "triggers_and_preconditions": "After Coral Sea made a seaborne assault too risky.",
+   "outcome_historical": "Failed. SWPA ground campaign: background only in this game.",
+   "approx": true
+  },
+  {
+   "id": "re",
+   "name": "Operation RE (Milne Bay)",
+   "historical_dates": [
+    "1942-08-25",
+    "1942-09-07"
+   ],
+   "objective_bases": [
+    "milne_bay"
+   ],
+   "forces": "~2,000 SNLF in two echelons, escorted by 8th Fleet cruisers and destroyers (Tenryu, Tatsuta).",
+   "phases": [
+    "Landing 25-26 Aug",
+    "Repulsed by Australian garrison and RAAF Kittyhawks",
+    "Evacuated by sea ~5-7 Sep"
+   ],
+   "variants_plausible": [
+    "Larger force if Guadalcanal not competing"
+   ],
+   "triggers_and_preconditions": "Japan underestimated the Allied garrison; wanted an airfield to support MO from the east.",
+   "outcome_historical": "First outright defeat of a Japanese amphibious landing (25 Aug-7 Sep).",
+   "approx": true
+  },
+  {
+   "id": "ry2",
+   "name": "Nauru, Ocean Island and Gilberts occupation",
+   "historical_dates": [
+    "1942-08-26",
+    "1942-09-15"
+   ],
+   "objective_bases": [
+    "nauru",
+    "ocean_island",
+    "abemama",
+    "tarawa",
+    "makin"
+   ],
+   "forces": "Small guard forces from Truk/Jaluit (43rd Guard Force company at Nauru); light escorts.",
+   "phases": [
+    "Nauru 29 Aug (force left Truk 26 Aug)",
+    "Ocean Island late Aug",
+    "Abemama 31 Aug",
+    "Tarawa 15 Sep; Makin reinforced after Carlson's raid 17-18 Aug"
+   ],
+   "variants_plausible": [
+    "Earlier (May) per original RY timing",
+    "Skip if US carriers active in the Central Pacific"
+   ],
+   "triggers_and_preconditions": "Phosphate resources and outposts guarding the Marshalls' southern flank; Makin raid highlighted the gap.",
+   "outcome_historical": "Occupied unopposed; Betio airfield begun. Seeds the 1943 Gilberts campaign."
+  },
+  {
+   "id": "ka",
+   "name": "Operation KA (recapture Guadalcanal) and reinforcement campaign",
+   "historical_dates": [
+    "1942-08-16",
+    "1942-12-31"
+   ],
+   "objective_bases": [
+    "guadalcanal",
+    "tulagi"
+   ],
+   "forces": "Combined Fleet forward to Truk (Yamato). 3rd Fleet carriers (Nagumo: Shokaku, Zuikaku, Ryujo/Zuiho; later Junyo, Hiyo under Kakuta). 2nd Fleet Advance Force (Kondo) incl. Kongo-class battleships. 8th Fleet (Mikawa) cruisers at Rabaul/Shortland. DesRon 2 (Tanaka) reinforcement runs. 11th Air Fleet at Rabaul/Kavieng/Buka/Buin (Misawa, Kisarazu, Chitose, 4th, Tainan, 2nd, 6th Ku). 17th Army troops (Ichiki, Kawaguchi, 2nd and 38th Divisions).",
+   "phases": [
+    "Ichiki Detachment first echelon by destroyer, landed 18 Aug; destroyed at the Tenaru 21 Aug",
+    "KA convoy (Tanaka) with carrier cover: Battle of the Eastern Solomons 24-25 Aug; Ryujo sunk, convoy turned back",
+    "Destroyer 'Rat' runs (Tokyo Express) from Shortland; Kawaguchi offensive 12-14 Sep (Edson's Ridge) fails",
+    "Fleet sorties north of the Solomons 10-23 Sep",
+    "Cape Esperance 11-12 Oct (Goto bombardment group surprised); Kongo and Haruna bombard Henderson 13-14 Oct (918 14-inch shells); high-speed convoy lands 2nd Division",
+    "October general offensive 23-26 Oct; carriers wait north: Battle of Santa Cruz 26 Oct (Hornet sunk; Shokaku, Zuiho damaged; heavy aircrew losses)",
+    "November convoy: Abe's bombardment force (Hiei, Kirishima) intercepted 13 Nov; Mikawa bombards 13-14 Nov; Tanaka's 11 transports mauled 14 Nov; Kondo vs Lee 14-15 Nov (Kirishima sunk)",
+    "Drum-supply destroyer runs from late Nov: Tassafaronga 30 Nov; runs of 3, 7, 11 Dec",
+    "Imperial GHQ decides to evacuate (KE) 31 Dec 1942 (executed Feb 1943)"
+   ],
+   "variants_plausible": [
+    "Earlier full-strength counteroffensive in August using all carriers and battleships",
+    "Sustained battleship bombardment of Henderson each night",
+    "Shift effort to Port Moresby instead",
+    "Construct Munda (New Georgia) airfield earlier (historically begun Nov 1942)"
+   ],
+   "triggers_and_preconditions": "Japan initially judged the US landing a raid of ~2,000 men and committed piecemeal. Each phase depended on neutralizing Henderson Field by bombardment or air attack and on having carriers and destroyers available at Truk/Shortland.",
+   "outcome_historical": "Failed with heavy losses of ships, aircraft and pilots; decision to withdraw 31 Dec 1942.",
+   "approx": true,
+   "note": "Phase dates from Wikipedia (Eastern Solomons, Santa Cruz, Henderson Field, Raizo Tanaka) and combinedfleet (Kongo, Atago, Aoba); others from standard accounts (Frank, Guadalcanal)."
+  },
+  {
+   "id": "darwin_raid",
+   "name": "Darwin raid",
+   "historical_dates": [
+    "1942-02-19",
+    "1942-02-19"
+   ],
+   "objective_bases": [
+    "darwin"
+   ],
+   "forces": "Akagi, Kaga, Soryu, Hiryu from Palau (departed 15 Feb), plus land-based bombers from Kendari/Ambon.",
+   "phases": [
+    "Two-wave carrier strike; land-based follow-up the same day"
+   ],
+   "variants_plausible": [
+    "Repeat raids if Allied air builds up in northern Australia"
+   ],
+   "triggers_and_preconditions": "Neutralize Darwin as a base supporting Timor and Java.",
+   "outcome_historical": "Port wrecked, ~8 ships sunk; Kido Butai then refuelled at Staring Bay 21 Feb (combinedfleet)."
+  }
+ ],
+ "us_historical_operations": [
+  {
+   "name": "Samoa reinforcement",
+   "dates": [
+    "1942-01-06",
+    "1942-01-25"
+   ],
+   "forces": "TF 17 (Yorktown) escorting 2nd Marine Brigade from San Diego; TF 8 (Enterprise) covering from Pearl (sailed 11 Jan).",
+   "outcome": "Marines landed at Pago Pago ~23 Jan; both carriers then went on to the Marshalls-Gilberts raid (ONI 'Early Raids')."
+  },
+  {
+   "name": "Aborted Wake raid (TF 11)",
+   "dates": [
+    "1942-01-19",
+    "1942-01-25"
+   ],
+   "forces": "TF 11 (Lexington).",
+   "outcome": "Cancelled when oiler Neches was sunk by I-72 on 23 Jan (Wikipedia, USS Lexington)."
+  },
+  {
+   "name": "Marshalls-Gilberts raids",
+   "dates": [
+    "1942-02-01",
+    "1942-02-01"
+   ],
+   "forces": "TF 8 (Halsey; Enterprise, Northampton, Salt Lake City, Chester, 6 DD) vs Kwajalein/Roi, Wotje, Taroa; TF 17 (Fletcher; Yorktown, Louisville, St. Louis, 4 DD) vs Jaluit, Makin, Mili.",
+   "outcome": "Modest damage (ONI claims 12 vessels and 35 planes; Wikipedia gives ~3 small ships sunk and ~15-18 aircraft). Chester bombed; US lost ~13 aircraft."
+  },
+  {
+   "name": "Rabaul raid attempt / action off Bougainville",
+   "dates": [
+    "1942-02-20",
+    "1942-02-20"
+   ],
+   "forces": "TF 11 (Brown; Lexington, Minneapolis, Indianapolis, Pensacola, San Francisco, 10 DD).",
+   "outcome": "Spotted by H6K; 4th Ku attacked with 17 G4M, 15 lost; Lt O'Hare credited with 5. Raid abandoned."
+  },
+  {
+   "name": "Wake raid",
+   "dates": [
+    "1942-02-24",
+    "1942-02-24"
+   ],
+   "forces": "TF 16 (Halsey; Enterprise, Northampton, Salt Lake City, DDs).",
+   "outcome": "Wake installations and fuel hit; Spruance's cruisers bombarded."
+  },
+  {
+   "name": "Marcus raid",
+   "dates": [
+    "1942-03-04",
+    "1942-03-04"
+   ],
+   "forces": "TF 16 (Enterprise).",
+   "outcome": "Small damage, considerable alarm in Tokyo (~1,000 mi away)."
+  },
+  {
+   "name": "Lae-Salamaua raid",
+   "dates": [
+    "1942-03-10",
+    "1942-03-10"
+   ],
+   "forces": "TF 11 (Lexington) and TF 17 (Yorktown) under Brown, striking over the Owen Stanley Range from the Gulf of Papua.",
+   "outcome": "Three transports and other vessels sunk; persuaded Japan that MO needed carrier cover."
+  },
+  {
+   "name": "Doolittle raid",
+   "dates": [
+    "1942-04-18",
+    "1942-04-18"
+   ],
+   "forces": "TF 16 (Halsey): Hornet with 16 B-25s, Enterprise for cover, cruisers Northampton, Salt Lake City, Vincennes, Nashville, 8 DD, 2 oilers (approx screen).",
+   "outcome": "Tokyo, Yokohama, Nagoya, Kobe bombed; Taigei/Ryuho damaged at Yokosuka; Kido Butai chased without contact; decisive push for Midway plan. Enterprise and Hornet back at Pearl 25 Apr, too late for Coral Sea.",
+   "approx": true
+  },
+  {
+   "name": "Coral Sea",
+   "dates": [
+    "1942-05-04",
+    "1942-05-08"
+   ],
+   "forces": "TF 17 (Fletcher): Yorktown (17 F4F, 35 SBD, 13 TBD), Lexington (21 F4F, 35 SBD, 12 TBD), TG 17.2 Kinkaid (5 CA), TG 17.3 Crace (Chicago, Australia, Hobart), oiler group.",
+   "outcome": "Tulagi strike 4 May; Shoho sunk 7 May; Lexington lost and Yorktown damaged 8 May; Shokaku damaged. Port Moresby invasion turned back."
+  },
+  {
+   "name": "Midway",
+   "dates": [
+    "1942-06-04",
+    "1942-06-06"
+   ],
+   "forces": "TF 16 (Spruance): Enterprise, Hornet, 6 cruisers, 9 DD. TF 17 (Fletcher): Yorktown, Astoria, Portland, 6 DD. Midway: ~120 aircraft. Submarines.",
+   "outcome": "Four Japanese fleet carriers and Mikuma sunk; Yorktown and Hammann lost."
+  },
+  {
+   "name": "Aleutians defense",
+   "dates": [
+    "1942-06-03",
+    "1942-08-31"
+   ],
+   "forces": "North Pacific Force TF 8 (Theobald): cruisers Indianapolis, Louisville, Nashville, St. Louis, Honolulu (approx), DDs; 11th Air Force; PatWing 4.",
+   "outcome": "Failed to intercept; Kiska bombarded 7 Aug; Adak occupied 30 Aug.",
+   "approx": true
+  },
+  {
+   "name": "Operation Watchtower (Guadalcanal-Tulagi landings)",
+   "dates": [
+    "1942-08-07",
+    "1942-08-09"
+   ],
+   "forces": "TF 61 (Fletcher): Saratoga, Enterprise, Wasp, North Carolina; TF 62 (Turner) amphibious force with 1st Marine Division; Crutchley's screening group.",
+   "outcome": "Landings succeeded; carriers withdrew 8 Aug (fuel and fighter losses); Savo Island disaster 9 Aug; transports withdrew with supplies partly unloaded."
+  },
+  {
+   "name": "Battle of Savo Island",
+   "dates": [
+    "1942-08-09",
+    "1942-08-09"
+   ],
+   "forces": "Allied screen (Crutchley): Vincennes, Quincy, Astoria, Chicago, HMAS Canberra, HMAS Australia (absent), DDs vs Mikawa (Chokai, CruDiv 6, Tenryu, Yubari, Yunagi).",
+   "outcome": "Four Allied heavy cruisers sunk; Mikawa withdrew without attacking transports."
+  },
+  {
+   "name": "Makin raid",
+   "dates": [
+    "1942-08-17",
+    "1942-08-18"
+   ],
+   "forces": "2nd Raider Battalion (Carlson) from submarines Nautilus and Argonaut.",
+   "outcome": "Garrison wiped out; prompted Japan to fortify the Gilberts (Tarawa occupied 15 Sep)."
+  },
+  {
+   "name": "Battle of the Eastern Solomons",
+   "dates": [
+    "1942-08-24",
+    "1942-08-25"
+   ],
+   "forces": "TF 61: TF 11 (Saratoga), TF 16 (Enterprise, North Carolina); TF 18 (Wasp) detached to refuel.",
+   "outcome": "Ryujo sunk; Enterprise damaged; Tanaka's convoy turned back by Henderson aircraft 25 Aug."
+  },
+  {
+   "name": "Occupation of Adak",
+   "dates": [
+    "1942-08-30",
+    "1942-09-14"
+   ],
+   "forces": "Army troops with naval escort.",
+   "outcome": "Airfield built in about two weeks for strikes on Kiska.",
+   "approx": true
+  },
+  {
+   "name": "Battle of Cape Esperance",
+   "dates": [
+    "1942-10-11",
+    "1942-10-12"
+   ],
+   "forces": "TF 64 (Scott): San Francisco, Salt Lake City, Boise, Helena, 5 DD.",
+   "outcome": "Furutaka and Fubuki sunk, Aoba damaged, Goto killed; Duncan sunk, Boise damaged. Japanese reinforcement convoy still landed."
+  },
+  {
+   "name": "Occupation of Funafuti",
+   "dates": [
+    "1942-10-02",
+    "1942-10-02"
+   ],
+   "forces": "Marine defense battalion detachment.",
+   "outcome": "Outpost toward the Gilberts.",
+   "approx": true
+  },
+  {
+   "name": "Battle of the Santa Cruz Islands",
+   "dates": [
+    "1942-10-26",
+    "1942-10-26"
+   ],
+   "forces": "Kinkaid: TF 16 (Enterprise, South Dakota, Portland, San Juan, 8 DD) and TF 17 (Murray; Hornet, Northampton, Pensacola, San Diego, Juneau, 6 DD); 136 carrier aircraft (63 F4F, 47 SBD, 26 TBF).",
+   "outcome": "Hornet and Porter lost; Enterprise damaged; Shokaku and Zuiho damaged; Japan lost 99 aircraft and 148 aircrew."
+  },
+  {
+   "name": "Naval Battle of Guadalcanal",
+   "dates": [
+    "1942-11-12",
+    "1942-11-15"
+   ],
+   "forces": "TG 67.4 (Callaghan; San Francisco, Portland, Helena, Atlanta, Juneau, 8 DD); TF 16 (Kinkaid; Enterprise); TF 64 (Lee; Washington, South Dakota, 4 DD); Cactus Air Force.",
+   "outcome": "Hiei, Kirishima, Kinugasa, 3 DD and 7 transports sunk; US lost Atlanta, Juneau, 7 DD; Callaghan and Scott killed. Decisive: last big Japanese reinforcement attempt."
+  },
+  {
+   "name": "Battle of Tassafaronga",
+   "dates": [
+    "1942-11-30",
+    "1942-11-30"
+   ],
+   "forces": "TF 67 (Wright): Minneapolis, New Orleans, Pensacola, Northampton, Honolulu, 6 DD.",
+   "outcome": "Tanaka's 8 destroyers sank Northampton and damaged three cruisers for loss of Takanami."
+  }
+ ]
+}

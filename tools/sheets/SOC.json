@@ -1,0 +1,98 @@
+{
+ "type": "SOC",
+ "src": "floats-src",
+ "name": "Curtiss SOC-3 Seagull, American cruisers, 1942",
+ "ppf": 22,
+ "size": 1800,
+ "views": [
+  {
+   "view": "side",
+   "img": "h97594.jpg",
+   "ppf": 8.87,
+   "at": [
+    128.5,
+    547
+   ],
+   "nose": "left",
+   "how": "fly",
+   "note": "NH 97594, recognition drawing A.P. 1480 I, print of 16 February 1944"
+  },
+  {
+   "view": "top",
+   "img": "soc_topf.png",
+   "ppf": 8.72,
+   "at": [
+    174.4,
+    281
+   ],
+   "nose": "down",
+   "how": "fly",
+   "note": "the same, turned half round"
+  },
+  {
+   "view": "front",
+   "img": "h97594.jpg",
+   "ppf": 8.76,
+   "at": [
+    286,
+    125
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "the same"
+  }
+ ],
+ "photos": [
+  {
+   "img": "g413479b.jpg",
+   "az": 180,
+   "el": 0,
+   "zoom": 1.7,
+   "note": "80-G-413479-B, SOC-3A of USS Long Island on wheels, 16 December 1941"
+  },
+  {
+   "img": "h97592.jpg",
+   "az": 38,
+   "el": 3,
+   "zoom": 1.7,
+   "note": "NH 97592, catapulted from a heavy cruiser, 1942-43"
+  }
+ ],
+ "parts": [
+  [
+   "Body, cowling, canopy, tail, floats, struts",
+   "measured",
+   "NH 97594; the picture has only 9 px a foot, so good to about 0.15 ft"
+  ],
+  [
+   "Height of the upper wing",
+   "measured",
+   "front view; the side view leaves the dihedral out, hence the red line above it"
+  ],
+  [
+   "Tail of the rear canopy, frames",
+   "measured",
+   "80-G-413479-B"
+  ],
+  [
+   "Wires, propeller of 9 ft",
+   "inferred",
+   "photographs, by eye"
+  ],
+  [
+   "Red dot in the star, thirteen stripes on the rudder until 15 May 1942",
+   "inferred",
+   "photograph of an OS2U-2, 1942; the same order held for every Navy plane"
+  ],
+  [
+   "Number on the side",
+   "open",
+   "not drawn"
+  ],
+  [
+   "Bleaching, patches, soot, dirt at the chines, one unlike another",
+   "inferred",
+   "what is seen in WRG-0022244 and the 1942 photograph; how strong and how many, by eye"
+  ]
+ ]
+}

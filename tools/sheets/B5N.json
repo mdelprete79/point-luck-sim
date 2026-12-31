@@ -1,0 +1,155 @@
+{
+ "type": "B5N",
+ "band": "white2",
+ "name": "B5N2 Kate, model 12, carriers, December 1941 to June 1942",
+ "src": "jp-src",
+ "views": [
+  {
+   "view": "side",
+   "img": "n_Kate_side.png",
+   "ppf": 30.48,
+   "at": [
+    700,
+    400
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, 0.6 % shorter; our canopy after TAIC"
+  },
+  {
+   "view": "top",
+   "img": "n_Kate_top.png",
+   "ppf": 30.48,
+   "at": [
+    700,
+    800
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, 1.6 % shorter; wing 4 in forward after TAIC"
+  },
+  {
+   "view": "front",
+   "img": "oni_Kate1.jpg",
+   "ppf": 22.8,
+   "at": [
+    595.5,
+    169.5
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, as drawn"
+  }
+ ],
+ "photos": [
+  {
+   "img": "k_zuiCS.jpg",
+   "az": 48,
+   "el": 22,
+   "how": "roll",
+   "zoom": 1.7,
+   "note": "B5N2 of Zuikaku landing, Coral Sea, May 1942"
+  },
+  {
+   "img": "c_k1.jpg",
+   "az": 22,
+   "el": 2,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "ONI 232: \"Kate Mark 1\" with bombs"
+  },
+  {
+   "img": "k_33.jpg",
+   "az": -38,
+   "el": 8,
+   "how": "field",
+   "zoom": 1.7,
+   "note": "A training unit's B5N; wheels, stance, canopy"
+  },
+  {
+   "img": "c_k2.jpg",
+   "az": 180,
+   "el": 4,
+   "how": "deck",
+   "zoom": 1.6,
+   "note": "The B5N2 taken by the Navy (TAIC), about 1944; ours folded as ranged"
+  }
+ ],
+ "parts": [
+  [
+   "Fuselage, cowling, scoop",
+   "measured",
+   "ONI 232 drawing, checked with TAIC Kate 12"
+  ],
+  [
+   "Wing outline, tip, dihedral",
+   "measured",
+   "ONI 232 drawing; set 4 in forward after TAIC"
+  ],
+  [
+   "Tailplane, fin, rudder",
+   "measured",
+   "ONI 232 drawing"
+  ],
+  [
+   "Canopy",
+   "measured",
+   "TAIC Kate 12 and photograph of the captured plane; up to 8 in from ONI"
+  ],
+  [
+   "Wheels, legs, stance",
+   "measured",
+   "TAIC Kate 12"
+  ],
+  [
+   "Tail wheel",
+   "measured",
+   "TAIC; half a foot behind ONI's"
+  ],
+  [
+   "Wheels showing in flight",
+   "inferred",
+   "that they lay open is known; place from the leg's length"
+  ],
+  [
+   "Bare hub, black nose, band",
+   "inferred",
+   "hub seen, edges by eye: ONI \"Kate Mark 1\", Kaga's and Zuikaku's planes"
+  ],
+  [
+   "Wing fold",
+   "measured",
+   "line from ONI, gives the published 7.3 m; angles inferred"
+  ],
+  [
+   "Propeller diameter 10 ft 6 in",
+   "measured",
+   "TAIC"
+  ],
+  [
+   "Tail code",
+   "inferred",
+   "3xx known for torpedo planes; size after the Val"
+  ],
+  [
+   "Green over grey, line between",
+   "inferred",
+   "colours by eye, no colour photograph"
+  ],
+  [
+   "Wing discs",
+   "inferred",
+   "place by eye"
+  ],
+  [
+   "Panel lines, wear",
+   "rule",
+   "the same for every type"
+  ],
+  [
+   "Bomb racks, crew's steps, hook",
+   "open",
+   "not drawn"
+  ]
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "type": "A6M",
+ "band": "red1",
+ "name": "A6M2 Zero, model 21, carriers, December 1941 to June 1942",
+ "src": "jp-src",
+ "views": [
+  {
+   "view": "side",
+   "img": "n_Zeke_side.png",
+   "ppf": 30.48,
+   "at": [
+    700,
+    400
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, 1943, 1.5 % shorter, to 9.06 m"
+  },
+  {
+   "view": "top",
+   "img": "n_Zeke_top.png",
+   "ppf": 30.48,
+   "at": [
+    700,
+    800
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, length drawn in by 1.0 %; wing as drawn"
+  },
+  {
+   "view": "front",
+   "img": "oni_Zeke1.jpg",
+   "ppf": 29.36,
+   "at": [
+    596,
+    208.3
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, as drawn"
+  }
+ ],
+ "photos": [
+  {
+   "img": "z_naca.jpg",
+   "az": 3,
+   "el": 3,
+   "how": "deck",
+   "zoom": 1.7,
+   "note": "NACA Langley, March 1943, LMAL 32129: the plane from Akutan, American paint"
+  },
+  {
+   "img": "z_sd.jpg",
+   "az": 128,
+   "el": 3,
+   "how": "deck",
+   "zoom": 1.7,
+   "note": "The same plane, San Diego, autumn 1942"
+  },
+  {
+   "img": "c_z1.jpg",
+   "az": 22,
+   "el": 24,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "ONI 232: the Akutan plane repainted in Japanese markings"
+  }
+ ],
+ "parts": [
+  [
+   "Fuselage, all three outlines",
+   "measured",
+   "ONI 232 drawing, checked with TAIC Zeke 32"
+  ],
+  [
+   "Cowling, intake scoop",
+   "measured",
+   "ONI 232 drawing; the slots of the cooling flaps are only painted"
+  ],
+  [
+   "Wing outline, tip, dihedral",
+   "measured",
+   "ONI 232 drawing, top and front"
+  ],
+  [
+   "Tailplane, fin, rudder",
+   "measured",
+   "ONI 232 drawing"
+  ],
+  [
+   "Canopy outline and frames",
+   "measured",
+   "ONI 232 drawing and NACA photograph"
+  ],
+  [
+   "Wheels, legs, stance, tail wheel",
+   "measured",
+   "NACA LMAL 32129 scaled by the length; leg doors simplified to one plate"
+  ],
+  [
+   "Propeller diameter 2.90 m",
+   "inferred",
+   "published figure, not measured"
+  ],
+  [
+   "Spinner shape",
+   "measured",
+   "ONI 232 drawing"
+  ],
+  [
+   "Spinner and blades in bare metal",
+   "inferred",
+   "no photograph of a Zero of early 1942 found; as on the Val and Kate"
+  ],
+  [
+   "Tail code, fuselage disc",
+   "measured",
+   "the wreck at Akutan and Dutch Harbor, DI-108, June 1942"
+  ],
+  [
+   "Discs on the wings",
+   "inferred",
+   "place by eye after ONI photographs of the repainted plane"
+  ],
+  [
+   "Carrier band",
+   "inferred",
+   "kind known, place between disc and fin by eye"
+  ],
+  [
+   "Black cowling",
+   "inferred",
+   "edge taken at the rear of the flaps, from the drawing's line"
+  ],
+  [
+   "Cannon port",
+   "inferred",
+   "TAIC Zeke 32"
+  ],
+  [
+   "Thickness of wing sections",
+   "inferred",
+   "from the front view, inboard and at the tip"
+  ],
+  [
+   "Panel lines, wear",
+   "rule",
+   "the same for every type"
+  ],
+  [
+   "Folded wingtips (20 in)",
+   "open",
+   "she did fold them; always drawn spread"
+  ],
+  [
+   "Arrester hook",
+   "open",
+   "not drawn"
+  ]
+ ]
+}

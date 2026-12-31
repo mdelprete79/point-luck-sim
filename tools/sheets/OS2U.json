@@ -1,0 +1,98 @@
+{
+ "type": "OS2U",
+ "src": "floats-src",
+ "name": "Vought OS2U-3 Kingfisher, American battleships, 1942",
+ "ppf": 22,
+ "size": 1800,
+ "views": [
+  {
+   "view": "side",
+   "img": "A_side.png",
+   "ppf": 44.4,
+   "at": [
+    380,
+    1164
+   ],
+   "nose": "left",
+   "how": "fly",
+   "note": "recognition poster ARP-037, February 1944"
+  },
+  {
+   "view": "top",
+   "img": "A_topR.png",
+   "ppf": 44.6,
+   "at": [
+    1129,
+    1900
+   ],
+   "nose": "down",
+   "how": "fly",
+   "note": "the same; the poster draws the wings a little askew, ours is the mean of both"
+  },
+  {
+   "view": "front",
+   "img": "A_front.png",
+   "ppf": 44.6,
+   "at": [
+    1095,
+    935
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "the same"
+  }
+ ],
+ "photos": [
+  {
+   "img": "w_os2u42.jpg",
+   "az": 28,
+   "el": 7,
+   "zoom": 1.7,
+   "note": "OS2U-2 in flight, 1942 (red dot and stripes: until 15 May 1942)"
+  },
+  {
+   "img": "wr_WRG-0022228.jpg",
+   "az": 90,
+   "el": -4,
+   "zoom": 1.7,
+   "note": "on the catapult (warbirdsresourcegroup.org, WRG-0022228)"
+  }
+ ],
+ "parts": [
+  [
+   "Body, cowling, canopy, tail, wings, floats, pylons",
+   "measured",
+   "poster ARP-037, 44 px a foot"
+  ],
+  [
+   "Length",
+   "measured",
+   "33.8 ft with the rounded tail; the poster writes 33 ft 7 in, Vought 33 ft 10 in"
+  ],
+  [
+   "Star on the side",
+   "measured",
+   "2.8 ft across; photograph of 1942, its place good to half a foot"
+  ],
+  [
+   "Propeller of 8.5 ft, wires",
+   "inferred",
+   "photographs, by eye"
+  ],
+  [
+   "Red dot in the star, thirteen stripes on the rudder until 15 May 1942",
+   "measured",
+   "photograph of an OS2U-2, 1942"
+  ],
+  [
+   "Number on the side, bombs",
+   "open",
+   "not drawn"
+  ],
+  [
+   "Bleaching, patches, soot, dirt at the chines, one unlike another",
+   "inferred",
+   "what is seen in WRG-0022244 and the 1942 photograph; how strong and how many, by eye"
+  ]
+ ]
+}

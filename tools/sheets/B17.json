@@ -1,0 +1,158 @@
+{
+ "type": "B17",
+ "name": "Boeing B-17E Fortress",
+ "src": "big-us-src",
+ "ppf": 14,
+ "size": 1800,
+ "views": [
+  {
+   "view": "side",
+   "img": "b17e_w.png",
+   "ppf": 16.8,
+   "at": [
+    702.8,
+    2190
+   ],
+   "nose": "left",
+   "how": "field",
+   "note": "Boeing, T.O. 01-20EE-2 p. 2; its belly turret is the first, remote one"
+  },
+  {
+   "view": "top",
+   "img": "b17e_w.png",
+   "ppf": 16.68,
+   "at": [
+    873,
+    784.7
+   ],
+   "nose": "down",
+   "how": "fly",
+   "note": "same sheet; span 103 ft 9.38 in."
+  },
+  {
+   "view": "front",
+   "img": "b17e_w.png",
+   "ppf": 16.68,
+   "at": [
+    876,
+    1529
+   ],
+   "nose": "right",
+   "how": "field",
+   "note": "same sheet, which leaves out the tailplane"
+  }
+ ],
+ "photos": [
+  {
+   "img": "ph/we.jpg",
+   "az": 178,
+   "el": 3,
+   "how": "fly",
+   "zoom": 1.8,
+   "note": "41-9141 and 41-9131, spring 1942 (worldwarphotos.info)"
+  },
+  {
+   "img": "ph/wa.jpg",
+   "az": -14,
+   "el": 4,
+   "how": "field",
+   "zoom": 1.7,
+   "note": "41-2497, 5th Air Force, 1942 (worldwarphotos.info)"
+  },
+  {
+   "img": "ph/wd.jpg",
+   "az": 132,
+   "el": 2,
+   "how": "field",
+   "zoom": 2,
+   "note": "B-17E on a jungle strip, no date given (worldwarphotos.info)"
+  }
+ ],
+ "parts": [
+  [
+   "body, raised deck, fin and rudder",
+   "measured",
+   "T.O. 01-20EE-2 p. 2, side and top"
+  ],
+  [
+   "wing: plan, place, dihedral",
+   "measured",
+   "T.O. 01-20EE-2 p. 2, all three views; 4 1/2 deg., set 4 1/2 deg. nose up"
+  ],
+  [
+   "wing sections",
+   "inferred",
+   "thickness from the dotted root section; a stock section, not Boeing's"
+  ],
+  [
+   "tailplane, elevators, ailerons, flaps",
+   "measured",
+   "T.O. 01-20EE-2 p. 2"
+  ],
+  [
+   "engines, cowls, propellers",
+   "measured",
+   "T.O. 01-20EE-2 p. 2"
+  ],
+  [
+   "nacelles, exhaust turbines",
+   "inferred",
+   "outline from T.O. 01-20EE-2 p. 2, their underside by eye from photographs"
+  ],
+  [
+   "wheels, tread, stance",
+   "measured",
+   "T.O. 01-20EE-2 p. 2 (21 ft 1.52 in., 6 deg. 33 min.); struts by eye from photographs"
+  ],
+  [
+   "ball turret",
+   "inferred",
+   "place and size from 41-9141 and 41-9156; the drawing has the earlier remote turret"
+  ],
+  [
+   "upper turret, windows, radio hatch",
+   "measured",
+   "T.O. 01-20EE-2 p. 2"
+  ],
+  [
+   "nose glass, its frames",
+   "inferred",
+   "edge from T.O. 01-20EE-2 p. 2, frames simplified"
+  ],
+  [
+   "fillet of the wing",
+   "inferred",
+   "its line on the body from T.O. 01-20EE-2 p. 2, its hollow by eye"
+  ],
+  [
+   "stars: hull, wings",
+   "inferred",
+   "41-2497, 41-9141, 41-9156; size by eye"
+  ],
+  [
+   "serial number on the fin",
+   "inferred",
+   "41-2497, 41-9141; block numerals; a number from the B-17E's blocks, not tied to a unit"
+  ],
+  [
+   "olive drab over grey, worn",
+   "inferred",
+   "41-2497, 41-9156, 41-2463 and one on a jungle strip; colours by eye, every aircraft worn differently"
+  ],
+  [
+   "black propellers with yellow tips",
+   "rule",
+   "T.O. 07-1-1 (June 1943)"
+  ],
+  [
+   "seams of the skin",
+   "rule",
+   "even spacing, not from a drawing"
+  ],
+  [
+   "boots, U.S. ARMY, names, nose guns",
+   "open",
+   "not modelled: rubber boots, letters under the wings, names, extra nose guns, squadron marks"
+  ]
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "type": "B26",
+ "name": "Martin B-26 Marauder (early, 65 ft wing)",
+ "src": "big-two-src",
+ "ppf": 22,
+ "size": 1700,
+ "views": [
+  {
+   "view": "side",
+   "img": "b26_side.png",
+   "ppf": 25.92,
+   "at": [
+    667.259761589404,
+    358.696
+   ],
+   "nose": "left",
+   "how": "fly",
+   "note": "FM 30-30, April 1943, drawn 4% too long for an early one: X brought to 56 ft"
+  },
+  {
+   "view": "top",
+   "img": "b26_top.png",
+   "ppf": 25.82,
+   "at": [
+    893,
+    646.2377142857143
+   ],
+   "nose": "up",
+   "how": "fly",
+   "note": "same page; it draws the wing of 65 ft"
+  },
+  {
+   "view": "front",
+   "img": "b26_front.png",
+   "ppf": 25.82,
+   "at": [
+    886.5,
+    342.76
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "same page"
+  }
+ ],
+ "photos": [
+  {
+   "img": "ph6/23.jpg",
+   "az": 180,
+   "el": 1,
+   "how": "field",
+   "zoom": 1.75,
+   "note": "Martin 25478, 18 September 1941 (worldwarphotos.info)"
+  },
+  {
+   "img": "ph6/24.jpg",
+   "az": 14,
+   "el": 12,
+   "how": "fly",
+   "zoom": 1.75,
+   "note": "41-17704, 1942 (worldwarphotos.info)"
+  },
+  {
+   "img": "ph6/28.jpg",
+   "az": 128,
+   "el": 24,
+   "how": "fly",
+   "zoom": 1.75,
+   "note": "Marauder IA FK375 (worldwarphotos.info)"
+  }
+ ],
+ "parts": [
+  [
+   "body, nose and tail cone",
+   "measured",
+   "FM 30-30, side and plan; length by Martin photograph 25478: 56 ft against a height of 19 ft 10 in"
+  ],
+  [
+   "wing and tailplane outline, dihedral",
+   "measured",
+   "FM 30-30, three views; span 65 ft"
+  ],
+  [
+   "fin and rudder",
+   "measured",
+   "FM 30-30 and Martin 25478: the small tail, 9.2 ft above her back"
+  ],
+  [
+   "nacelles, cowls, spinners, exhaust pods",
+   "measured",
+   "FM 30-30, three views"
+  ],
+  [
+   "wheels and height on the ground",
+   "measured",
+   "Martin 25478: nose wheel 5.4, main wheels 25.6 ft from the nose, tyres 33 and 47 in."
+  ],
+  [
+   "track of the main wheels",
+   "inferred",
+   "in the middle of the nacelles; not dimensioned"
+  ],
+  [
+   "propellers",
+   "inferred",
+   "13 ft 6 in. is the published figure, four blades from the photographs, shape of the blade by eye"
+  ],
+  [
+   "wheel doors, legs",
+   "inferred",
+   "outline from Martin 25478, inner parts by eye"
+  ],
+  [
+   "windows, nose glass, turret, tail glass",
+   "measured",
+   "FM 30-30 and Martin 25478; the frames in them by eye"
+  ],
+  [
+   "stars",
+   "measured",
+   "Martin 25478 (body, 4.2 ft); wings off 41-17704, same size, inferred"
+  ],
+  [
+   "number on the fin",
+   "measured",
+   "41-17704, 1942: place and height; the yellow and which aircraft are inferred (blocks of 40-1361 and 41-17544)"
+  ],
+  [
+   "olive, grey, their wavy border, wear",
+   "inferred",
+   "photographs of 1941-42 in black and white; the colours are those of the B-17"
+  ],
+  [
+   "skin seams",
+   "rule",
+   "even spacing, not from a drawing"
+  ],
+  [
+   "U.S. ARMY under the wing, squadron numbers, torpedo",
+   "open",
+   "not modelled"
+  ]
+ ]
+}

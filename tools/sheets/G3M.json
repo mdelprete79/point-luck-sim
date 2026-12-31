@@ -1,0 +1,160 @@
+{
+ "type": "G3M",
+ "name": "G3M2 (Nell), Mihoro Air Group, 1941-42",
+ "src": "big-jp-src",
+ "ppf": 14,
+ "size": 1800,
+ "views": [
+  {
+   "view": "side",
+   "img": "oni_Nell1.jpg",
+   "ppf": 14.15,
+   "at": [
+    604.7,
+    437
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232 (1943), as drawn; fins lower on purpose, see list"
+  },
+  {
+   "view": "top",
+   "img": "oni_Nell2.jpg",
+   "ppf": 13.13,
+   "at": [
+    399.6,
+    557.5
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, as drawn"
+  },
+  {
+   "view": "front",
+   "img": "oni_Nell1.jpg",
+   "ppf": 14.11,
+   "at": [
+    598.5,
+    158.7
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, as drawn; its body is some 8 % taller here than in its own side view"
+  },
+  {
+   "view": "side",
+   "img": "taic_nell.png",
+   "ppf": 14.43,
+   "at": [
+    1876.8,
+    1212.5
+   ],
+   "nose": "left",
+   "how": "field",
+   "note": "check: TAIC Manual No. 1, p. 501A-4 (model 23)"
+  }
+ ],
+ "photos": [
+  {
+   "img": "sh_5.jpg",
+   "az": 47,
+   "el": -9,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "M-372, Mihoro Air Group, about 1941 (silverhawkauthor.com, source of the print not given)"
+  },
+  {
+   "img": "sh_1.jpg",
+   "az": -12,
+   "el": 10,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "307, late marks (1942-43), for the glass on her back"
+  },
+  {
+   "img": "sh_7.jpg",
+   "az": 20,
+   "el": 3,
+   "how": "field",
+   "zoom": 2,
+   "note": "on the ground, no date: wheel, legs, blister, flap"
+  }
+ ],
+ "parts": [
+  [
+   "Fuselage, side and plan",
+   "measured",
+   "traced from ONI 232; TAIC's drawing agrees at the nose and has the tail about half a foot lower"
+  ],
+  [
+   "Cockpit glass and frames",
+   "measured",
+   "outline traced from ONI 232, panes and pale frames after sh_4 and M-372; painted panes, nothing behind them"
+  ],
+  [
+   "Wing outline, tip, dihedral, the hinged second wing behind it",
+   "measured",
+   "traced from ONI 232, top and front views; TAIC has the tip 0.7 ft farther aft"
+  ],
+  [
+   "Wing thickness, its angle, the slot before the flap",
+   "inferred",
+   "no section was found; the slot, a third of the flap's chord, and its brackets by the photograph of M-372"
+  ],
+  [
+   "Twin fins and rudders",
+   "inferred",
+   "between TAIC (4.8 ft above the tailplane) and ONI (7.3), set at 5.9 by photographs, give or take 0.4"
+  ],
+  [
+   "Tailplane",
+   "measured",
+   "traced from ONI 232; TAIC's written width is 26 ft 2 3/4 in, ours 26 ft 2 in"
+  ],
+  [
+   "Nacelles, scoops",
+   "measured",
+   "traced from ONI 232, engines 19 ft 6 in apart as there (TAIC writes 17 ft 8 1/2 in but draws about 19); the hood on the cowl after sh_4 and M-372"
+  ],
+  [
+   "Turtle-back and forward turret, waist blisters",
+   "measured",
+   "traced from ONI 232; frames simplified; port blister farther aft than starboard, as in its top view"
+  ],
+  [
+   "Wheels, stance, half-hidden wheel in flight",
+   "measured",
+   "TAIC's drawing (down), ONI 232 (up)"
+  ],
+  [
+   "Legs, how they are braced",
+   "inferred",
+   "photograph on the ground, simplified"
+  ],
+  [
+   "Propeller, 3 blades, spinner",
+   "measured",
+   "TAIC 10 ft 6 in; spinner from the photograph of M-372"
+  ],
+  [
+   "Tail code, stripe, bands, disc with thin ring",
+   "measured",
+   "M-372, Mihoro Air Group; that every plane carries M-3 and two figures is inferred"
+  ],
+  [
+   "Green and brown above, grey below",
+   "inferred",
+   "two tones and a wavy edge are in the photographs; which colours and where the patches run is not"
+  ],
+  [
+   "Black cowlings, bare metal, soot, panel lines",
+   "inferred",
+   "cowls, pale nose cap and worn patches after sh_3, sh_4, sh_7 and M-372; where each patch lies, and how worn each plane is, by her number"
+  ],
+  [
+   "Torpedo and bomb gear, pitot tube",
+   "open",
+   "only two rails under the body; the load is not drawn"
+  ]
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "type": "PBY",
+ "name": "Consolidated PBY-5 Catalina",
+ "src": "big-us-src",
+ "ppf": 14,
+ "size": 1800,
+ "views": [
+  {
+   "view": "side",
+   "img": "ps0.png",
+   "ppf": 38.253,
+   "at": [
+    1881.3,
+    1850.1
+   ],
+   "nose": "left",
+   "how": "fly",
+   "note": "Navy recognition poster ARP-027, October 1942"
+  },
+  {
+   "view": "top",
+   "img": "pt1.png",
+   "ppf": 38.28,
+   "at": [
+    2358.5,
+    2050.3
+   ],
+   "nose": "down",
+   "how": "fly",
+   "note": "same poster, its plan stretched 2 % to the side view's length"
+  },
+  {
+   "view": "front",
+   "img": "pf0.png",
+   "ppf": 38.197,
+   "at": [
+    2523.7,
+    2484.5
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "same poster; it hides the wing's low rear edge"
+  }
+ ],
+ "photos": [
+  {
+   "img": "ph/ca.jpg",
+   "az": 145,
+   "el": -18,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "PBY-5, early 1942 (worldwarphotos.info)"
+  },
+  {
+   "img": "ph/ci.jpg",
+   "az": 55,
+   "el": 3,
+   "how": "roll",
+   "zoom": 1.8,
+   "note": "PBY-5 on her take-off run, 1942 (worldwarphotos.info)"
+  },
+  {
+   "img": "ph/cf.jpg",
+   "az": 15,
+   "el": 30,
+   "how": "field",
+   "zoom": 1.4,
+   "note": "23-P-6 on USS Chandeleur, February 1943, wings off (worldwarphotos.info)"
+  }
+ ],
+ "parts": [
+  [
+   "hull, chine, both steps, bow",
+   "measured",
+   "ARP-027, side, top and front"
+  ],
+  [
+   "wing: plan, place, incidence, no dihedral",
+   "measured",
+   "ARP-027, side and top"
+  ],
+  [
+   "wing sections",
+   "inferred",
+   "thickness from the side view; a stock section"
+  ],
+  [
+   "fin, rudder, tailplane, hinge lines",
+   "measured",
+   "ARP-027; tailplane tips to about half a foot, the poster's two sides differ"
+  ],
+  [
+   "engines, cowls, nacelles, propellers 12 ft",
+   "measured",
+   "ARP-027"
+  ],
+  [
+   "opening of the cowl, cylinders",
+   "inferred",
+   "photographs"
+  ],
+  [
+   "pylon, four struts",
+   "measured",
+   "ARP-027, side and front"
+  ],
+  [
+   "blisters",
+   "measured",
+   "ARP-027; ribs simplified, always drawn shut"
+  ],
+  [
+   "floats folded, as wing tips",
+   "measured",
+   "ARP-027"
+  ],
+  [
+   "floats let down: height and legs",
+   "inferred",
+   "from her draught and the take-off photograph"
+  ],
+  [
+   "bow turret, all windows",
+   "measured",
+   "ARP-027"
+  ],
+  [
+   "stars: wings, bow",
+   "inferred",
+   "wings 8 ft, two thirds of the chord, off two photographs of 1942; the bow's by eye"
+  ],
+  [
+   "striped rudder until May 1942",
+   "inferred",
+   "photograph of early 1942, the order of May 1942"
+  ],
+  [
+   "blue-grey, light grey, boots",
+   "inferred",
+   "80-G-19974, 80-G-64819, 23-P-6, March 1942 from behind; colours by eye, every aircraft worn differently"
+  ],
+  [
+   "seams of the skin",
+   "rule",
+   "even spacing, not from a drawing"
+  ],
+  [
+   "PBY-5A wheels, aerials, numbers",
+   "open",
+   "not modelled: wheels, beaching gear, aerials and bomb racks under the wing, squadron numbers"
+  ]
+ ]
+}

@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><title>shipyard</title>
+<style>html,body{margin:0;background:#0f1417;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" }}</script>
+</head><body><script type="module">
+// Ship model viewer for development: ?k=bbNC,bbSD&v=q|side|top&paint=m12&d=40 (renders the listed CLASSES in a row)
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// &close: the models of the close-up view (carrier/ships.js) instead of the chart's
+const { initShips, warship, usCarrier, CLASSES } = await import(new URLSearchParams(location.search).has('close') ? '../carrier/ships.js' : '../ships.js');
+import { enterprise } from '../carrier2.js';
+import { SHIPS, buildShip, distantShip } from '../carrier/fleet.js';
+import { bomberGeo, bomberSkin } from '../carrier/bombers.js';
+const Q = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(+(Q.get('pr') || 1)); renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement); initShips(renderer);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.background = new THREE.Color(0x24505a);
+scene.add(new THREE.HemisphereLight(0xeef3f7, 0x4a3e30, 1.25));
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.002;
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x2c5d68, roughness: 0.35, metalness: 0.1 }));
+sea.receiveShadow = true; scene.add(sea);
+const keys = (Q.get('k') || 'bbPenn').split(','); const paint = Q.get('paint');
+const gap = +(Q.get('gap') || 5); let tri = 0, calls = 0;
+keys.forEach((k, i) => {
+  if (k.startsWith('plane:')) { const [, y, st] = k.split(':'), o = new THREE.Group(), G = bomberGeo(y, { parked: st === 'p' }); o.add(new THREE.Mesh(G.body, bomberSkin(y))); o.scale.setScalar(5); o.position.y = 1; CLASSES[k] = { L: 9 }; scene.add(o); return; }
+  const fleet = SHIPS[k.replace('~', '')]; if (fleet) CLASSES[k] = { L: fleet.L }; // a carrier by name: lexington; ~lexington as she is drawn from afar
+  const c = CLASSES[k]; const o = fleet ? (k[0] === '~' ? distantShip(k.slice(1)) : buildShip(k)) : k === 'entfull' ? enterprise({ full: true }) : k === 'ent' ? enterprise() : k === 'cvUS' ? usCarrier('m12') : warship(c, paint || (c.jp ? 'jp' : 'm12'));
+  o.position.z = (i - (keys.length - 1) / 2) * gap; scene.add(o);
+  o.traverse(m => { if (m.isMesh) { calls++; tri += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3 * (m.count || 1); } });
+});
+const v = Q.get('v') || 'q', d = +(Q.get('d') || 40), tx = +(Q.get('x') || 0);
+const camera = new THREE.PerspectiveCamera(+(Q.get("fov") || 32), innerWidth / innerHeight, 0.5, 2000);
+const dir = Q.get('dir') ? new THREE.Vector3(...Q.get('dir').split(',').map(Number)) : v === 'side' ? new THREE.Vector3(0.0, 0.18, 1) : v === 'top' ? new THREE.Vector3(0, 1, 0.02) : v === 'bow' ? new THREE.Vector3(1, 0.35, 0.6) : new THREE.Vector3(-0.5, 0.75, 0.9);
+camera.position.copy(dir.normalize().multiplyScalar(d)).add(new THREE.Vector3(tx, 0, 0)); camera.position.z += +(Q.get('z') || 0); camera.position.y += +(Q.get('y') || 0); camera.lookAt(tx, 1 + +(Q.get('y') || 0), +(Q.get('z') || 0)); camera.near = 0.1; camera.updateProjectionMatrix();
+sun.position.set(-0.55 * 60, 60, -0.45 * 60); sun.target.position.set(0, 0, 0);
+const sc = sun.shadow.camera; sc.left = sc.bottom = -40; sc.right = sc.top = 40; sc.near = 1; sc.far = 200; sc.updateProjectionMatrix();
+scene.add(sun, sun.target);
+// &elev=4: flat side views, one under another, at that many pixels a foot (four pixels: 200 feet are 800), to lay beside a drawing; &flat=top or port: from above, or her other side
+if (Q.get('elev')) { const k = +Q.get('elev') * 3.281 * 10, n = keys.length, H = innerHeight / n, ships = scene.children.filter(o => o.type === 'Group'), cam = new THREE.OrthographicCamera(-innerWidth / 2 / k, innerWidth / 2 / k, H / k - 0.5, -0.5, -50, 100); cam.position.set(0, 0, 20); const F = Q.get('flat'); if (F === 'port') { cam.position.z = -20; cam.rotation.y = Math.PI; } if (F === 'top') { cam.top = H / 2 / k; cam.bottom = -cam.top; cam.position.set(0, 20, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0); } cam.updateProjectionMatrix(); scene.background = new THREE.Color(0xf4efe4); sea.visible = false; renderer.setScissorTest(true); sun.position.set(20, 40, 40);
+  ships.forEach((o, i) => { for (const q of ships) q.visible = q === o; o.position.z = 0; const Y = innerHeight - (i + 1) * H; renderer.setViewport(0, Y, innerWidth, H); renderer.setScissor(0, Y, innerWidth, H); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); }); window.__info = 'elevations'; window.__ready = true; throw 'done'; }
+// &sheet=3: every ship by herself in a cell of a sheet three wide, framed to her own length (&f: how near, 1 the whole ship; &x as a share of her length)
+if (Q.get('sheet')) { const n = +Q.get('sheet'), rows = Math.ceil(keys.length / n), W = innerWidth / n, H = innerHeight / rows, ships = scene.children.filter(o => o.type === 'Group'), info = {}; renderer.setScissorTest(true); camera.aspect = W / H; camera.updateProjectionMatrix();
+  ships.forEach((o, i) => { for (const q of ships) q.visible = q === o; const L = CLASSES[keys[i]].L || 12, D = L * 3.1 * +(Q.get('f') || 1), x = L * tx, y = L * 0.1; o.position.z = 0; camera.position.copy(dir.normalize().multiplyScalar(D)).add(new THREE.Vector3(x, y, 0)); camera.lookAt(x, y, 0); const X = (i % n) * W, Y = innerHeight - (Math.floor(i / n) + 1) * H; renderer.setViewport(X, Y, W, H); renderer.setScissor(X, Y, W, H); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); let q = 0; o.traverse(m => { if (m.isMesh) q += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; }); info[keys[i]] = Math.round(q); }); window.__info = info; window.__ready = true; throw 'done'; }
+renderer.render(scene, camera);
+window.__info = { tri: Math.round(tri), calls }; window.__ready = true;
+</script></body></html>

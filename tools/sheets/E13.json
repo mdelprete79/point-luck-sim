@@ -1,0 +1,93 @@
+{
+ "type": "E13",
+ "src": "floats-src",
+ "name": "Aichi E13A1 (Jake), Japanese cruisers and tenders, 1942",
+ "ppf": 20,
+ "size": 1800,
+ "views": [
+  {
+   "view": "side",
+   "img": "J-105d.png",
+   "ppf": 18.97,
+   "at": [
+    1111,
+    1030
+   ],
+   "nose": "left",
+   "how": "fly",
+   "note": "TAIC Manual No. 1, sheet 205A-4, December 1944"
+  },
+  {
+   "view": "top",
+   "img": "J-105d.png",
+   "ppf": 18.86,
+   "at": [
+    525,
+    795
+   ],
+   "nose": "down",
+   "how": "fly",
+   "note": "the same"
+  },
+  {
+   "view": "front",
+   "img": "J-105d.png",
+   "ppf": 18.9,
+   "at": [
+    526,
+    1030
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "the same"
+  }
+ ],
+ "photos": [
+  {
+   "img": "jake_a.png",
+   "az": 14,
+   "el": 3,
+   "zoom": 1.8,
+   "note": "TAIC 205A-4"
+  },
+  {
+   "img": "jake_b.png",
+   "az": 90,
+   "el": 2,
+   "zoom": 1.8,
+   "note": "TAIC 205A-4"
+  }
+ ],
+ "parts": [
+  [
+   "Everything in outline",
+   "measured",
+   "TAIC 205A-4, 19 px a foot"
+  ],
+  [
+   "Span 47 ft 7 in",
+   "measured",
+   "the drawing at the scale of its own length; the 46 ft 9 in written on it does not fit its own picture"
+  ],
+  [
+   "Black cowling, light grey, disc",
+   "measured",
+   "photographs of the sheet"
+  ],
+  [
+   "Red tips on the propeller",
+   "inferred",
+   "stripes seen, colour not"
+  ],
+  [
+   "Tail code; folded wings",
+   "open",
+   "not drawn; on the catapult they were spread"
+  ],
+  [
+   "Bleaching, patches, soot, dirt at the chines, one unlike another",
+   "inferred",
+   "no close photograph of the paint found; after the American ones, less patched"
+  ]
+ ]
+}

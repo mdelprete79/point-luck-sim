@@ -1,0 +1,15 @@
+name: Something is wrong
+description: A ship, plane, base, date or event that does not match history. No code needed.
+labels: [history]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong?, description: "Which ship, plane, base or event, and what it should be. A screenshot helps.", placeholder: "Enterprise has four stacks of ... she had ..." }
+    validations: { required: true }
+  - type: input
+    id: when
+    attributes: { label: Date in the game, placeholder: "June 4, 1942" }
+  - type: textarea
+    id: source
+    attributes: { label: How do you know?, description: "A plan, a photograph and its archive number, a book and page, a link. 'From memory' is fine too: say so. Please do not post scans of books still in copyright." }
+    validations: { required: true }

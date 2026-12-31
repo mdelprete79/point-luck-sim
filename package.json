@@ -1,0 +1,17 @@
+{
+  "name": "point-luck",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "description": "WWII Pacific strategy game: Nimitz's 1942 campaign on a miniatures-style 3D chart",
+  "scripts": {
+    "serve": "python3 -m http.server 8765",
+    "test": "node tests/combat/test.mjs && node tests/regress.cjs 5 check",
+    "regress": "node tests/regress.cjs 5",
+    "traces": "node tests/traces.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0",
+    "three": "0.160.0"
+  }
+}

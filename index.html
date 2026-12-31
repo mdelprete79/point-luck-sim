@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Point Luck</title>
+<meta name="description" content="A free WWII strategy game: you are Admiral Nimitz at Pearl Harbor, January to December 1942.">
+<meta property="og:title" content="Point Luck: The Pacific War, 1942"><meta property="og:type" content="website"><meta property="og:image" content="https://mdelprete79.github.io/point-luck-sim/title.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui/style.css">
+<style>
+/* the title (ui/title.js): here, not in style.css, so that it stands from the first moment */
+#title{position:fixed;inset:0;z-index:60;overflow:hidden;background:#16121c;color:#fff4e2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box;padding:max(9vh,env(safe-area-inset-top)) 20px max(7vh,calc(env(safe-area-inset-bottom) + 24px));text-align:center;transition:opacity 1.3s ease;touch-action:none;-webkit-user-select:none;user-select:none}
+#title i.pic{position:absolute;inset:0;background:url(title.webp) 38% 62%/cover;animation:tdrift 50s ease-out both;transform-origin:72% 62%}#title::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,12,28,.55),rgba(20,12,28,0) 46%,rgba(10,10,24,0) 66%,rgba(10,10,24,.6))}
+@media (max-aspect-ratio:4/5){#title i.pic{background-image:url(title_p.webp);background-position:50% 60%}}
+@keyframes tdrift{from{transform:scale(1)}to{transform:scale(1.07)}}@keyframes trise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#title>div{position:relative;z-index:1}#title h1{margin:0;font:italic 600 clamp(58px,11.500vw,168px)/1 Fraunces,Georgia,serif;letter-spacing:-.015em;text-shadow:0 2px 30px rgba(30,10,20,.45);animation:trise 1.4s ease-out both}
+#title p{margin:clamp(8px,1.6vh,18px) 0 0;font:500 clamp(15px,1.75vw,23px)/1.35 Inter,system-ui,sans-serif;text-shadow:0 1px 12px rgba(30,10,20,.6);animation:trise 1.4s .25s ease-out both}
+#title .foot{display:flex;flex-direction:column;align-items:center;gap:14px;min-height:90px;justify-content:flex-end}#tsay{font:500 15px Inter,system-ui,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.6)}#tkeys{display:flex;gap:10px;justify-content:center}#tkeys:empty{display:none}
+#tkeys button{min-width:168px;min-height:58px;padding:9px 20px;border:0;border-radius:6px;background:#f3ead8;color:#2a2119;font:600 17px/1.2 Inter,system-ui,sans-serif;cursor:pointer;animation:trise .5s ease-out both;touch-action:manipulation}#tkeys button.main{background:#34526a;color:#fff4e2}#tkeys small{display:block;margin-top:2px;font-size:13px;font-weight:500;opacity:.8}#tkeys button:active{filter:brightness(.88)}#tkeys button:focus-visible{outline:3px solid #c9a463;outline-offset:2px}
+#title.off{opacity:0;pointer-events:none}@media (max-width:420px){#tkeys button{min-width:150px;padding:9px 10px}}@media (max-height:460px){#title{padding-top:5vh;padding-bottom:4vh}#title h1{font-size:19vh}}@media (prefers-reduced-motion:reduce){#title *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="title"><i class="pic"></i><div><h1>Point Luck</h1><p>The Pacific War, 1942</p></div><div class="foot"><div id="tsay">Loading…</div><div id="tkeys"></div></div></div>
+<script>if (/[?&](new|sim|scenario|seed|wounded|lite|full|sharp|truth|perf|surf|pull|from)\b/.test(location.search) && !/[?&]title\b/.test(location.search)) document.getElementById('title').hidden = true;</script>
+<div id="hud">
+  <div id="date"><b id="d1">January 1</b><span id="d2">08:00</span></div>
+  <div id="speed">
+    <button data-s="0" aria-label="Pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg></button>
+    <button data-s="1" title="Real time">1×</button><button data-s="2" title="Ten times real time: watch a fight">10×</button><button data-s="3" title="Five minutes a second: follow the day">5m</button><button data-s="4" title="Two hours a second: pass the time">2h</button>
+  </div>
+  <button id="snd" aria-label="Sound" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <button id="bases" aria-pressed="false" title="Show how strong every base is">Bases</button>
+</div>
+<div id="labels"></div>
+<div id="opener"><button id="pen" aria-label="Write to a commander" title="Write to a commander (Tab)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4.800L16.500 3.900a1.800 1.800 0 0 1 2.600 0l1 1a1.800 1.800 0 0 1 0 2.600L8.800 18.800zM14 6.500l3.500 3.500"/></svg></button><button id="radio" title="Everything that was said">Radio<span class="badge"></span></button></div>
+<div id="sig" aria-live="polite"></div>
+<aside id="panel" class="closed" aria-label="Radio">
+  <button id="grip" aria-label="Resize the radio"><i></i></button>
+  <header><h2 id="who">Radio</h2><button id="all" hidden>Show all</button><button id="close" aria-label="Close radio">×</button></header>
+  <div id="msgs"></div>
+  <div id="comp">
+    <div id="pick"></div>
+    <div id="saybox"><button id="to" aria-label="Who this is for">@Staff</button><button id="place" aria-label="Pick a patrol point on the chart" title="Pick a patrol point on the chart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button><input id="say" placeholder="Write your orders…" autocomplete="off"><button id="send">Send</button><button id="log" aria-label="Open the radio" title="Open the radio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Radio</span></button></div>
+  </div>
+</aside>
+<aside id="reserve" aria-label="Reserve" hidden></aside>
+<aside id="base" aria-label="Base" hidden></aside>
+<div id="btip" role="tooltip" hidden></div>
+<div id="hint"></div>
+<div id="look" hidden><button data-n="-1" aria-label="Previous">‹</button><div><b></b><small></small></div><button data-n="1" aria-label="Next">›</button><button data-v="ships">Fleet</button><button data-v="cap">Fighters</button><button data-v="strike">Strike</button><button data-v="sky">Attack</button></div>
+<div id="fps"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

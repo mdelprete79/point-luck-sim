@@ -1,0 +1,126 @@
+{
+ "type": "SBD",
+ "name": "Douglas SBD-3 Dauntless",
+ "src": "us-src",
+ "views": [
+  {
+   "view": "side",
+   "img": "mnv/Douglas_SBD-5_BuAer_3_view_drawing.jpg",
+   "ppf": 15.22,
+   "at": [
+    389.9,
+    981
+   ],
+   "nose": "left",
+   "how": "field",
+   "note": "BuAer three-view SBD-5; the SBD-3's nose is 4 in. shorter"
+  },
+  {
+   "view": "top",
+   "img": "mnv/Douglas_SBD-5_BuAer_3_view_drawing.jpg",
+   "ppf": 15.22,
+   "at": [
+    434,
+    328.5
+   ],
+   "nose": "down",
+   "how": "fly",
+   "note": "same sheet"
+  },
+  {
+   "view": "front",
+   "img": "mnv/Douglas_SBD-5_BuAer_3_view_drawing.jpg",
+   "ppf": 15.22,
+   "at": [
+    435,
+    702
+   ],
+   "nose": "right",
+   "how": "field",
+   "note": "same sheet"
+  }
+ ],
+ "photos": [
+  {
+   "img": "photos/g06678.jpg",
+   "az": -28,
+   "el": 6,
+   "how": "fly",
+   "zoom": 1.5,
+   "note": "80-G-6678, SBD-3 of VS-6, October 1941"
+  },
+  {
+   "img": "photos/i00740.jpg",
+   "az": -38,
+   "el": 9,
+   "how": "deck",
+   "zoom": 1.7,
+   "note": "NH 100740, SBD-3 of VB-6 on Yorktown, 4 June 1942"
+  },
+  {
+   "img": "photos/g312000.jpg",
+   "az": 35,
+   "el": 3,
+   "how": "deck",
+   "zoom": 2.2,
+   "note": "80-G-312000, SBD-3 on Yorktown, June 1942"
+  }
+ ],
+ "parts": [
+  [
+   "fuselage behind the firewall, canopy, wing, tail",
+   "measured",
+   "BuAer three-view SBD-5 and Douglas station diagram"
+  ],
+  [
+   "root fillet, tips, 41 ft 6 in., flat centre section",
+   "measured",
+   "BuAer three-view SBD-5 and Douglas station diagram, top and front"
+  ],
+  [
+   "wheels 30 x 7, track 10 ft 6 3/8 in., tail wheel, mast to port",
+   "measured",
+   "BuAer three-view SBD-5 and Douglas station diagram"
+  ],
+  [
+   "nose 4 in. shorter than the SBD-5's",
+   "inferred",
+   "from 32 ft 8 in. over all, Naval Aviation Museum, BuNo 2106; ARP-028 says 32 ft 1 1/4 in."
+  ],
+  [
+   "cowl's shape, scoop, spinner",
+   "inferred",
+   "ARP-028 and 80-G-312000 by eye; the flanks as on the SBD-5"
+  ],
+  [
+   "perforated brakes, slots",
+   "measured",
+   "their edges from the drawing; number and size of the holes by rule"
+  ],
+  [
+   "number ahead of a large star",
+   "measured",
+   "NH 100740, 4 June 1942; before May the star was smaller (80-G-6678)"
+  ],
+  [
+   "twin guns aft",
+   "inferred",
+   "80-G-312000; early 1942 aeroplanes had one"
+  ],
+  [
+   "colours, fading",
+   "inferred",
+   "black and white photographs"
+  ],
+  [
+   "bomb and its fork",
+   "rule",
+   "a stock 500-lb bomb, not measured"
+  ],
+  [
+   "tail hook, bomb racks under the wing, cowl flap gap",
+   "open",
+   "not modelled"
+  ]
+ ]
+}

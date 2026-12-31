@@ -1,0 +1,123 @@
+{
+ "type": "F4F",
+ "name": "Grumman F4F Wildcat",
+ "src": "us-src",
+ "views": [
+  {
+   "view": "side",
+   "img": "f4fd/buaer.png",
+   "ppf": 22.31,
+   "at": [
+    624.5,
+    1362.5
+   ],
+   "nose": "left",
+   "how": "field",
+   "note": "BuAer Descriptive Arrangement F4F-4, 1 July 1943"
+  },
+  {
+   "view": "top",
+   "img": "f4fd/buaer.png",
+   "ppf": 22.31,
+   "at": [
+    644.7,
+    441
+   ],
+   "nose": "down",
+   "how": "fly",
+   "note": "same sheet"
+  },
+  {
+   "view": "front",
+   "img": "f4fd/buaer.png",
+   "ppf": 22.31,
+   "at": [
+    645.5,
+    971
+   ],
+   "nose": "right",
+   "how": "field",
+   "note": "same sheet"
+  }
+ ],
+ "photos": [
+  {
+   "img": "photos/h97493.jpg",
+   "az": 8,
+   "el": 1,
+   "how": "fly",
+   "zoom": 2,
+   "note": "NH 97493, F4F-3 in flight, February 1942"
+  },
+  {
+   "img": "photos/g10613.jpg",
+   "az": 150,
+   "el": 33,
+   "how": "fly",
+   "zoom": 1.5,
+   "note": "80-G-10613, F4F-3A of VF-3, 10 April 1942"
+  }
+ ],
+ "parts": [
+  [
+   "fuselage, cowl, turtledeck, belly bulge",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943, side and top"
+  ],
+  [
+   "wing outline, square tips, dihedral, thickness",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943, three views"
+  ],
+  [
+   "fin, rudder, tailplane with its cut-out",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943"
+  ],
+  [
+   "canopy and frames",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943; how round it is on top is judged by the front view"
+  ],
+  [
+   "wheels, track, tail wheel, propeller 9 ft 9 in., hub",
+   "measured",
+   "BuAer Descriptive Arrangement F4F-4 / FM-1, 1 July 1943"
+  ],
+  [
+   "legs' struts",
+   "inferred",
+   "where they meet is read off the front view and 80-G-14548; the small links are left out"
+  ],
+  [
+   "F4F-3's own nose and pitot",
+   "inferred",
+   "same airframe as the F4F-4; the F4F-3 had cowl flaps, scoop and pitot varying by batch"
+  ],
+  [
+   "four guns, their places",
+   "inferred",
+   "the two inner ports of the F4F-4 sheet; no F4F-3 front view was read"
+  ],
+  [
+   "colours, fading, chips",
+   "inferred",
+   "black and white photographs; the game's older blue-grey over light grey kept"
+  ],
+  [
+   "star aft of the number, wing star",
+   "measured",
+   "80-G-10613, NH 97493; sizes varied a lot between squadrons"
+  ],
+  [
+   "panel lines, rivets",
+   "rule",
+   "even spacing, not from the drawing"
+  ],
+  [
+   "oil coolers under the wing, tail hook, sway braces",
+   "open",
+   "not modelled"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+// the Marines, ordered by typing; and a landing fight that is saved and loaded half way: node tools/tquick.cjs tests/marines.js '?new&sim&seed=2'
+(async () => { const g = window.__g, E = g.engine, out = [], said = k => g.threads[k].msgs.at(-1).text; E.setSeed?.(1);
+  await g.ask('staff', 'Land the marines at Lae'); out.push('too early: ' + said('staff'));
+  for (let d = 0; d < 214; d++) g.ff(1440); await g.ask('staff', 'Land the marines at Makin'); out.push('August: ' + said('staff')); const m = E.save().marines; out.push(JSON.stringify(m.sea));
+  let b = null; for (let i = 0; i < 24 * 40 && !b; i++) { g.ff(60); b = E.BASES.find(x => x.fight && x.fight.by === 'us'); } if (!b) return out.concat('no fight', JSON.stringify(E.save().marines)).join('\n');
+  out.push('fight: ' + E.fightLine(b)); g.ff(720); const s = JSON.stringify(E.save()), end = () => { let n = 0; while (E.BASES.find(x => x.id === b.id).fight && n++ < 400) g.ff(60); const x = E.BASES.find(y => y.id === b.id); return `${x.owner} garrison ${x.garrison} after ${n} h`; };
+  const a = end(); E.load(JSON.parse(s)); out.push(JSON.stringify(E.BASES.find(x => x.id === b.id).fight) === JSON.stringify(JSON.parse(s).bases.find(x => x.id === b.id).fight) ? 'the fight itself loads unchanged' : 'THE FIGHT CHANGED in loading'); const c = end(); out.push(a, c, a === c ? 'same after loading' : 'DIFFERENT after loading'); out.push(g.threads.staff.msgs.filter(m => /ashore at/.test(m.text)).at(-1)?.text); return out.join('\n'); })()

@@ -1,0 +1,160 @@
+{
+ "type": "D3A",
+ "band": "red1",
+ "name": "D3A1 Val, model 11, carriers, December 1941 to June 1942",
+ "src": "jp-src",
+ "views": [
+  {
+   "view": "side",
+   "img": "n_Val_side.png",
+   "ppf": 30.48,
+   "at": [
+    700,
+    400
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, the LATER D3A2 (spinner, long canopy); 2.5 % shorter"
+  },
+  {
+   "view": "top",
+   "img": "n_Val_top.png",
+   "ppf": 30.48,
+   "at": [
+    700,
+    800
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, 2.5 % shorter; tailplane wider after photographs"
+  },
+  {
+   "view": "front",
+   "img": "oni_Val1.jpg",
+   "ppf": 24.5,
+   "at": [
+    601.5,
+    183.3
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, as drawn"
+  }
+ ],
+ "photos": [
+  {
+   "img": "v_akagi1.jpg",
+   "az": 28,
+   "el": 3,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "D3A1 AI-208 of Akagi, December 1941 to April 1942"
+  },
+  {
+   "img": "c_v1.jpg",
+   "az": 150,
+   "el": 3,
+   "how": "fly",
+   "zoom": 1.7,
+   "note": "ONI 232: \"Mark 1\", the D3A1"
+  },
+  {
+   "img": "v_akagi_io.jpg",
+   "az": -130,
+   "el": 24,
+   "how": "roll",
+   "zoom": 1.7,
+   "note": "D3A1 AI-207 landing on Akagi, Indian Ocean, April 1942"
+  },
+  {
+   "img": "v_zui.jpg",
+   "az": -14,
+   "el": 1,
+   "how": "deck",
+   "zoom": 1.7,
+   "note": "D3A1 of Zuikaku, Coral Sea, May 1942; ours with the tips folded as ranged"
+  }
+ ],
+ "parts": [
+  [
+   "Fuselage behind the cowling",
+   "measured",
+   "ONI 232 drawing of the D3A2, checked with TAIC Val 22"
+  ],
+  [
+   "Cowling, oil cooler",
+   "inferred",
+   "ONI 232 drawing of the D3A2; the D3A1's cowling differed a little, no drawing found"
+  ],
+  [
+   "Wing outline, tip, dihedral",
+   "measured",
+   "ONI 232 drawing, top and front"
+  ],
+  [
+   "Tailplane",
+   "measured",
+   "15 ft 3 in off two photographs from below; the drawing has 14 ft, chord from the drawing"
+  ],
+  [
+   "Fin, rudder, dorsal fin",
+   "measured",
+   "ONI 232 drawing"
+  ],
+  [
+   "Canopy of the D3A1",
+   "inferred",
+   "height and front from the drawing, its short end off AI-208 and ONI \"Mark 1\", to half a foot"
+  ],
+  [
+   "Bare hub",
+   "measured",
+   "AI-208, ONI \"Mark 1\""
+  ],
+  [
+   "Spats, legs, stance, tail wheel",
+   "measured",
+   "ONI 232 drawing, side and front"
+  ],
+  [
+   "Dive brakes",
+   "measured",
+   "ONI 232 drawing, front view; shown edge on, never let down"
+  ],
+  [
+   "Telescopic sight, mast",
+   "measured",
+   "ONI 232 drawing"
+  ],
+  [
+   "Wing fold",
+   "measured",
+   "ONI 232 drawing; gives the published folded width. Angle inferred"
+  ],
+  [
+   "Black nose and its edge",
+   "inferred",
+   "by eye along AI-208"
+  ],
+  [
+   "Tail code, disc, band",
+   "measured",
+   "AI-208 and AI-207; other carriers' letters inferred"
+  ],
+  [
+   "Propeller diameter 3.0 m",
+   "inferred",
+   "published figure"
+  ],
+  [
+   "Panel lines, wear",
+   "rule",
+   "the same for every type"
+  ],
+  [
+   "Leader's stripes, wing bomb racks",
+   "open",
+   "not drawn"
+  ]
+ ]
+}

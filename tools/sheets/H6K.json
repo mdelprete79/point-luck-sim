@@ -1,0 +1,172 @@
+{
+ "type": "H6K",
+ "name": "Kawanishi H6K4 Type 97 flying boat (Mavis)",
+ "src": "big-two-src",
+ "ppf": 14,
+ "size": 2000,
+ "views": [
+  {
+   "view": "side",
+   "img": "h_side.png",
+   "ppf": 11.72,
+   "at": [
+    398.90000000000003,
+    179.8
+   ],
+   "nose": "left",
+   "how": "fly",
+   "note": "ONI 249, page 76"
+  },
+  {
+   "view": "top",
+   "img": "h_top.png",
+   "ppf": 11.75,
+   "at": [
+    787,
+    407.9875
+   ],
+   "nose": "up",
+   "how": "fly",
+   "note": "same page, seen from below; hull laid on hull: its wing lies 1.7 ft too far aft"
+  },
+  {
+   "view": "top",
+   "img": "h_232top.png",
+   "ppf": 8.57,
+   "at": [
+    456.6364457831325,
+    591.5
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, June 1943"
+  },
+  {
+   "view": "front",
+   "img": "h_front.png",
+   "ppf": 11.75,
+   "at": [
+    787,
+    163.5
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 249, page 76; drawn 5% low"
+  },
+  {
+   "view": "side",
+   "img": "oni232/m1.jpg",
+   "ppf": 8.64,
+   "at": [
+    686.2,
+    393.6
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "ONI 232, June 1943"
+  }
+ ],
+ "photos": [
+  {
+   "img": "phh/mavis_04.jpg",
+   "az": 160,
+   "el": -4,
+   "how": "fly",
+   "zoom": 1.6,
+   "note": "Yokohama Group, 1939 (inchhighguy)"
+  },
+  {
+   "img": "phh/mavis_27.jpg",
+   "az": 212,
+   "el": 6,
+   "how": "fly",
+   "zoom": 1.6,
+   "note": "Y-41, Yokohama Group, Shortland 1942 (inchhighguy)"
+  },
+  {
+   "img": "phh/mavis_33.jpg",
+   "az": 45,
+   "el": 80,
+   "how": "fly",
+   "zoom": 1.5,
+   "note": "an H6K5 in May 1944: worn paint from above"
+  }
+ ],
+ "parts": [
+  [
+   "hull: keel, steps, chine, deck, plan",
+   "measured",
+   "ONI 249 p. 76, side and plan"
+  ],
+  [
+   "hull's cross section",
+   "measured",
+   "ONI 249 p. 76, front; the shoulder between side and deck by eye"
+  ],
+  [
+   "wing outline and dihedral",
+   "measured",
+   "ONI 249 p. 76; its place fore and aft from the side view and ONI 232, the plan has it 1.7 ft farther aft"
+  ],
+  [
+   "fins, rudders",
+   "measured",
+   "ONI 249 p. 76, 8.3 ft high, checked on two photographs; ONI 232 has them 2 ft lower; how far apart: between the two"
+  ],
+  [
+   "tailplane",
+   "inferred",
+   "half span 14.9 ft: ONI 249 has 14.2, ONI 232 15.3 to 16.7"
+  ],
+  [
+   "engines, cowls, nacelles",
+   "measured",
+   "ONI 249 p. 76"
+  ],
+  [
+   "propellers",
+   "inferred",
+   "10 ft 6 in., measured against the cowl on one photograph"
+  ],
+  [
+   "struts, floats",
+   "measured",
+   "ONI 249 p. 76, length of the float with ONI 232; wires simplified"
+  ],
+  [
+   "blisters, bow and rear hatch, tail cage",
+   "measured",
+   "ONI 249, ONI 232; frames by eye"
+  ],
+  [
+   "windows",
+   "measured",
+   "ONI 249, ONI 232"
+  ],
+  [
+   "suns",
+   "inferred",
+   "hull 2.5 ft in radius, 5 ft behind the blister (two photographs in flight); wing tips off a photograph from above, 1944"
+  ],
+  [
+   "tail code Y-41, white band",
+   "measured",
+   "the boat at Shortland, 1942; inferred: O- for the Toko Group (Pacific Wrecks, itself unsure), figures by number"
+  ],
+  [
+   "grey early, green later",
+   "inferred",
+   "photographs and Osprey text: how many wore which, and when, is a guess"
+  ],
+  [
+   "wear, waterline, soot",
+   "inferred",
+   "photographs of 1942 and 1944"
+  ],
+  [
+   "beaching wheels, bombs, yellow leading edges",
+   "open",
+   "not modelled; the yellow came in September 1942"
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "type": "F1M",
+ "src": "floats-src",
+ "name": "Mitsubishi F1M2 (Pete), Japanese battleships, cruisers and tenders, 1942",
+ "ppf": 22,
+ "size": 1800,
+ "views": [
+  {
+   "view": "side",
+   "img": "P-101d.png",
+   "ppf": 24.5,
+   "at": [
+    955,
+    1041
+   ],
+   "nose": "left",
+   "how": "fly",
+   "note": "TAIC Manual No. 1, sheet 204A-4, March 1945"
+  },
+  {
+   "view": "top",
+   "img": "P-101d.png",
+   "ppf": 24.4,
+   "at": [
+    487,
+    846
+   ],
+   "nose": "down",
+   "how": "fly",
+   "note": "the same"
+  },
+  {
+   "view": "front",
+   "img": "P-101d.png",
+   "ppf": 24.17,
+   "at": [
+    488,
+    1041
+   ],
+   "nose": "right",
+   "how": "fly",
+   "note": "the same"
+  }
+ ],
+ "photos": [
+  {
+   "img": "pete_a.png",
+   "az": 142,
+   "el": -3,
+   "zoom": 1.7,
+   "note": "TAIC 204A-4"
+  },
+  {
+   "img": "pete_c.png",
+   "az": -22,
+   "el": 2,
+   "zoom": 1.7,
+   "note": "TAIC 204A-4"
+  },
+  {
+   "img": "pete_b.png",
+   "az": 90,
+   "el": 2,
+   "zoom": 1.7,
+   "note": "TAIC 204A-4"
+  }
+ ],
+ "parts": [
+  [
+   "Everything in outline",
+   "measured",
+   "TAIC 204A-4, 24.5 px a foot; lengths written on it agree"
+  ],
+  [
+   "Light grey all over",
+   "inferred",
+   "photographs are grey; green upper sides came later in the year"
+  ],
+  [
+   "Propeller at rest, spinner of bare metal",
+   "inferred",
+   "photographs"
+  ],
+  [
+   "Discs, their size and place",
+   "measured",
+   "photographs of the sheet, by eye"
+  ],
+  [
+   "Tail code",
+   "open",
+   "not drawn"
+  ],
+  [
+   "Bleaching, patches, soot, dirt at the chines, one unlike another",
+   "inferred",
+   "no close photograph of the paint found; after the American ones, less patched"
+  ]
+ ]
+}
