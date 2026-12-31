@@ -45,17 +45,19 @@ figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8p
 .how{margin-top:clamp(60px,9vw,120px);background:#f3ead8;color:#2a2119;padding-block:clamp(48px,7vw,96px)}
 .how ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px}.how li p{margin:0;color:#574735}
 .how q{quotes:none;font-weight:600;color:#2a2119}
+.edit{padding-top:clamp(56px,8vw,110px)}.edit p{margin:14px 0 24px;color:var(--soft)}
+.say{display:flex;align-items:center;gap:18px 28px;padding:20px 20px 20px 24px;border-radius:10px;background:#f3ead8;color:#2a2119}.say code{flex:1;font:500 18px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere;user-select:all}.say .play{border:0;padding:12px 26px;font-family:inherit;font-size:17px;cursor:pointer;min-width:112px}
 .made{padding-block:clamp(56px,8vw,110px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:34px 64px}
 .made p{color:var(--soft)}.made p a{color:var(--ink)}.made div>:last-child{margin-bottom:0}
 .links{list-style:none;margin:0;padding:0;align-self:end;border-top:1px solid #ffffff2e}.links a{display:block;padding:15px 0;border-bottom:1px solid #ffffff2e;text-decoration:none;font-weight:600;font-size:18px}.links a span{display:block;font-weight:400;font-size:15px;color:var(--soft)}.links a:hover{color:var(--sun)}
 .end{background:var(--deep);padding-block:44px;font-size:15px;color:var(--soft)}.end .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}.end p{margin:0;max-width:72ch}
-@media(max-width:760px){figcaption,.made,.how ul,.pair{grid-template-columns:minmax(0,1fr)}.how ul{gap:26px}nav{gap:20px;justify-content:center}}
+@media(max-width:760px){figcaption,.made,.how ul,.pair{grid-template-columns:minmax(0,1fr)}.how ul{gap:26px}nav{gap:20px;justify-content:center}.say{flex-direction:column;align-items:stretch}}
 @media(max-aspect-ratio:3/4){.top{background-image:url(title_p.webp);background-position:50% 40%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><a href="#how">How it plays</a><a href="#build">Help build it</a><a href="https://github.com/mdelprete79/point-luck-sim">Source code</a></nav>
+<nav><a href="#how">How it plays</a><a href="#change">Change it</a><a href="https://github.com/mdelprete79/point-luck-sim">Source code</a></nav>
 <header class="top">
   <div><h1>Point Luck</h1><p>The Pacific War, 1942</p></div>
   <div class="go">
@@ -92,6 +94,11 @@ figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8p
     <li><h3>Talk to your admirals</h3><p>The game reads plain orders by itself. Bring your own Claude API key and they hold a real conversation.</p></li>
   </ul>
 </div></section>
+<section class="edit in" id="change">
+  <h2>Want to change it? Tell your AI.</h2>
+  <p>Paste this into Claude Code, or any other AI coding tool. It does the technical part.</p>
+  <div class="say"><code>Set up https://github.com/mdelprete79/point-luck-sim on my computer and open the game. Then ask me what I want to change.</code><button type="button" class="play">Copy</button></div>
+</section>
 <section class="made in" id="build">
   <div>
     <h2>Built from the plans, and open to yours</h2>
@@ -101,11 +108,14 @@ figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8p
   <ul class="links">
     <li><a href="https://github.com/mdelprete79/point-luck-sim/issues/new/choose">Tell us what’s wrong<span>A plan or a photograph is worth most of all</span></a></li>
     <li><a href="https://github.com/mdelprete79/point-luck-sim/blob/main/CONTRIBUTING.md">Help build it<span>A first change to try, and a wanted list</span></a></li>
-    <li><a href="https://github.com/mdelprete79/point-luck-sim#change-the-game">Change it yourself<span>Give the link to Claude Code or another AI tool and say what you want</span></a></li>
+    <li><a href="https://github.com/mdelprete79/point-luck-sim">See the code<span>Free software: change it and pass it on</span></a></li>
     <li><a href="mailto:mdelprete@gmail.com">Write to Mike<span>mdelprete@gmail.com</span></a></li>
   </ul>
 </section>
 </main>
 <footer class="end"><div class="in"><p>By Mike DelPrete and contributors, under the <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/LICENSE">GNU AGPL, version 3</a>. Maps, sounds and textures by others keep their own terms: <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/CREDITS.md">credits</a>.</p><a class="play" href="play/">Play</a></div></footer>
+<script>
+document.querySelector('.say button').onclick=async e=>{const b=e.target,c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2500)};
+</script>
 </body>
 </html>

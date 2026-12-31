@@ -6,9 +6,15 @@ Welcome. You need not write code, and you need not know everything about 1942.
 [Open an issue](https://github.com/mdelprete79/point-luck-sim/issues/new/choose) and pick "Something is wrong". Say what, and where you know it from. A plan, a photograph's archive number or a page in a book is worth more than anything else here. Please link to pictures rather than posting scans from books still in copyright.
 
 ## Your first change
-1. Copy the game to your computer and run it: an AI coding tool does it for you if you ask, or do it by hand (both in the [README](README.md#change-the-game)). There is no build step.
+1. Get the game running on your computer. Tell your AI coding tool the line in the [README](README.md), or do it by hand with [Python 3](https://www.python.org) and then open http://localhost:8765/:
+   ```
+   git clone --depth 1 https://github.com/mdelprete79/point-luck-sim
+   cd point-luck-sim
+   python3 -m http.server 8765
+   ```
+   There is no build step: change a file, reload, and you see it. `?new` starts a fresh campaign, `?seed=N` one you can repeat.
 2. Open `view/look.js` or `1942.json`, change something small, reload.
-3. Fork the repository, commit to a branch of your own, open a pull request against `main`. Say what you changed and show a picture if it can be seen.
+3. Fork the repository, commit to a branch of your own, open a pull request against `main` (your AI tool can do this too). Say what you changed and show a picture if it can be seen.
 
 `CLAUDE.md` is the map of the code and the memory of what went wrong before. It is long because it is written for AI coding tools, which many of us use here; it reads just as well for people. Code written with such a tool is welcome if you have run it and stand behind it.
 
