@@ -23,7 +23,7 @@ Set up https://github.com/mdelprete79/point-luck-sim on my computer and open the
 |---|---|---|
 | From the whole ocean to one pier | A strike takes off | Dive bombers over Akagi |
 
-Each picture opens its film on the website, which says what was staged for it.
+Each picture opens its film on the website.
 
 ## Talking to your admirals
 Type orders as you would say them: "raid Wake, then return to Pearl", "patrol 70 miles SE of Midway". The game reads plain orders by itself, one at a time.

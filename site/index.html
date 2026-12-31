@@ -39,7 +39,8 @@ h3{margin:0 0 6px;font:600 23px/1.2 var(--serif)}
 p{max-width:64ch}
 .scenes{padding-block:clamp(20px,4vw,50px) 0;display:grid;gap:clamp(48px,7vw,100px)}
 figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-figure :is(img,video){border-radius:10px;aspect-ratio:16/9;object-fit:cover;background:#000}figure small{display:block;margin-top:8px;font-size:15px;color:#a3958d}
+figure :is(img,video){border-radius:10px;aspect-ratio:16/9;object-fit:cover;background:#000}
+.film{position:relative}.film button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:10px}.film button::before{content:"";width:clamp(68px,17%,112px);aspect-ratio:1;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2324160c' d='M9 6.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 9 6.2z'/%3E%3C/svg%3E") 50%/62% no-repeat;box-shadow:0 4px 28px #0009;transition:transform .15s}.film button[hidden]{display:none}.film button:hover::before{transform:scale(1.07);background-color:#ffcb80}.film button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(20px,3vw,40px)}.pair figure{align-content:start;gap:16px}.pair figcaption{grid-template-columns:minmax(0,1fr)}
 figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;align-items:start}figcaption p{margin:4px 0 0;color:var(--soft)}
 .how{margin-top:clamp(60px,9vw,120px);background:#f3ead8;color:#2a2119;padding-block:clamp(48px,7vw,96px)}
@@ -68,19 +69,19 @@ figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8p
 </header>
 <main>
 <section class="scenes in">
-<figure id="model-railroad"><video controls playsinline preload="none" poster="media/model-railroad.jpg" width="1280" height="720" aria-label="From the whole ocean to one pier"><source src="media/model-railroad.mp4" type="video/mp4"></video><figcaption><h3>From the whole ocean to one pier</h3><p>Down into Pearl Harbor in January 1942, over Ford Island’s airfield and on to Lexington at her pier.<small>For the film we placed the Wildcat taxiing between the parked planes and the B-17 flying past.</small></p></figcaption></figure>
+<figure id="model-railroad"><video controls playsinline preload="none" poster="media/model-railroad.jpg" width="1280" height="720" aria-label="From the whole ocean to one pier"><source src="media/model-railroad.mp4" type="video/mp4"></video><figcaption><h3>From the whole ocean to one pier</h3><p>Down into Pearl Harbor in January 1942, over Ford Island’s airfield and on to Lexington at her pier.</p></figcaption></figure>
 <figure id="chart"><img src="media/chart.jpg" width="1600" height="900" loading="lazy" alt="Your carriers in blue, Japan’s bases in red, and the radio with every report and every order."><figcaption><h3>The war on one chart</h3><p>Your carriers in blue, Japan’s bases in red, and the radio with every report and every order.</p></figcaption></figure>
-<figure id="launch"><video controls playsinline preload="none" poster="media/launch.jpg" width="1280" height="720" aria-label="Watch any strike leave"><source src="media/launch.mp4" type="video/mp4"></video><figcaption><h3>Watch any strike leave</h3><p>Every plane starts from where it stood on deck, forms up overhead and flies the whole way.<small>Staged: Hornet stands in for Enterprise.</small></p></figcaption></figure>
-<figure id="attack"><video controls playsinline preload="none" poster="media/attack.jpg" width="1280" height="720" aria-label="And see it arrive"><source src="media/attack.mp4" type="video/mp4"></video><figcaption><h3>And see it arrive</h3><p>Dauntless dive bombers go down on the Japanese carrier Akagi.<small>Staged: the battle is the game’s, not a real one. The opening dive has extra anti-aircraft fire and Akagi’s deck was kept clear.</small></p></figcaption></figure>
+<figure id="launch"><video controls playsinline preload="none" poster="media/launch.jpg" width="1280" height="720" aria-label="Watch any strike leave"><source src="media/launch.mp4" type="video/mp4"></video><figcaption><h3>Watch any strike leave</h3><p>Every plane starts from where it stood on deck, forms up overhead and flies the whole way.</p></figcaption></figure>
+<figure id="attack"><video controls playsinline preload="none" poster="media/attack.jpg" width="1280" height="720" aria-label="And see it arrive"><source src="media/attack.mp4" type="video/mp4"></video><figcaption><h3>And see it arrive</h3><p>Dauntless dive bombers go down on the Japanese carrier Akagi.</p></figcaption></figure>
 <div class="pair">
-<figure id="torpedo-attack"><video controls playsinline preload="none" poster="media/torpedo-attack.jpg" width="1280" height="720" aria-label="Torpedoes at Coral Sea"><source src="media/torpedo-attack.mp4" type="video/mp4"></video><figcaption><h3>Torpedoes at Coral Sea</h3><p>Japanese Kates go for Lexington, May 8, 1942.<small>Staged for the film: the planes’ paths and the falling torpedo. The dive bombers are left out, and Lexington still has the 8-inch guns she gave up that March.</small></p></figcaption></figure>
-<figure id="kwajalein"><video controls playsinline preload="none" poster="media/kwajalein.jpg" width="1280" height="720" aria-label="A raid on Kwajalein"><source src="media/kwajalein.mp4" type="video/mp4"></video><figcaption><h3>A raid on Kwajalein</h3><p>American carrier planes bomb the Japanese airfield.<small>Staged for the film: the raid, the bomb’s fall and the single Dauntless at the end. One taxiing plane is hidden.</small></p></figcaption></figure>
+<figure id="torpedo-attack"><video controls playsinline preload="none" poster="media/torpedo-attack.jpg" width="1280" height="720" aria-label="Torpedoes away"><source src="media/torpedo-attack.mp4" type="video/mp4"></video><figcaption><h3>Torpedoes away</h3></figcaption></figure>
+<figure id="kwajalein"><video controls playsinline preload="none" poster="media/kwajalein.jpg" width="1280" height="720" aria-label="A raid on Kwajalein"><source src="media/kwajalein.mp4" type="video/mp4"></video><figcaption><h3>A raid on Kwajalein</h3></figcaption></figure>
 </div>
 <div class="pair">
-<figure id="deck"><img src="media/deck.jpg" width="1600" height="900" loading="lazy" alt="January 20, 1942"><figcaption><h3>Enterprise with a full deck</h3><p>January 20, 1942</p></figcaption></figure>
-<figure id="pearl"><img src="media/pearl.jpg" width="1600" height="900" loading="lazy" alt="January 9, 1942. Salvage has begun along Battleship Row."><figcaption><h3>Pearl Harbor</h3><p>January 9, 1942. Salvage has begun along Battleship Row.</p></figcaption></figure>
-<figure id="truk"><img src="media/truk.jpg" width="1600" height="900" loading="lazy" alt="January 9, 1942"><figcaption><h3>The seaplane base at Truk</h3><p>January 9, 1942</p></figcaption></figure>
-<figure id="akagi"><img src="media/akagi.jpg" width="1600" height="900" loading="lazy" alt="January 20, 1942, in a battle that only happened in the game."><figcaption><h3>Akagi on fire</h3><p>January 20, 1942, in a battle that only happened in the game.</p></figcaption></figure>
+<figure id="deck"><img src="media/deck.jpg" width="1600" height="900" loading="lazy" alt="Enterprise with a full deck"><figcaption><h3>Enterprise with a full deck</h3></figcaption></figure>
+<figure id="pearl"><img src="media/pearl.jpg" width="1600" height="900" loading="lazy" alt="Pearl Harbor"><figcaption><h3>Pearl Harbor</h3></figcaption></figure>
+<figure id="truk"><img src="media/truk.jpg" width="1600" height="900" loading="lazy" alt="The seaplane base at Truk"><figcaption><h3>The seaplane base at Truk</h3></figcaption></figure>
+<figure id="akagi"><img src="media/akagi.jpg" width="1600" height="900" loading="lazy" alt="Akagi on fire"><figcaption><h3>Akagi on fire</h3></figcaption></figure>
 </div>
 </section>
 <section class="how" id="how"><div class="in">
@@ -115,6 +116,8 @@ figcaption{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8p
 </main>
 <footer class="end"><div class="in"><p>By Mike DelPrete and contributors, under the <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/LICENSE">GNU AGPL, version 3</a>. Maps, sounds and textures by others keep their own terms: <a href="https://github.com/mdelprete79/point-luck-sim/blob/main/CREDITS.md">credits</a>.</p><a class="play" href="play/">Play</a></div></footer>
 <script>
+// a big play button over each film: the player's own bar comes once it runs, and the picture and button come back at the end
+for(const v of document.querySelectorAll('video')){const d=document.createElement('div'),b=document.createElement('button');d.className='film';b.type='button';b.setAttribute('aria-label','Play: '+v.getAttribute('aria-label'));v.replaceWith(d);d.append(v,b);v.controls=false;b.onclick=()=>{b.hidden=true;v.controls=true;v.play();v.focus()};v.onplay=()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause());v.onended=()=>{v.controls=false;v.load();b.hidden=false}}
 document.querySelector('.say button').onclick=async e=>{const b=e.target,c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2500)};
 </script>
 </body>
