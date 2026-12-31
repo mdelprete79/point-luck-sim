@@ -15,7 +15,7 @@ import { bakeSky, skyDome, SUN, SUNCOL, placeSun } from '../carrier/sky.js';
 import { Sea } from './sea.js';
 import { makeLand } from './land.js';
 import { makeTerrain, stepTerrain, seaMap, terrU, parkedOn, smokes, groundParts, samples, vegReady, mayBuild, ashore, frameOf, areaReady } from './terrain.js';
-import { stage, prepare, shed, forget, programs, quiet, inSlices, busy } from './ready.js';
+import { stage, prepare, shed, forget, programs, quiet, inSlices, busy, behind } from './ready.js';
 import PORTS from './ports.js';
 import { stepHarbor, harborParts } from './harbor.js';
 import { moorForces } from './moor.js';
@@ -253,7 +253,7 @@ const jolts = [], calm = matchMedia('(prefers-reduced-motion: reduce)'); let pac
 export function knock(L = jolts, p = pace) { let x = 0, y = 0; if (p > 0 && p < 15 && !calm.matches) for (const [X, Z, a, k, r] of L) { const t = a / p, d = Math.hypot(X - target.x, Z - target.z); if (t >= .4 || d >= 50) continue; const q = 4 * Math.min(1, k) * Math.sqrt(1 - d / 50) * (1 - sm(closeDist, 120, 400)) * (1 - t / .4) ** 2; x += q * .6 * Math.sin(t * 41 + r * 6) ; y += q * Math.sin(t * 52); } const l = Math.hypot(x, y); return l > 4 ? [x * 4 / l, y * 4 / l] : [x, y]; }
 let on = [], struck = [];
 /** once a frame, before the camera moves: every ship near the view to where she is now */
-export function moveClose(camera, controls) { const tg = controls.target, k = kOf(fromW(tg.x, tg.z).lat), dist = camera.position.distanceTo(tg) * k; if (state === 'off' && (dist < 9000 || performance.now() > 9000)) init(); const r = dist < 9000 ? 6500 / k : 0; on = updateFleets(tg.x, tg.z, r); struck = updateStruck(tg.x, tg.z, r); return on; }
+export function moveClose(camera, controls) { const tg = controls.target, k = kOf(fromW(tg.x, tg.z).lat), dist = camera.position.distanceTo(tg) * k; if (state === 'off' && (dist < 9000 || performance.now() > (behind() ? 0 : 3000))) init(); /* it begins under the title; nine seconds were once let go by first */ const r = dist < 9000 ? 6500 / k : 0; on = updateFleets(tg.x, tg.z, r); struck = updateStruck(tg.x, tg.z, r); return on; }
 /** where a ship is in the chart's own space */
 export const shipAt = (F, s) => ({ x: F.O.x + s.x / F.K, z: F.O.z + s.z / F.K });
 /** once a frame, before the chart is drawn. Returns how much of the picture is ours (0..1). */

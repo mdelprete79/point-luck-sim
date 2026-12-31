@@ -1,4 +1,4 @@
-// Point Luck: the card behind the date: who made what this is built from, where the code is (the license asks for that link wherever the game runs), and the commanders' chat (ui/ownkey.js).
+// Point Luck: the cards behind the date: the menu itself (openMenu), who made what this is built from, where the code is (the license asks for that link wherever the game runs), and the commanders' chat (ui/ownkey.js).
 import { opens } from './open.js';
 import { hasKey, kept, forgetKey, useKey } from './ownkey.js';
 import { logText } from './log.js';
@@ -42,8 +42,10 @@ async function exportLog(say) {
   const a = document.createElement('a'), url = URL.createObjectURL(file); Object.assign(a, { href: url, download: name }).click(); setTimeout(() => URL.revokeObjectURL(url), 60000); no.textContent = `Saved in your downloads as ${name}`;
 }
 
+/** the menu under the date: { title, sub, items: [{ label, act }] }. His own, so it closes like all he opens: the x, a click anywhere else, Escape, the date again. Never a question of the staff's: those stay until answered, one more at every click */
+export function openMenu({ title, sub, items }) { if (!card.hidden && card.className) return shut(); card.className = 'menu'; card.innerHTML = head(title, sub); for (const i of items) { const b = document.createElement('button'); b.className = 'key'; b.textContent = i.label; b.onclick = e => { e.stopPropagation(); shut(); i.act(); }; card.append(b); } card.hidden = false; card.scrollTop = 0; card.style.top = document.getElementById('hud').getBoundingClientRect().bottom + 8 + 'px'; }
 /** what: 'credits', 'chat' or 'log' */
-export function openAbout(what) { card.innerHTML = what === 'chat' ? chat() : what === 'log' ? log() : credits(); card.hidden = false; card.scrollTop = 0; }
+export function openAbout(what) { card.className = ''; card.style.top = ''; card.innerHTML = what === 'chat' ? chat() : what === 'log' ? log() : credits(); card.hidden = false; card.scrollTop = 0; }
 card.addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'shut') shut(); if (d === 'forget') { forgetKey(); changed(); openAbout('chat'); } });
 card.addEventListener('submit', async e => { e.preventDefault(); const f = e.target; if (f.matches('.lg')) return exportLog(f.querySelector('textarea').value.trim()); const no = card.querySelector('.no'), b = f.querySelector('button'); b.disabled = true; no.textContent = 'Checking…';
   const bad = await useKey(f.querySelector('#ownkey').value, f.querySelector('[type=checkbox]').checked); if (!bad) changed(); if (card.hidden) return; if (bad) { b.disabled = false; no.textContent = bad; } else openAbout('chat'); });

@@ -13,6 +13,7 @@ import { signsUI, stepSigns } from './plots.js';
 import { second, bVis, uVis, cVis, sVis, dbgVis, placeObjs, pinMesh, makeLabel, held, write, setLine, ringPts, routePts, pathPts, isEscort, supportPoint, labelsEl, draftRing, draftPath, draftFlag, rangeRing, fullRing, selectUnit, unitLabel, paintAshore } from './pieces.js';
 import { overOf } from './struck.js';
 import { fleetObjs, berthOf, SHIPS_AT, CTR_FULL, kOf, wrapA } from './fleet.js';
+import { busy, behind } from './ready.js';
 import { moveClose, shipAt, updateClose, renderClose, closeInfo, closeDist, focusOf, setScale, scaleDown, FADE } from './close.js';
 import { halt, bar, release, goBase, stepLook, clear, stepBar, glued, nearest, clickClose, pickAt, goForce, ride, go, attack, lookingAt, quietBase } from './look.js';
 import { battle, tidy } from '../ui/signals.js';
@@ -125,6 +126,7 @@ function lay(l, near) {
 }
 S.soon = soon; S.layCard = l => lay(l, inClose > 0.5); S.watching = id => inClose > 0.5 && lookingAt()?.id === id; // he is there already
 let lastF = performance.now(), labelTick = 0;
+let unseen = 0;
 function frame(now) {
   if (Q.has('sim')) return; // test mode: no rendering, scripts drive the clock
   const dtR = Math.min(0.1, (now - lastF) / 1000) * (window.__ts || 1); lastF = now; // __ts: headless tests only (their frames are few)
@@ -209,7 +211,7 @@ function frame(now) {
   stepBar(now); safe(() => stepSigns(now)); meter(); if (near && now - hov > 90) { hov = now; renderer.domElement.style.cursor = mouse && pickAt(...mouse) ? 'pointer' : ''; } else if (!near && renderer.domElement.style.cursor) renderer.domElement.style.cursor = '';
   // clock
   { const w = when(); if ($('#d2').textContent !== w.hm || $('#d1').textContent !== w.day) { $('#d1').innerHTML = w.day.replace(/^\w+, /, '<i>$&</i>').replace(/, \d{4}$/, '<i>$&</i>'); $('#d2').textContent = w.hm; } } // Pearl Harbor time; a narrow bar leaves out the weekday and the year
-  if (inClose < 1) composer.render(); // close in there is no chart to draw
+  if (inClose < 1 && !(behind() && unseen++ % 20 > 3)) composer.render(); // close in there is no chart to draw, and under the title nobody sees it: the time goes to what is made ahead (now and then one, so that its pictures are on the card)
   safe(() => renderClose(!!grip)); /* a finger down: no knock */ sounds(dtR);
   requestAnimationFrame(frame);
 }
@@ -228,7 +230,7 @@ function shipTags(seen, near) { for (const k in tags) tags[k].on = false; if (ne
       const txt = (cv.length ? us ? s.name : 'Enemy carrier' : us ? F.o.short || F.o.name : 'Enemy ships') + (s.note ? ', ' + s.note : s.sinkT != null ? ', sinking' : s.burn > 0.3 ? ', on fire' : ''); write(t.el, `<div class="h"><i class="dot"></i>${txt}</div>`); t.el.classList.toggle('far', closeDist > 400); place(t.el, tagP.set(p.x, 4.5 / F.K, p.z), closeDist > 400 ? -36 : -30); } }
   for (const k in tags) if (!tags[k].on) { tags[k].el.remove(); delete tags[k]; } }
 // frames a second, and a softer picture if this machine cannot keep up
-let beats = 0, mt = 0, mn = 0, slow = 0, fl = 0, lightened = false; const fpsEl = $('#fps');
+let beats = 0, mt = 0, mn = 0, fl = 0, lightened = false; const fpsEl = $('#fps');
 // for the log: how the picture ran at each distance, every half minute of play, and every standstill of a third of a second or more
 const BANDS = [[50, 'deck'], [300, 'ship'], [1000, 'base'], [3600, 'fleet'], [4600, 'fade'], [60000, 'near chart'], [1e9, 'chart']], ran = {}; let ranT = performance.now(), gone = false, told = 0; document.addEventListener('visibilitychange', () => { gone = true; });
 // how much is loaded: pictures and shapes on the graphics card, the script's own memory where the browser tells (MB), areas of land since the page opened, minutes it has been open. In the log, and in the diary that outlives a page the phone closes
@@ -237,7 +239,17 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) beat(
 function clocked(ms) { if (gone) { gone = false; ranT = performance.now(); return; } const b = BANDS.find(b => closeDist < b[0])[1], q = ran[b] ||= { s: 0, n: 0, slow: 0, worst: 0 }; q.s += ms; q.n++; if (ms > 25) q.slow += ms; q.worst = Math.max(q.worst, ms); if (ms > 333 && told++ < 10) glog('stall', { ms: Math.round(ms), at: b, km: Math.round(closeDist) / 100, speed: S.speedIdx, base: window.__terr?.() || null });
   if (performance.now() - ranT < 30000) return; ranT = performance.now(); told = 0; glog('frames', { px: renderer.domElement.width + 'x' + renderer.domElement.height, scale: +scaleDown.toFixed(2), lite: LITE, ...load(), at: Object.fromEntries(Object.entries(ran).map(([k, q]) => [k, { sec: Math.round(q.s / 1000), fps: Math.round(q.n / q.s * 1000), slow: Math.round(100 * q.slow / q.s), worst: Math.round(q.worst) }])) }); for (const k in ran) delete ran[k]; } // slow: the share of the time below 40 a second
 let ml = performance.now(); function meter() { const n0 = performance.now(); clocked(n0 - ml); mt += (n0 - ml) / 1000; ml = n0; mn++; if (mt < 1) return; const f = mn / mt; mt = mn = 0; if (++beats % 5 === 0 && !document.hidden) beat({ ...here(), fps: Math.round(f) }); const c = closeInfo(); fpsEl.textContent = `${Math.round(f)} fps${inClose > 0 ? ` · ${(c.dist / 100).toFixed(1)} km` : c.state === 'loading' ? ' · preparing the close view' : c.state === 'failed' ? ' · close view failed' : ''}${scaleDown < 1 ? ` · ${Math.round(scaleDown * 100)}% detail` : ''}`; if (inClose > 0.9 && ++fl % 15 === 1) glog('fps', { fps: Math.round(f), km: +(c.dist / 100).toFixed(1), detail: +scaleDown.toFixed(2), lite: LITE, look: lookingAt()?.k, puffs: c.puffs });
-  if (inClose > 0.9 && f < 27 && !Q.has('sharp')) { if (++slow >= 4) { if (scaleDown > 0.55) setScale(scaleDown * 0.8); else if (!LITE && f < 18 && !lightened) { lightened = true; try { localStorage.setItem('tabletop-pacific-light', '1'); hint('This picture is heavy for this computer. It will load a lighter one next time'); setTimeout(() => hint(''), 7000); } catch (e) {} } slow = 0; } } else slow = Math.max(0, slow - 1); }
+  if (inClose > 0.9 && !Q.has('sharp') && !busy()) ease(f); else tries = []; }
+// How sharp the close view is drawn. A big window has far more points than a small one (his browser's full screen 4.4 million), so it begins at what this computer managed last time (KEEP)
+// and goes down a step when it runs below 45 a second for four seconds; below 27 further. A step that brings no speed is taken back and not tried again: then it is not the points that are slow. Up only before the first step down, where it runs at full speed: afterwards it would swing
+const KEEP = 'tabletop-pacific-points', FULL = 3.6e6; let points = FULL, tries = [], went = null, vain = false, fell = false, size = 0; try { points = +localStorage.getItem(KEEP) || FULL; } catch (e) {}
+const share = () => renderer.domElement.width * renderer.domElement.height; function fit() { if (LITE || Q.has('sharp') || share() === size) return; size = share(); went = null; vain = fell = false; setScale(Math.min(1, Math.max(.6, Math.sqrt(points / size)))); } fit();
+const keep = () => { if (!LITE) try { points = share() * scaleDown ** 2; localStorage.setItem(KEEP, Math.round(points)); } catch (e) {} };
+function ease(f) { fit(); if (LITE && f >= 27) return void (tries = []); tries.push(f); if (tries.length < 4) return; const m = tries.reduce((a, b) => a + b) / 4; tries = [];
+  if (went) { const was = went; went = null; if (m < was.f * 1.06 && m >= 27) { vain = true; setScale(was.k); return; } keep(); }
+  if (m >= 57 && !fell && !LITE && scaleDown < 1) { setScale(Math.min(1, scaleDown * 1.12)); return keep(); }
+  if (m >= (vain || LITE ? 27 : 45)) return; if (scaleDown > (m < 27 ? .55 : .65)) { fell = true; went = { k: scaleDown, f: m }; setScale(scaleDown * (m < 27 ? .8 : .88)); }
+  else if (!LITE && m < 18 && !lightened) { lightened = true; try { localStorage.setItem('tabletop-pacific-light', '1'); hint('This picture is heavy for this computer. It will load a lighter one next time'); setTimeout(() => hint(''), 7000); } catch (e) {} } }
 // an attack on one of our forces or bases, or by one of our strikes, is beginning: slow the clock enough to see it, and offer to go there
 function offerWatch(s, p) {
   const B = s.battle.base && E.BASE[s.target.slice(5)], G = B || [...US, ...JP].find(x => x.id === s.battle.key), ours = s.side === 'us'; if (!G || (!ours && !B && !US.includes(G))) return; slowTo(X10); if (B) soon(B.id, true);

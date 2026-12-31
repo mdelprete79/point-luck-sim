@@ -15,7 +15,7 @@ import { closeInfo, focusOf } from './view/close.js';
 import { step, setSpeed } from './ui/clock.js';
 import { hint, threads, saveThreads, loadThreads, address, setPanel, post, report, showThread, updateMsg, drafts, syncComposer, brain, brainCtx } from './ui/chat.js';
 import { shipHit, battleOver } from './ui/signals.js';
-import { openAbout, onSave } from './ui/about.js';
+import { openAbout, openMenu, onSave } from './ui/about.js';
 import { offerWatch, frame } from './view/frame.js';
 import { soon } from './view/terrain.js';
 import { ride, lookingAt, where, go, attack, pickAt, shipOnScreen, goForce } from './view/look.js';
@@ -105,8 +105,8 @@ async function loadScenario(sc) {
   try { const txt = await (await fetch(sc.file, { cache: 'no-store' })).text(); JSON.parse(txt); noSave = true; localStorage.setItem(SAVE_KEY, txt); straightIn(); location.reload(); }
   catch (e) { report('staff', `Could not load ${sc.label}.`, null, false, true); }
 }
-$('#date').onclick = () => { if (REPLAY) return report('staff', `A launch played again: ${REPLAY.label}. Your campaign is as you left it.`, [{ label: 'Play it again', act: () => replay(REPLAY.at) }, { label: 'Back to my campaign', act: () => { straightIn(); location.reload(); } }, { label: 'Stay here', act: () => {} }]);
-  report('staff', 'What would you like to do? Starting over, or loading a battle, ends the campaign you are playing.', [{ label: 'Start over', act: () => { straightIn(); startOver(); } }, ...SCENARIOS.map(sc => ({ label: sc.label, act: () => { loadScenario(sc); return 'Loading…'; } })), ...launches().reverse().map(q => ({ label: `Watch launch: ${q.label}`, act: () => { replay(q.at); return 'Loading…'; } })), { label: 'Credits and source code', act: () => openAbout('credits') }, ...(window.claude ? [] : [{ label: 'Commanders’ chat', act: () => openAbout('chat') }, { label: 'Export play log', act: () => openAbout('log') }]), { label: 'Keep playing', act: () => {} }]); };
+$('#date').onclick = () => REPLAY ? openMenu({ title: 'A launch played again', sub: `${REPLAY.label}. Your campaign is as you left it.`, items: [{ label: 'Play it again', act: () => replay(REPLAY.at) }, { label: 'Back to my campaign', act: () => { straightIn(); location.reload(); } }] })
+  : openMenu({ title: 'Point Luck', sub: 'Starting over, or loading a battle, ends the campaign you are playing.', items: [{ label: 'Start over', act: () => { straightIn(); startOver(); } }, ...SCENARIOS.map(sc => ({ label: sc.label, act: () => loadScenario(sc) })), ...(Q.has('launches') ? launches() : []).reverse().map(q => ({ label: `Watch launch: ${q.label}`, act: () => replay(q.at) })), { label: 'Credits and source code', act: () => openAbout('credits') }, ...(window.claude ? [] : [{ label: 'Commanders’ chat', act: () => openAbout('chat') }, { label: 'Export play log', act: () => openAbout('log') }])] });
 addEventListener('pagehide', () => saveGame());
 setInterval(() => { if (S.rate && !document.hidden) saveGame(); }, 30000); // a page the phone closes without a word loses half a minute, not half a day of the war
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
