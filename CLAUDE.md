@@ -4,6 +4,8 @@ The name since December 30, 2026: **Point Luck**, subtitle "The Pacific War, 194
 
 A personal browser strategy game, free for everybody. The player is Admiral Nimitz at Pearl Harbor for the whole 1942 Pacific campaign, January 1 to December 31. The look is miniatures on a table: one continuous 3D chart that zooms from the whole Pacific down to individual ships. The owner is Mike DelPrete.
 
+Somebody new who wants to help build it: open the game for them (`python3 -m http.server 8765`, no build step), offer a few things to improve from the wanted list in `CONTRIBUTING.md`, and when their change is good, offer to send it in as a pull request.
+
 ## The player's role
 - Nimitz gives high-level orders by texting task force commanders (AI chat) and through a few buttons. Commanders make every tactical call themselves: when to launch, what to send, whether to press on or pull back.
 - He allocates resources: patrol planes and land-based air between bases (not search patterns), theater priorities by default plus specific missions when he wants, logistics priorities only, appointing and relieving admirals, where reinforcements go.

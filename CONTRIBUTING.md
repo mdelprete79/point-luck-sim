@@ -1,6 +1,6 @@
 # Helping with Point Luck
 
-Welcome. You need not write code, and you need not know everything about 1942.
+Welcome. Plenty is missing, some of it is wrong, and small changes count. You need not write code yourself, and you need not know everything about 1942.
 
 ## Know something we got wrong?
 [Open an issue](https://github.com/mdelprete79/point-luck-sim/issues/new/choose) and pick "Something is wrong". Say what, and where you know it from. A plan, a photograph's archive number or a page in a book is worth more than anything else here. Please link to pictures rather than posting scans from books still in copyright.
@@ -14,7 +14,7 @@ Welcome. You need not write code, and you need not know everything about 1942.
    ```
    There is no build step: change a file, reload, and you see it. `?new` starts a fresh campaign, `?seed=N` one you can repeat.
 2. Open `view/look.js` or `1942.json`, change something small, reload.
-3. Fork the repository, commit to a branch of your own, open a pull request against `main` (your AI tool can do this too). Say what you changed and show a picture if it can be seen.
+3. Fork the repository, commit to a branch of your own, open a pull request against `main` (your AI tool can do all of this; you need a free GitHub account). Say what you changed and show a picture if it can be seen.
 
 `CLAUDE.md` is the map of the code and the memory of what went wrong before. It is long because it is written for AI coding tools, which many of us use here; it reads just as well for people. Code written with such a tool is welcome if you have run it and stand behind it.
 
