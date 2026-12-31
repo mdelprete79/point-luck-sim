@@ -6,7 +6,7 @@ Welcome. You need not write code, and you need not know everything about 1942.
 [Open an issue](https://github.com/mdelprete79/point-luck-sim/issues/new/choose) and pick "Something is wrong". Say what, and where you know it from. A plan, a photograph's archive number or a page in a book is worth more than anything else here. Please link to pictures rather than posting scans from books still in copyright.
 
 ## Your first change
-1. Copy the game to your computer and run it (see the [README](README.md)). There is no build step.
+1. Copy the game to your computer and run it: an AI coding tool does it for you if you ask, or do it by hand (both in the [README](README.md#change-the-game)). There is no build step.
 2. Open `view/look.js` or `1942.json`, change something small, reload.
 3. Fork the repository, commit to a branch of your own, open a pull request against `main`. Say what you changed and show a picture if it can be seen.
 

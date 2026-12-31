@@ -4,5 +4,5 @@
 set -eu
 cd "$(dirname "$0")/.."; to=$1; mkdir -p "$to/play"
 cp -R site/. title.webp title_p.webp "$to/"
-git ls-files -z | grep -zvE '^(site|tests|tools|docs|\.github|\.claude)/|^(package.*\.json|CLAUDE\.md|CONTRIBUTING\.md|README\.md|\.git.*)$' | tar cf - --null -T - | tar xf - -C "$to/play"
+git ls-files -z | grep -zvE '^(site|tests|tools|docs|\.github|\.claude)/|^(package.*\.json|CLAUDE\.md|AGENTS\.md|CONTRIBUTING\.md|README\.md|\.git.*)$' | tar cf - --null -T - | tar xf - -C "$to/play"
 touch "$to/.nojekyll"; du -sh "$to"

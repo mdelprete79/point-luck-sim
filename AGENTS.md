@@ -1,0 +1,1 @@
+Read [CLAUDE.md](CLAUDE.md) first: it is the guide to this code for every AI coding tool, not only Claude. To run the game: `python3 -m http.server 8765`, then http://localhost:8765/. There is no build step. House rules: [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -24,7 +24,16 @@ Type orders as you would say them: "raid Wake, then return to Pearl", "patrol 70
 
 With your own Claude API key the admirals hold a real conversation and take orders with several parts and conditions. In the game, tap the date, then "Commanders' chat". Anthropic bills you for it, and the key is sent only to Anthropic. Their battle decisions are the same either way: those never come from the chat.
 
-## Run your own copy
+## Change the game
+To play you need no copy: use the link at the top. To change something, the easiest way is an AI coding tool such as [Claude Code](https://claude.com/claude-code). Tell it what you want, in your own words:
+
+> Copy https://github.com/mdelprete79/point-luck-sim to my computer, run it and open it in my browser. Then make Halsey more cautious.
+
+It does the technical part. The repository has a guide to the code that such tools read first ([CLAUDE.md](CLAUDE.md)), so it knows where things are and what the house rules are. If the change is good, ask it to offer it to this project as a pull request.
+
+<details>
+<summary>By hand, without an AI tool</summary>
+
 You need [Python 3](https://www.python.org), or any other plain web server:
 
 ```
@@ -34,6 +43,8 @@ python3 -m http.server 8765
 ```
 
 Open http://localhost:8765/. There is no build step: change a file, reload, and you see it. Add `?new` for a fresh campaign, `?seed=N` for one you can repeat.
+
+</details>
 
 ## Help build it
 Yes, please. [CONTRIBUTING.md](CONTRIBUTING.md) has the house rules, a first change to try, and a wanted list. You do not have to write code: if you know a ship, a plane or a base and see something wrong, [say so here](https://github.com/mdelprete79/point-luck-sim/issues/new/choose).
