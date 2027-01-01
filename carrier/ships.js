@@ -34,7 +34,11 @@ float wn3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
 // Two photographs (tools/bake/trees/coat.py: painted steel, deck planks) in the squares land/veg.webp leaves free, so they take no graphics memory: view/close.js hands them over. Until they are there, and on phones
 // (COAT.lite), the same rules run without them. Where a ship is worn is read off period photographs, named in docs/SOURCES.md. Everything is measured in the ship's own coordinates and gone before it is finer than the picture's points
 export const COAT = { uVeg: { value: null }, lite: false };
-const COAT_GLSL = `uniform vec4 uHw, uSt, uDk; uniform mat3 normalMatrix; float wS = 0.; vec3 wG = vec3(0.); // wS: rougher or smoother than the paint; wG: how the plate slopes
+const COAT_GLSL = `uniform vec4 uHw, uSt, uDk;
+#ifdef SHIP_FLYJP
+uniform vec4 uLf[3];
+#endif
+ uniform mat3 normalMatrix; float wS = 0.; vec3 wG = vec3(0.); // wS: rougher or smoother than the paint; wG: how the plate slopes
 #ifndef COAT_LITE
 uniform sampler2DArray uVeg;
 float snap(float k, vec2 m, vec2 x, vec2 y) { return textureSize(uVeg, 0).x < 2 ? 0. : textureGrad(uVeg, vec3(m, k), x, y).a * 4. - 2.; }
@@ -61,10 +65,11 @@ const COAT_MAIN = `{ vec3 a = abs(N), X = dFdx(P), Y = dFdy(P), C = diffuseColor
   #endif
     float wood = 1.;
   #ifdef SHIP_FLYJP
-    wood = smoothstep(uDk.x + .74, uDk.x + .76, P.x) * (1. - smoothstep(uDk.y - 1.51, uDk.y - 1.49, P.x)); // bare steel at the ends
+    wood = smoothstep(uDk.x + .74, uDk.x + .76, P.x) * (uDk.w > 1.5 ? 1. : 1. - smoothstep(uDk.y - 1.51, uDk.y - 1.49, P.x)); // bare steel at the ends; Akagi's planks ran to the bow (photograph of April 1942)
+    if (uSt.y > uSt.x) { wood = smoothstep(uSt.x - .01, uSt.x + .01, P.x) * (1. - smoothstep(uSt.y - .01, uSt.y + .01, P.x)); for (int i = 0; i < 3; i++) wood *= step(.0001, max(abs(P.x - uLf[i].x) - uLf[i].y, abs(P.z - uLf[i].z) - uLf[i].w)); } // steel further in than that, and lifts of steel (steel in carrier/fleet.js)
   #endif
     float far = wn3(vec3(P.x * .55, 3., P.z * 1.3)), run = .5 + .36 * snap(6., vec2(P.z / 1.1 + far * .1, P.x / 7.3), vec2(abs(X.z) / 1.1 + .02, X.x / 7.3), vec2(Y.z / 1.1, Y.x / 7.3 + .008));   // the planes roll fore and aft, and so does the wear
-    float mid = exp(-P.z * P.z / .42), aft = uDk.w * (1. - smoothstep(uDk.x + 6., uDk.x + 11., P.x)), use = clamp(.18 + mid * .50 + aft * mid * .30, 0., 1.);
+    float mid = exp(-P.z * P.z / .42), aft = min(uDk.w, 1.) * (1. - smoothstep(uDk.x + 6., uDk.x + 11., P.x)), use = clamp(.18 + mid * .50 + aft * mid * .30, 0., 1.);
     float worn = uDk.w > 0. ? use * smoothstep(.34, .70, run * .55 + far * .42 + w.x * .07 + w.y * .20) : uDk.w < 0. ? .05 * far : .25 * far;
     C *= 1. + wood * (w.x * .20 + w.y * .46); C = mix(C, C * vec3(.46, .44, .43), wood * w.z * .9);
   #ifdef SHIP_FLY
@@ -73,6 +78,11 @@ const COAT_MAIN = `{ vec3 a = abs(N), X = dFdx(P), Y = dFdy(P), C = diffuseColor
     C = mix(C, mix(vec3(.135, .150, .168), vec3(.30, .31, .32), worn * .7 + .15) * (1. + w.x * .1), st); C = mix(C, vec3(.012), hole * .9); wS -= st * .22 * (1. - hole) * (1. - smoothstep(.004, .016, sf)); w.w *= 1. - st;
   #else
     C = mix(C, C * vec3(.70, .69, .70) + vec3(.012), worn * wood * .75);
+    if (uDk.w > 1.5) {   // a deck long at sea, as the photographs of Akagi have it: the wood gone grey and dark, wide black seams, a steel strip across every sixteen feet or so, dark where planes stood and ran up (the colour itself is INFERRED: all the photographs are black and white)
+      float mark = smoothstep(.30, .46, min(C.r, min(C.g, C.b))) + smoothstep(.18, .3, C.r - 2.5 * C.g), bare = wood * (1. - min(mark, 1.)), u = fract(P.z / .0152), fq = (abs(X.z) + abs(Y.z)) / .0152, sx = (fract((P.x - uDk.x) / .5 + .5) - .5) * .5, fx = abs(X.x) + abs(Y.x);
+      float stand = smoothstep(.42, .72, wn3(vec3(P.x * .9, 11., P.z * 1.7)) * .6 + far * .45) * (1. - .5 * smoothstep(uDk.y - 7., uDk.y - 3., P.x));
+      C = mix(C, mix(vec3(dot(C, vec3(.3, .59, .11))) * vec3(1.05, 1., .91), C, .42) * (.66 - .17 * stand + w.y * .16), bare); C *= 1. - .10 * (wood - bare);
+      C = mix(C, C * .30, bare * cover(min(u, 1. - u), .10, fq)); C = mix(C, vec3(.085, .088, .088) * (1. + w.x * .1), bare * cover(sx, .0036, fx)); }
   #endif
     if (uDk.w > 0.) {
       float ln = P.z / .055, li = floor(ln), sg = P.x / 1.6 + wh1(li) * 9., si = floor(sg), hh = wh1(li * 3.1 + si * 17.7), rub = step(.80 - .22 * aft, hh) * cover((ln - li - .5) * .055, .006 + .006 * wh1(hh * 91.), fp) * smoothstep(.0, .12, sg - si) * (1. - smoothstep(.25 + hh * .5, .35 + hh * .6, sg - si)) * (.4 + .8 * run) * mid;
@@ -111,7 +121,7 @@ const COAT_MAIN = `{ vec3 a = abs(N), X = dFdx(P), Y = dFdy(P), C = diffuseColor
   #endif
 #endif
   diffuseColor.rgb = max(C, vec3(0.)); }`;
-// w: where this ship's anchor, funnel and flight deck are (hw: anchor x, y, height of the weather deck, half length; st: funnel aft, fore, top, how far down the soot; dk: deck aft, fore, half width, 1 where planes roll)
+// w: where this ship's anchor, funnel and flight deck are (hw: anchor x, y, height of the weather deck, half length; st: funnel aft, fore, top, how far down the soot; dk: deck aft, fore, half width, 1 where planes roll; on a Japanese flight deck st is where the planks begin and end, if not at her ends, and lf her steel lifts: middle, half length, middle, half width)
 // mixed: many plain paints in one mesh, each point with its own colour, roughness and metal (fuse, below)
 // A fire on board lights what is near it (view/fx.js says where, view/close.js picks the three nearest every frame): a place in the world and how strong, one list for every ship and all her paints.
 // It is there in every ship's paint from the first, so that no fire makes a second program; with nothing burning (w = 0) it costs one question a point. No light of three.js, and no shadows: what faces away stays dark,
@@ -121,7 +131,7 @@ function firelit(mat) { const f = mat.onBeforeCompile; mat.onBeforeCompile = sh 
   if (uFire[0].w > 0.) for (int i = 0; i < 3; i++) { vec3 d = (viewMatrix * vec4(uFire[i].xyz, 1.)).xyz + vViewPosition; float r2 = dot(d, d), h = dot(d, viewMatrix[1].xyz);
     reflectedLight.directDiffuse += (diffuseColor.rgb + .012) * vec3(1., .37, .075) * uFire[i].w * max(dot(normal, d) / sqrt(r2 + .001) * .82 + .18, 0.) / ((r2 + .16) * (1. + r2 * .4)) * mix(1., .15, smoothstep(.75, 1., h)); }`); }; return mat; }
 function weather(mat, kind = 'plain', mixed = false, w = {}) {
-  const V = a => ({ value: new THREE.Vector4(...(a || [0, 0, 0, 0])) }), own = { uHw: V(w.hw), uSt: V(w.st), uDk: V(w.dk), ...(/^patch/.test(kind) && { uPatch: { value: patches() } }) };
+  const V = a => ({ value: new THREE.Vector4(...(a || [0, 0, 0, 0])) }), own = { uHw: V(w.hw), uSt: V(w.st), uDk: V(w.dk), ...(kind === 'flyjp' && { uLf: { value: [0, 1, 2].map(i => V(w.lf?.[i]).value) } }), ...(/^patch/.test(kind) && { uPatch: { value: patches() } }) };
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, own, { uVeg: COAT.uVeg });
     sh.vertexShader = 'varying vec3 vSP; varying vec3 vSN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSP = position; vSN = normal;');
