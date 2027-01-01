@@ -15,4 +15,12 @@ The program, the ship, plane and building models and the game data are Point Luc
 | Talking to Claude with your own key | `vendor/anthropic.js` | [Anthropic's TypeScript library](https://github.com/anthropics/anthropic-sdk-typescript) and what it contains | Apache 2.0, and MIT, Apache 2.0 and the Unlicense for what it contains: `vendor/LICENSES.txt` |
 | Lettering | loaded from Google Fonts | Fraunces, Inter, Oswald, Stardos Stencil | SIL Open Font License |
 
-Point Luck is not connected with or endorsed by the U.S. Navy, the European Union, ESA, Anthropic or anybody else named here.
+## Books and drawings we measured from
+
+Nothing from these is copied into this repository or shown in the game: we read positions and sizes off them, and the models are our own.
+
+- **Jonathan Parshall and Anthony Tully, *Shattered Sword: The Untold Story of the Battle of Midway*** (Potomac Books, 2005). The ships' plates in the appendix, drawn by Jon Parshall, gave us the places of much of what stands on Akagi, Kaga, Soryu and Hiryu. The plates are their authors' copyright. Any mistake in the models is ours, not theirs.
+- **Mirosław Skwiot, *Shokaku, Zuikaku*** (AJ-Press, 1994): the plans of Shokaku and Zuikaku.
+- Every other plan, manual and photograph is named, ship by ship, in [docs/SOURCES.md](docs/SOURCES.md).
+
+Point Luck is not connected with or endorsed by the U.S. Navy, the European Union, ESA, Anthropic, the authors of the books, or anybody else named here.

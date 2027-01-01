@@ -20,6 +20,7 @@ const credits = () => head('Point Luck', 'The Pacific War, 1942') + `
   <li><b>Coastlines:</b> ${link('https://www.soest.hawaii.edu/pwessel/gshhg/', 'GSHHG')}, Wessel and Smith, GNU LGPL, changed.</li>
   <li><b>Buildings and quays still standing at Pearl Harbor:</b> © ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}, ODbL.</li>
   <li><b>Sounds:</b> USC Optical Sound Effects Library, archive.org, CC0.</li>
+  <li><b>Akagi, Kaga, Soryu and Hiryu:</b> measured in part from Jon Parshall’s plates in <i>Shattered Sword</i> by Jonathan Parshall and Anthony Tully. Mistakes are ours.</li>
   <li><b>Trees and surfaces:</b> scans from ${link('https://polyhaven.com', 'Poly Haven')}, CC0.</li>
   <li><b>Drawing in 3D:</b> ${link('https://threejs.org', 'three.js')}, MIT.</li></ul>`;
 

@@ -1,4 +1,4 @@
-// did a change to one ship touch another? node tools/qa/same.cjs <older copy of the code> [ships, "akagi,ddKagero"; none: every class and carrier]
+// did a change to one ship touch another? node tools/qa/same.cjs <older copy of the code> [ships, "akagi,ddKagero"; none: every class and carrier, some four minutes: run it in the background, and name one ship while you build]
 // Each ship's shapes are added up in both copies, this one and the older, and the triangles of her close and her far model are counted. A worktree at the last good commit will do: git worktree add --detach <folder> <commit>
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), HERE = path.resolve(__dirname, '../..'), T = path.resolve(path.dirname(require.resolve('three')), '..');
 const [, , old, ks] = process.argv;

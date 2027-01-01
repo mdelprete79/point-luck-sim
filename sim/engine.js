@@ -1787,7 +1787,9 @@ function beeChoices(u, n = 3) {
   return [...(first ? [{ b: first.b, k: SEA.nextKind(first.b, first.job), job: first.job }] : []), ...L].slice(0, n);
 }
 /** where the staff puts a crew its plan has no work for yet: the best place, one step at a time, never one a landing is expected at. So nobody has to look after them */
-function siteJob(u) { const C = beeChoices(u, 6).find(x => !x.job && x.score > 0); return C ? { b: C.b, job: { by: 'staff', want: { [C.k]: SEA.rated(C.b, C.k) + 1 } } } : null; }
+// By themselves they go only where Americans are: a base of ours, or an ally's from the day our men came there in 1942 (the first date of ours in 1942.json). Before, they built airstrips on Vichy French Wallis and at Buna in the first week of January. His own orders may send them anywhere
+const ours = b => b.owner === 'us' || (b.changes || []).some(c => (c.owner === 'us' || c.owner === 'allied') && tOf(c.date) <= T);
+function siteJob(u) { const C = beeChoices(u, 99).find(x => !x.job && x.score > 0 && ours(x.b)); return C ? { b: C.b, job: { by: 'staff', want: { [C.k]: SEA.rated(C.b, C.k) + 1 } } } : null; }
 function beesTick() { // every hour
   plotTick();
   for (const b of BASES) { const L = b.plots ? [] : beesAt(b); if (!L.length) continue; const s = beeSite(b), k = SEA.nextKind(b, beeJob(b), s.k); s.k = k;

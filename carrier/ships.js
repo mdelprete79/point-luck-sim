@@ -5,7 +5,7 @@ import { fittings } from './fittings.js';
 import { shapes, gunHouse, letGo } from './shapes.js';
 import { warParts, turret as bigTurret, jpHouse, type89, shield12, shield15 } from './warparts.js';
 import { house38 } from './arms.js';
-import { surveyParts } from './survey.js';
+import { kaHull, surveyParts } from './survey.js';
 import { PLANS } from './plans.js';
 import { BOAT, boatParts } from './boats.js';
 import { floatSkin } from './floats.js';
@@ -445,7 +445,8 @@ function bbForm(s, pb, ps, b0, a0) {            // plan-view half-width (0..1) a
 const abs1 = e => Math.abs(e) < 1;
 function bbHull(o) {
   const { L, hb, fb = 0.6, sF = 0.3, sA = 0.05, fc = null, fcH = 0.22, bow = 'straight', flare = 0, b0 = 0.28, a0 = -0.42, draft = 0.45 } = o;
-  const deckY = x => { const s = x / L; let y = fb + sF * Math.pow(smooth(0.05, 1, s), o.sP ?? 1.6) + sA * smooth(-0.6, -1, s); if (fc != null && s < fc) y -= fcH; for (const [a, b, h] of o.isles || []) if (s >= a && s <= b) y += h; return y; };
+  const ka = o.kaLines && kaHull(o); // the Japanese destroyer's hull is written down point by point (the end of carrier/survey.js)
+  const deckY = ka ? ka.deckY : x => { const s = x / L; let y = fb + sF * Math.pow(smooth(0.05, 1, s), o.sP ?? 1.6) + sA * smooth(-0.6, -1, s); if (fc != null && s < fc) y -= fcH; for (const [a, b, h] of o.isles || []) if (s >= a && s <= b) y += h; return y; };
   const rake = bow === 'clipper' ? 0.95 : bow === 'spoon' ? 0.55 : 0.12;
   const lv = [
     { y: () => -draft, w: 0.72, xs: -L * 0.84, xb: L - rake * 1.5 - draft, pb: 1.15, ps: 1.2 },
@@ -463,7 +464,7 @@ function bbHull(o) {
   const rim = o.rim, inn = x => { if (!rim || x < rim[0][0] || x >= rim[rim.length - 1][0]) return 0; const i = rim.findIndex(r => r[0] > x), [p, q] = [rim[i - 1], rim[i]]; return p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]); };
   for (const [x] of rim?.slice(1) || []) S.push(x / L); // the first is the break of the forecastle itself
   S.sort((a, b) => a - b);
-  const pts = lv.map(l => S.map(s => { const x = l.xs + (s + 1) / 2 * (l.xb - l.xs); return [x, l.y(s * L), hb * l.w * bbForm(s, l.pb, l.ps, b0, a0)]; }));
+  const pts = ka ? ka.rows.map(r => S.map(r)) : lv.map(l => S.map(s => { const x = l.xs + (s + 1) / 2 * (l.xb - l.xs); return [x, l.y(s * L), hb * l.w * bbForm(s, l.pb, l.ps, b0, a0)]; }));
   const side = (P, flip) => {                  // quads between consecutive levels, both sides
     const pos = [];
     for (let k = 0; k < P.length - 1; k++) for (let i = 0; i < S.length - 1; i++) for (const sd of [1, -1]) {
@@ -496,7 +497,7 @@ function bbHull(o) {
   const bt = o.feet && L < 6.2 ? 0.035 : 0.07, band = side([-bt, bt].map(y => S.map(s => [wl.xs + (s + 1) / 2 * (wl.xb - wl.xs) - 0.01, y, hb * bbForm(s, wl.pb, wl.ps, b0, a0) + 0.008])));
   const dl = lv[lv.length - 1];
   let step = null; if (steps.length) { step = new THREE.BufferGeometry(); step.setAttribute('position', new THREE.Float32BufferAttribute(steps, 3)); step.computeVertexNormals(); }
-  return { sides, deck, bottom, band, step, ledge, deckY, inn, rim, edge: x => hb * bbForm(x / L, dl.pb, dl.ps, b0, a0) };
+  return { sides, deck, bottom, band, step, ledge, deckY, inn, rim, kaAt: ka?.at, edge: ka ? ka.edge : x => hb * bbForm(x / L, dl.pb, dl.ps, b0, a0) };
 }
 function mergeVerts(g) {                         // index a triangle soup so the hull sides shade smoothly
   const p = g.attributes.position.array, map = new Map(), pos = [], idx = [];
@@ -533,8 +534,9 @@ function house(g, t, n, jp, MT, up = t.up ?? 0.035) {
     add(b, G(`slv${t.br}`, () => cyl(t.br * 1.7, t.br * 1.9, 0.26, 7).rotateZ(-Math.PI / 2).translate(0.1, 0, 0)), MT, 0, 0, 0);
   }
 }
-/** a class's main turret by itself, for a ship whose guns are to turn: build her with { ...class, bare: true }; userData.seats says where they sit (x, height, facing) */
-function turretOf(o, paint) { const g = new THREE.Group(), T = paintMat(shade(PAINTS[coatOf(o, paint)].upper, paint === 'jp' ? 0 : o.jp ? 0.03 : 0.035)); house(g, o.tw, o.tw.n, o.jp, T, 0.1); const out = bake(g); out.traverse(m => { m.castShadow = m.receiveShadow = true; }); return out; }
+/** a class's main turret by itself, for a ship whose guns are to turn: build her with { ...class, bare: true }; userData.seats says where they sit (x, height, facing), the turret's userData.muzzle where her shells leave it (ahead of her pivot, and up), read off the barrels as they are built */
+function turretOf(o, paint) { const g = new THREE.Group(), T = paintMat(shade(PAINTS[coatOf(o, paint)].upper, paint === 'jp' ? 0 : o.jp ? 0.03 : 0.035)); house(g, o.tw, o.tw.n, o.jp, T, 0.1); const out = bake(g); out.traverse(m => { m.castShadow = m.receiveShadow = true; });
+  const v = new THREE.Vector3(), P = []; out.updateMatrixWorld(true); out.traverse(m => { const a = m.geometry?.attributes.position; if (a) for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); P.push([v.x, v.y]); } }); const x = P.reduce((m, p) => Math.max(m, p[0]), 0), tip = P.filter(p => p[0] > x - 0.03); out.userData.muzzle = [x, tip.reduce((s, p) => s + p[1], 0) / tip.length]; return out; }
 const TRADE = /^(AP|AK|AO)$/; // merchant ships, whoever sails them, keep their black band at the waterline
 function bbBuild(o) {
   const R = { H: o.jp ? 'jpH' : 'usH', U: 'U', D: 'D', T: 'T' };
@@ -553,9 +555,9 @@ function bbBuild(o) {
     return g;
   };
   const seats = o.T.map(([xn, lift, dir]) => [X(xn), dY(X(xn)) + lift, dir]);
-  for (const t of o.T) if (!o.bare) turret(...t); else if (t[1] > 0.06) add(s, G(`bar${tw.W}|${t[1]}`, () => cyl(tw.W * 0.46, tw.W * 0.5, t[1] + 0.04, 14)), MT, X(t[0]), dY(X(t[0])) + t[1] / 2, 0);
+  for (const t of o.T) if (!o.bare) turret(...t); else if (t[1] > 0.06) add(s, G(`bar${tw.W}|${t[1]}`, () => tw.ring ? cyl(tw.ring, tw.ring, t[1], 28) : cyl(tw.W * 0.46, tw.W * 0.5, t[1] + 0.04, 14)), MT, X(t[0]), dY(X(t[0])) + t[1] / 2 - (tw.ring ? 0.014 : 0), 0);
   const Y = xn => dY(X(xn)), P = {}; // the parts by name: carrier/shapes.js; for a class measured off its plan also carrier/survey.js
-  { const c = { s, L, X, Y, dY, edge, hb, jp, type: o.type, tw, MU, MT, MD, MAT, house: (g, t, n, up) => house(g, t, n, jp, MT, up) }; Object.assign(P, shapes(c)); warParts(c, P); if (o.feet) surveyParts(c, P); }
+  { const c = { s, L, X, Y, dY, edge, hb, jp, type: o.type, tw, MU, MT, MD, MAT, kaAt: hull.kaAt, house: (g, t, n, up) => house(g, t, n, jp, MT, up) }; Object.assign(P, shapes(c)); warParts(c, P); if (o.feet) surveyParts(c, P); }
   for (const [k, p] of o.parts) P[k](p);
   s.updateMatrixWorld(true); const guns = []; s.traverse(b => { if (b.userData.gun) guns.push({ g: b.userData.gun, m: b.matrixWorld.clone() }); }); // every barrel, for the check that none runs into anything (tools/clip.cjs)
   let tiny = null; if (o.fine && !small(o)) { tiny = new THREE.Group(); const T = []; s.traverse(m => { if (!m.isMesh) return; m.geometry.computeBoundingSphere(); if (m.geometry.boundingSphere.radius < 0.075 || m.geometry.userData.r < 0.0115) T.push(m); }); for (const m of T) tiny.attach(m); tiny.updateMatrixWorld(true); tiny = bake(tiny); } // window bars, ladders, wires: drawn with the small fittings, on ships close by

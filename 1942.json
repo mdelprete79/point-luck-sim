@@ -208,7 +208,14 @@
    "fuel": 0,
    "garrison": 1, "beach": [-13.2262,-176.1714,61],
    "notes": "Vichy French until US Marines landed ~28 May 1942; airstrip later.",
-   "changes": [],
+   "changes": [
+    {
+     "date": "1942-05-28",
+     "owner": "allied",
+     "note": "US Marines land",
+     "approx": true
+    }
+   ],
    "approx": true
   },
   {

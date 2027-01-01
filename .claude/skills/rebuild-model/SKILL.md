@@ -31,6 +31,7 @@ The point of it all: **find sources, measure everything before building anything
 |---|---|
 | ours flat, side, port or top, at a scale | `node tools/shipyard.cjs out.png 'close&k=<class>&elev=4' 1800 560` (`&flat=port`, `&flat=top`) |
 | ours over the source with a grid, and the named points | `python3 -I tools/qa/lay.py tools/sheets/ships/<class>.json <pictures> <renders> <out>` |
+| a piece of the source with a foot grid, to read numbers off | `python3 -I tools/qa/grid.py <sheet> side 60 120 0 50 3 out.png --pictures <folder>` |
 | ours from any place, to set beside a photograph | `node tools/qa/view.cjs <out> '[["<class>","name",[x,y,z],[x,y,z],30,1400,800]]'` (`~akagi`: a carrier's far model; `ROOT=` another copy) |
 | who else changed, and triangles | `node tools/qa/same.cjs <older copy> [ships]` |
 | a curved book page made flat | `tools/qa/flatten_plate.py` |
