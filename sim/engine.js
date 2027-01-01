@@ -25,7 +25,7 @@ import * as B from './battle.js';
 import * as intel from './intel.js';
 import { woundOf, wreckOf, holdKn, partyOf, WRECKED } from './wound.js';
 import { decide, raidDanger, planMissions, note, personalityOf, stationWords, routeWords, lendNm, W as DW } from './decide.js';
-import { createOrders } from './orders.js';
+import { createOrders, RAID_AIMS, RAID_SIZES } from './orders.js';
 import { makePlanner, PLANNED_BASES, GROUPS as PLANNED_GROUPS } from './jplanner.js';
 
 /* ---------------- hooks: how the engine talks to the page ---------------- */
@@ -133,7 +133,7 @@ export function init(data, navGrid, opts = {}) {
     US.length = 0; for (const su of S.us) { const u = { ...su }; initUS(u); Object.assign(u, su); US.push(u); }
     for (let i = JP.length; i--;) if (!S.jp.some(q => q.id === JP[i].id)) JP.splice(i, 1); // a group the save knows nothing of came with a later version: its ships are still in the group they were split from
     for (const sg of S.jp) { let g = JP.find(x => x.id === sg.id); if (!g) { g = { itin: [] }; JP.push(g); } Object.assign(g, sg); if (sg.itinRaw) g.itin = sg.itinRaw; delete g.itinRaw; if (g.invKey) g.apN ??= (g.shipsArr.find(x => x.type === 'AP') || {}).count || 1; /* a convoy saved before it carried the number that sailed */ for (const i of sg.warned || []) if (g.itin[i]) g.itin[i].warned = true; }
-    for (const sb of S.bases) { const b = BASE[sb.id]; delete b.landT; Object.assign(b, sb); }
+    for (const sb of S.bases) { const b = BASE[sb.id]; delete b.landT; Object.assign(b, sb); if (!b.airfield) for (const k of ['fighter', 'bomber', 'dive']) for (const a of [b.air, b.air0]) if (a?.[k]) a[k] = 0; } // (saves from before January 2027: planes with wheels sent to a place without a runway)
   }
   for (const b of BASES) setPlaceSide(b);
   for (const x of [...US, ...JP]) for (const k of x.carriers || []) C.normalizeCarrier(k);
@@ -487,15 +487,24 @@ export function transitKn(u, o = u.order) {
   return isFinite(+s) ? Math.max(6, Math.min(u.fast, +s)) : u.cruise;
 }
 const speedWords = s => s === 'fast' ? 'at best speed' : s === 'economy' ? 'at economical speed' : isFinite(+s) && s != null && s !== '' ? `at ${Math.round(+s)} knots` : '';
+// lying in wait for what comes after a raid: how likely her admiral thinks it still is, less with every quiet day (from Truk or the home islands it is a week's sail), and how little is enough for him to stay: a bold one holds on for some eleven days,
+// a careful one for six. Having been found since, he gives it longer; while HYPO or a sighting has carriers coming he stays; fuel sends him home as it always does
+const LURK = { fade: 7, seen: 0.5, least: 0.3, nerve: 0.2 };
+function lurking(u) {
+  const o = u.order, s = o.ambushSince ?? T, near = c => gdist(c, o.obj) < 700, seen = Math.max(s, Math.min(T, u.spottedT ?? 0)), days = Math.round((T - s) / 1440), P = persOf(u.cmdr);
+  const due = contacts.some(c => c.forecast && /^forecast-hunt-/.test(c.ref) && near(c) && c.t > T - 2160 && c.t < T + 6 * 1440) || intel.view(usBook, o.obj, T, 700).some(x => !x.forecast && x.kind === 'carriers' && T - x.t < 2880);
+  return { days, p: due ? 1 : Math.exp(-((T - s) - LURK.seen * (seen - s)) / 1440 / LURK.fade), least: LURK.least + LURK.nerve * ((P.caution ?? .5) - (P.aggression ?? .5)) };
+}
 function setOrder(u, d, replace) {
   const o = replace ? JSON.parse(JSON.stringify(d)) : { ...u.order, ...d }; delete o.targetRef;
   if (replace) { u.due = null; u.todo = null; o.fromNimitz = true; for (const p of proposals) if (p.u === u && !p.done) { p.done = true; if (!p.msg.answered) { p.msg.answered = 'Overtaken'; p.outcome('Overtaken by your new orders.', false); } } } // the Admiral's orders: an open proposal is overtaken
   else delete o.fromNimitz;
+  if (replace && o.posture === 'patrol' && (u.order.ambushUntil || u.order.ambush && u.raid?.strikes)) Object.assign(o, { posture: 'strike', hunt: true, r: Math.max(o.r || 0, 150), ambushSince: u.order.ambushSince ?? T, ambushUntil: u.order.ambushUntil || T + 2880, ambushOf: u.order.ambushOf || BASE[u.order.raidBase]?.short }); // a force lying in wait that he moves lies in wait at the new spot: only home, a port or another job ends it
   if (o.posture === 'raid' && u.inPort) o.home = u.inPort;
   if (o.posture !== 'raid') delete o.raidBase;
-  if (o.posture !== 'strike') { delete o.attackOn; delete o.attackOrdered; delete o.hunt; delete o.near; delete o.defend; delete o.ambushUntil; delete o.ambushOf; }
+  if (o.posture !== 'strike') { delete o.attackOn; delete o.attackOrdered; delete o.hunt; delete o.near; delete o.defend; delete o.ambushUntil; delete o.ambushSince; delete o.ambushOf; }
   if (o.posture !== 'return') delete u.of; // a crippled carrier's group that is given a job of its own is a task force like any other
-  if (o.posture !== 'raid') { delete o.ambush; delete o.aim; delete o.next; delete o.notBefore; } // aim 'ships': the ships in that port before the field
+  if (o.posture !== 'raid') { delete o.ambush; delete o.aim; delete o.size; delete o.next; delete o.notBefore; } // aim: what in that place he wants hit (RAID_AIMS in sim/orders.js); size: light or heavy
   if ((o.posture === 'patrol' || o.posture === 'strike') && !(o.r > 0)) o.r = 150; // a raid order carries r 0; orders built from it would keep it
   if (!(o.posture === 'raid' && u.raid && u.raid.base === o.raidBase)) u.raid = null;
   if (o.posture === 'raid' && replace && u.struckBase === o.raidBase && T - u.struckT < 2880 && !(u.raid && !u.raid.strikes && u.raid.stage !== 'withdraw')) { // hit it again: from here if he is still in reach by day, else in at night as before
@@ -594,7 +603,7 @@ function launchUS(u, c, why, plan = {}) {
   if (!wave2) { u.lastLaunch = T; u.launchLog = [...(u.launchLog || []).filter(t => T - t < 720), T]; }
   for (const x of share) x.k.launchT = T; // a launch leaves the deck busy only while the strike is spotted and taking off
   const planes = C.strikePlanes(share, 'us', T), k = kindsOf(planes), n = k.F + k.D + k.T;
-  const st = newStrike({ origin: { lat: u.lat, lon: u.lon }, side: 'us', from: u.id, home: u.id, target: c.ref, lat: u.lat, lon: u.lon, aim: leadAim(usBook, c, u, u.spottedT != null && T - u.spottedT < 8 * 60), share, planes, n, ...(u.order.aim === 'ships' && c.ref === 'base:' + u.order.raidBase ? { aimShips: true } : {}),
+  const st = newStrike({ origin: { lat: u.lat, lon: u.lon }, side: 'us', from: u.id, home: u.id, target: c.ref, lat: u.lat, lon: u.lon, aim: leadAim(usBook, c, u, u.spottedT != null && T - u.spottedT < 8 * 60), share, planes, n, ...(u.order.aim && c.ref === 'base:' + u.order.raidBase ? { goal: u.order.aim } : {}),
     radius: radiusOf(planes, R) + (plan.runIn || 0), radii: radiiOf(planes, R, plan.runIn || 0), name: `${u.short} strike` });
   const bombers = [k.D && `${k.D} dive bombers`, k.T && `${k.T} torpedo planes`].filter(Boolean).join(' and ');
   bump('usStrikes'); action(u, `${why} ${n} aircraft away toward ${c.ref.startsWith('base:') ? BASE[c.ref.slice(5)].short : 'the enemy'}, about ${Math.round(dist)} miles out: ${bombers}${k.F ? ` with ${pl(k.F, "fighter")} as escort` : ', unescorted'}. ${capOf(u)} fighters stay over the fleet.${plan.line ? ' ' + plan.line : ''}`, true, { short: `Launching ${n} planes against ${c.ref.startsWith('base:') ? BASE[c.ref.slice(5)].short : 'the enemy'}, ${Math.round(dist)} miles out.`, vital: true, launch: { id: u.id, ship: [...share].sort((a, b) => b.f + b.d + b.t - a.f - a.d - a.t)[0].k.n, till: st.goT } });
@@ -759,8 +768,9 @@ function meetOther(s) {
   if (s.target.startsWith('base:')) return; const t = strikeTgt(s); if (!t || !(t.carriers || []).length || gdist(s, t) < 45) return;
   const o = (s.side === 'us' ? JP : US).filter(g => g !== t && !g.inPort && !g.away && (g.speed > 0 || g.of) && (g.carriers || []).some(k => k.dmg < 2) && gdist(s, g) < 45 && gdist(g, s.aim) < 60).sort((a, b) => gdist(s, a) - gdist(s, b))[0]; if (o) s.target = o.id;
 }
+const goalOf = s => s.goal || (s.aimShips ? 'ships' : undefined); // what a strike on a base was sent for (aimShips: saves from before January 2027)
 function choosePrey(s, tgt) {
-  if (s.aimShips && !s.chose && s.target.startsWith('base:')) { // sent for the ships of a port, and they have sailed: their wakes show from the air, so the leader takes the biggest group he can see
+  if (goalOf(s) === 'ships' && !s.chose && s.target.startsWith('base:')) { // sent for the ships of a port, and they have sailed: their wakes show from the air, so the leader takes the biggest group he can see
     s.chose = true; const at = tgt.sea || tgt, n = g => g.shipsArr.reduce((a, x) => a + (x.sunk ? 0 : x.count ?? 1), 0) + (g.carriers || []).filter(k => k.dmg < 2).length * 5; if (JP.some(g => (g.speed || 0) < 1 && gdist(g, at) < 30 && n(g))) return tgt;
     const o = JP.filter(g => !g.away && n(g) && gdist(g, at) < 50).sort((a, b) => n(b) - n(a) + (gdist(a, at) - gdist(b, at)) / 10)[0]; if (o) { s.target = o.id; s.aim = { lat: o.lat, lon: o.lon }; s.search = { wps: [], found: true }; return o; } return tgt; }
   if (s.chose || s.target.startsWith('base:') || !(tgt.carriers || []).length) return tgt; s.chose = true;
@@ -804,7 +814,7 @@ function beginAttack(s, tgt) {
   if (atBase) {
     const b = tgt, anchored = (s.side === 'us' ? JP.filter(g => g.speed < 1 && gdist(g, b.sea || b) < 30) : US.filter(u => u.inPort === b.id))
       .map(g => ({ carriers: g.carriers || [], ships: g.shipsArr || [], g }));
-    a.target = { kind: 'base', base: b, warned: s.side !== 'us' || !!b.radar || T - (b.alertT ?? -1e9) < 720, anchored, ...(s.aimShips ? { shipShare: 0.85 } : {}) };
+    a.target = { kind: 'base', base: b, warned: s.side !== 'us' || !!b.radar || T - (b.alertT ?? -1e9) < 720, anchored, ...(goalOf(s) ? { aim: goalOf(s) } : {}) };
   } else a.target = { kind: 'fleet', carriers: tgt.carriers || [], ships: tgt.shipsArr || [], moving: (tgt.speed || 0) >= 1 };
   const lent = atBase ? [] : lentTo(tgt), own = atBase ? 0 : C.capOf(tgt.carriers, sideOf(tgt)); if (lent.length) { a.target.cap = own + lent.reduce((q, l) => q + l.n, 0); bump('lentCap'); }
   // another strike of ours over the same ships within some twenty minutes: their guns are shared out between the two
@@ -881,7 +891,7 @@ function stepAttack(s, tgt) {
     else if (e.k === 'hit') {
       const h = r.hits[e.h], ship = B.shipOf(h.key, tgt, unitById); if (ship && h.carrier && !(ship.dmg >= 1)) ship.deckAt = { at: T, f: ship.f, d: ship.d, t: ship.t, launchT: ship.launchT }; /* what she had aboard as she was struck: the planes on her deck (view/deckfire.js) */ if (ship) C.applyHit(ship, h, T, h.carrier ? C.aloftKeep(ship, s.side === 'us' ? 'jp' : 'us') : 0, e.last); if (ship && h.carrier) { (ship.struckAt ||= []).push(T); if (e.torp) (ship.torpAt ||= []).push(ship.struckAt.length - 1); } /* when each bomb or torpedo struck her: the close-up view burns her accordingly */ if (ship && h.carrier && e.last && !b.base && !tgt.inPort) wounded(ship, h, tgt, s.side === 'us' ? 'jp' : 'us', e.t); if (ship) bigHit(s, tgt, b, e, h); if (e.last && !h.carrier && h.severity === 'sunk') settle(h, b.base ? unitById(h.key.g) : tgt);
       if (e.first && !b.base) { tgt.attackedAt = T; hooks.onBattle({ lat: tgt.lat, lon: tgt.lon, t: T }); }
-    } else if (e.k === 'base') { C.applyBase(tgt, r.base); hooks.onBattle({ lat: tgt.lat, lon: tgt.lon, t: T }); }
+    } else if (e.k === 'base') { C.applyBase(tgt, r.base); worksHit(tgt, r.base); hooks.onBattle({ lat: tgt.lat, lon: tgt.lon, t: T }); }
     else if (e.k === 'part') { partGroup(s, tgt, b.passes[e.i]); if (!b.base) hooks.onBattle({ lat: tgt.lat, lon: tgt.lon, t: T }); }
     b.ei++;
     if (e.k === 'end') { finishAttack(s, tgt); return; }
@@ -997,6 +1007,9 @@ function standing() {
 // what the attack leaves behind: reports, what each side now knows, losses
 // an attack on a base that gets a card of its own, with Watch, like one on a force: a carrier strike by us, or by them on a base of ours, and any raid on a port
 // where a force of ours lies. The land bombers' daily round is told when it is over
+// a raid that went for the wharves or the stores: less comes in by sea until they are mended, and what burnt is gone (sim/supply.js)
+function worksHit(b, r) { if (r.dock != null) { b.dock = Math.max(b.dock || 0, r.dock); b.dockT = T; } if (r.burnt) { const was = b.sup ?? 1; r.days = was * r.burnt * SU.holds(b); b.sup = was * (1 - r.burnt); b.fireT = T; } }
+const worksTxt = (b, r) => r.base.dock != null ? r.base.dock > r.base.dock0 ? `Docks ${r.base.dock >= 2 ? 'wrecked: little gets in' : 'damaged: less gets in'} for about ${r.base.dock * SU.SP.quayDays} days.` : 'Little damage to the docks.' : r.base.burnt ? r.base.burnt >= 0.12 ? `Fuel and stores burning: about ${Math.round(r.base.days) > 1 ? `${Math.round(r.base.days)} days'` : "a day's"} worth gone.` : 'Little of the fuel burnt.' : '';
 const shown = (s, b) => s.side === 'us' ? !s.land : !s.land && b.owner === 'us' && nearHome(b) || US.some(u => u.inPort === b.id);
 const outFor = r => r.base.after >= 2 ? (r.base.after - 1) * 3 : 0; // a level of damage is mended every three days; at 2 or more the field cannot fly
 // what the pilots saw of the ships in port: which went down, which were damaged, how many more were hit
@@ -1004,10 +1017,10 @@ function portHits(r) {
   const by = v => r.hits.filter(h => (h.severity === 'sunk' ? 2 : h.severity === 'light' ? 0 : 1) === v), words = l => { const one = l.filter(h => !/^an? /.test(h.name)).map(h => h.name), n = {}; for (const h of l) if (/^an? /.test(h.name)) n[h.name] = (n[h.name] || 0) + 1; return andList([...one, ...Object.entries(n).map(([k, c]) => c > 1 ? `${NUMS[c] || c} ${k.replace(/^an? /, '')}s` : k)]); };
   const s = by(2), d = by(1), l = by(0); return [s.length && `${words(s)} sunk`, d.length && `${words(d)} damaged`, l.length && `${words(l)} lightly hit`].filter(Boolean).join('; ');
 }
-const upper = x => x[0].toUpperCase() + x.slice(1), NUMS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
+const upper = x => x[0].toUpperCase() + x.slice(1), NUMS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 // what was destroyed, first of all: planes on the ground and in the air, then ships, then the place itself
 const planesHit = r => { const g = r.base.destroyedTotal, a = r.cap.lost, n = g + a, w = n > 5 ? `About ${n} planes` : n === 1 ? 'One plane' : upper(`${NUMS[n]} planes`); return n ? `${w} destroyed${a && g ? `, ${NUMS[a] || a} of them in the air` : a ? ' in the air' : ' on the ground'}.` : 'No planes destroyed.'; };
-const raidLine = (b, r) => `${b.short} hit${r.base.warned ? '' : ' by surprise'}. ${b.airfield || r.cap.lost ? planesHit(r) + ' ' : ''}${r.hits.length ? `Ships: ${portHits(r)}. ` : ''}${outFor(r) ? b.airfield ? `Field out for ${outFor(r)} days.` : 'Wharves and stores hit hard.' : b.airfield ? r.base.after > r.base.before ? 'Field damaged but still in use.' : 'Little damage to the field.' : r.base.after > r.base.before ? 'Some damage ashore.' : 'Little damage ashore.'}${lostOf(r) ? ` We lost ${pl(lostOf(r), 'plane')}.` : ' We lost none.'}`;
+const raidLine = (b, r) => `${b.short} hit${r.base.warned ? '' : ' by surprise'}. ${b.airfield || r.cap.lost ? planesHit(r) + ' ' : ''}${r.hits.length ? `Ships: ${portHits(r)}. ` : ''}${worksTxt(b, r) ? worksTxt(b, r) + (outFor(r) && b.airfield ? ` Field out for ${outFor(r)} days.` : '') : outFor(r) ? b.airfield ? `Field out for ${outFor(r)} days.` : 'Wharves and stores hit hard.' : b.airfield ? r.base.after > r.base.before ? 'Field damaged but still in use.' : 'Little damage to the field.' : r.base.after > r.base.before ? 'Some damage ashore.' : 'Little damage ashore.'}${lostOf(r) ? ` We lost ${pl(lostOf(r), 'plane')}.` : ' We lost none.'}`;
 const bombedLine = (s, b, r) => { const add = r.base.after - r.base.before; return `${b.short} ${s.land ? 'bombed' : 'attacked'} by about ${Math.round(s.n0 / 5) * 5 || s.n0} ${s.land ? 'bombers' : 'carrier planes'}. ${b.owner === 'us' && r.base.destroyedTotal ? `We lost ${pl(r.base.destroyedTotal, 'plane')} on the ground. ` : ''}${add >= 2 ? 'Heavy damage.' : add ? 'Some damage.' : 'Little damage.'}`; };
 function attackDone(s, tgt, r, atBase, cvBefore) {
   if (atBase) return s.side === 'us' ? raidResult(s, tgt, r) : baseHitByJapan(s, tgt, r);
@@ -1057,7 +1070,7 @@ function raidResult(s, b, r) {
   const met = warned ? (r.cap.up > 2 ? 'They were waiting for us, with fighters up.' : 'They knew we were coming, but had few fighters to send up.') : 'We caught them by surprise.';
   const gnd = destroyed ? `${destroyed === 1 ? 'One plane' : `About ${destroyed} planes`} destroyed on the ground${r.cap.lost ? ` and ${pl(r.cap.lost, 'fighter')} in the air` : ''}.` : r.cap.lost ? `${r.cap.lost === 1 ? 'One of their fighters' : `${r.cap.lost} of their fighters`} shot down; nothing caught on the ground.` : 'No planes caught on the ground.';
   const short = { short: raidLine(b, r), quiet: shown(s, b) }; // the battle's card has said it
-  bump('raids'); (u ? t => action(u, t, true, short) : t => report('staff', t, null, true, false, short))(`Strike over ${b.short}. ${met}${r.coordinated ? '' : ' The attack was not well coordinated.'} ${gnd}${C.strafed(r, 'The escort')} ${dmgTxt}${shipTxt} ${lost ? `We lost ${pl(lost, 'plane')}.` : 'We lost no planes.'}`);
+  bump('raids'); (u ? t => action(u, t, true, short) : t => report('staff', t, null, true, false, short))(`Strike over ${b.short}. ${met}${r.coordinated ? '' : ' The attack was not well coordinated.'} ${gnd}${C.strafed(r, 'The escort')} ${worksTxt(b, r)}${worksTxt(b, r) ? add && b.airfield ? ' ' + dmgTxt : '' : dmgTxt}${shipTxt} ${lost ? `We lost ${pl(lost, 'plane')}.` : 'We lost no planes.'}`);
   news.push({ t: T, text: `${u ? u.short : 'US'} raided ${b.short}: ${destroyed + r.cap.lost ? `about ${pl(destroyed + r.cap.lost, 'plane')} destroyed` : 'no planes destroyed'}${outDays && b.airfield ? `, field out ${outDays} days` : ''}${r.hits.length ? `; ${portHits(r)}` : ''}` });
   b.alertT = T; alertBases(b); baseReport(usBook, b, s.name);
   // what is left of the base goes after them: every search plane is sent out, planes follow the strike home, and the bombers are armed within an hour or two
@@ -1159,7 +1172,7 @@ function raidAI(u, dt) {
   }
   if (R.stage === 'strike') {
     if (d > (R.hold && onLegs(u, R.hold) ? 175 : 141)) navMove(u, R.lp || b, u.fast - 3, dt); else keepStation(u, R.hold || (R.hold = { lat: u.lat, lon: u.lon }), dt);
-    if (!daylight(b.lon) && R.strikes && T - u.lastLaunch > 300) { R.stage = 'withdraw'; say(u, `Too late in the day for another strike. Withdrawing from ${b.short}.`, false); }
+    if (!daylight(b.lon) && R.strikes && T - u.lastLaunch > 300) { R.stage = 'withdraw'; say(u, `Too late in the day for another strike. ${u.order.ambush ? `Pulling back from ${b.short} to lie in wait for their carriers` : `Withdrawing from ${b.short}`}.`, false); }
     else if (!daylight(b.lon) && !R.strikes && T - (R.strikeSince ?? T) > 10 * 60) { R.stage = 'withdraw'; say(u, `The day went without a strike at ${b.short}. ${R.holdWhy ? R.holdWhy + ' ' : ''}Withdrawing.`, false); }
     return;
   }
@@ -1169,10 +1182,11 @@ function raidAI(u, dt) {
   // ordered to set a trap afterward: once clear of the base's first answer, the force stays in the area for the carriers they send
   // after it (an area over the base, three hundred miles out; the station, the hunt and the strike are the commander's)
   if (u.order.ambush && d > 250 && u.carriers.some(k => k.dmg < 1) && u.fuel > 0.45) {
-    u.raid = null; setOrder(u, { posture: 'strike', obj: { lat: b.lat, lon: b.lon }, objName: b.short, r: 350, defend: true, hunt: true, ambushUntil: T + 5 * 1440, ambushOf: b.short });
-    say(u, `Clear of ${b.short}. Now the trap: we stay in the area and wait for the carriers they send after us, out of reach of the bombers at ${b.short}. If none come within five days we head home.`, true);
+    u.raid = null; setOrder(u, { posture: 'strike', obj: { lat: b.lat, lon: b.lon }, objName: b.short, r: 350, defend: true, hunt: true, ambushSince: T, ambushUntil: T + 2880, ambushOf: b.short });
+    say(u, `Clear of ${b.short}. Now the trap: we stay in the area and wait for the carriers they send after us, out of reach of land bombers, for as long as the fuel lasts and it looks worth it.`, true);
     return;
   }
+  if (d > 450 && u.order.ambush && u.fuel <= 0.45 && !R.told.home) return endRaid(u, `Clear of ${b.short}, but fuel is too low to lie in wait. Heading for ${afterRaid(u).short}.`);
   if (d > 450) endRaid(u, R.told.home ? null : `Clear of ${b.short}. Heading for ${afterRaid(u).short}.`);
 }
 /* ---------------- what each side believes (sim/intel.js) ---------------- */
@@ -1251,8 +1265,8 @@ const persOf = id => personalityOf(CMDRS[id]?.traits?.length ? CMDRS[id].traits 
 function missionOf(u) {
   const o = u.order, at = BASE[o.base] || HOME;
   switch (o.posture) {
-    case 'strike': return { kind: 'strike', target: u.attackOn && trackById(u.attackOn) ? u.attackOn : { ...o.obj }, r: o.r || 150, area: u.mission, ordered: !!(o.attackOrdered && u.attackOn && u.attackOn === o.attackOn), nimitz: !!o.fromNimitz };
-    case 'raid': return { kind: 'raid', target: o.raidBase, aim: o.aim, ordered: !!(u.raid?.asked && !u.raid.strikes), home: BASE[u.raid?.home || o.home]?.short };
+    case 'strike': return { kind: 'strike', target: u.attackOn && trackById(u.attackOn) ? u.attackOn : { ...o.obj }, r: o.r || 150, area: u.mission, ordered: !!(o.attackOrdered && u.attackOn && u.attackOn === o.attackOn), nimitz: !!o.fromNimitz, lying: !!o.ambushUntil };
+    case 'raid': return { kind: 'raid', target: o.raidBase, aim: o.aim, size: o.size, lure: !!o.ambush, ordered: !!(u.raid?.asked && !u.raid.strikes), home: BASE[u.raid?.home || o.home]?.short };
     case 'screen': return { kind: 'screen', target: o.screenOf };
     case 'support': return { kind: 'support', target: o.screenOf };
     case 'return': return { kind: 'return', target: { lat: at.lat, lon: at.lon }, home: at.short };
@@ -1347,13 +1361,20 @@ function bindHunt(u) {
   if (!tr) { if (o.attackOn) { delete o.attackOn; delete o.attackOrdered; u.attackOn = null; } return; }
   o.attackOn = tr.id; o.attackOrdered = true; u.attackOn = tr.id; o.obj = { lat: tr.pos.lat, lon: tr.pos.lon }; o.objName = tr.kind === 'carriers' ? 'the enemy carriers' : 'the ' + labelOfKind(tr.kind, tr.est).toLowerCase();
 }
+// two days or so before he has to turn for home he says so, once a sortie (the same reckoning as in sim/decide.js: what is left over the way home and the margin, and the share of a day's steaming at which going home is part of the mission)
+function fuelWord(u) {
+  const so = u.sortie || (u.sortie = {}), F = DW.fuel; if (so.dry || u.raid || u.fuel == null || u.order.posture === 'return') return;
+  const h = returnBase(u), left = (u.fuel - gdist(u, h) * F.burn - F.margin - F.bingo * F.burn * 12 * F.horizon) / (F.burn * 24 * 14); if (left > 2.2) return; so.dry = T; if (left < 0.4) return; // (he is about to say that he is going)
+  const n = Math.max(1, Math.round(left)); say(u, `Fuel is getting low. We can stay out here about ${n === 1 ? 'another day' : 'two more days'}, then I head for ${h.short}.`, true);
+}
 export function decideUS(u, event = 'hourly') {
   if (u.inPort || fighting(u)) return null; // under attack: decisions wait until it is over
   if (todo.watch(u)) event = 'orders'; // "if you find their carriers, go for them": what he told us to do if this happened
   if (event === 'hourly' && u.lastDecT != null && T - u.lastDecT < 55) return null; // one considered decision an hour: a contact just decided stands until the next
   u.lastDecT = T;
-  if (u.order.ambushUntil && T > u.order.ambushUntil && !strikes.some(s => s.home === u.id)) { say(u, `Nothing has come out after us from ${u.order.ambushOf || 'the base'} in five days. Heading for ${returnBase(u).short}.`, true); setOrder(u, { posture: 'return', base: returnBase(u).id }); return null; }
-  bindHunt(u);
+  if (u.order.ambushUntil && T > u.order.ambushUntil && !strikes.some(s => s.home === u.id)) { // every morning or so he asks himself whether they are still likely to come
+    u.order.ambushSince ??= T; u.order.ambushUntil = T + 1440; const w = lurking(u); if (w.p < w.least) { say(u, `Nothing has come out after us from ${u.order.ambushOf || 'the base'} in ${NUMS[w.days] || w.days} days, and I doubt it will now. Heading for ${returnBase(u).short}.`, true); setOrder(u, { posture: 'return', base: returnBase(u).id }); return null; } }
+  bindHunt(u); fuelWord(u);
   const rv = routeView(u, event), zv = rv ? null : zoneView(u, event), actor = actorOf(u), d = decide(actor, viewOf(u, { route: rv, zone: zv }), { rnd, event, salt });
   if (u.raid && u.raid.stage === 'strike' && d.option.kind === 'carry_on' && d.trace) { const s = d.trace.whyBody.split(/(?<=\.) /).slice(1).join(' '); if (s) u.raid.holdWhy = s; } // the runner-up's drawback: why he did not strike
   emitTrace(u.id, d.trace); runDecision(u, actor, d); settleRoute(u, rv, d.option); settleZone(u, zv, d.option);
@@ -1443,7 +1464,7 @@ function holdCheck(u) {
   if (d <= R.T - 5) { u.hold = null; launchUS(u, { ref: tr.ref, lat: tr.pos.lat, lon: tr.pos.lon }, `Now within torpedo range of ${whatOf(tr)}. Sending in the torpedo planes as a second wave.`, { mix: { F: 0.2, T: 1 }, wave2: true }); }
 }
 // a decision in one line: what he is about to do, and the reason if it is short; the situation and the rest of the argument are in the full text
-const gist = trace => { const s = (trace.whyBody || trace.why).split(/(?<=[a-z\d]\.) (?=[A-Z])/).find(x => /\b(I|we|We)\b/.test(x)) || trace.why, [a, ...r] = s.replace(/^Unless you say otherwise, /, '').replace(/\.$/, '').split(', because '), w = r.join(', because '), A = a[0].toUpperCase() + a.slice(1); return `${A}${w && A.length + w.length < 125 ? ', because ' + w : ''}.`; };
+const gist = trace => { const s = (trace.whyBody || trace.why).split(/(?<=[a-z\d]\.) (?=[A-Z])/).find(x => /\b(I|we|We)\b/.test(x)) || trace.why, [a, ...r] = s.replace(/^Unless you say otherwise, /, '').replace(/\.$/, '').split(', because '), w = r.join(', because '), A = a[0].toUpperCase() + a.slice(1); return `${A}${w && A.length + w.length < 125 ? ', because ' + w : ''}.`.replace(/^We are heading for (.*), because fuel is low/, 'Heading for $1, fuel is low'); };
 // a decision that needs Nimitz: recommend (and go ahead at the deadline) or ask; the chips stay as they were
 function proposeDecision(u, actor, d) {
   const { option: o, authority: a, trace } = d;
@@ -1622,7 +1643,7 @@ function planIdle() {
   const bases = usBook.tracks.filter(tr => tr.kind === 'base' && BASE[tr.ref.slice(5)]?.owner === 'jp').map(tr => { const b = BASE[tr.ref.slice(5)]; return { id: b.id, short: b.short, pos: { lat: b.lat, lon: b.lon }, est: tr.est, raidedT: b.raidedT, track: intel.ageTrack({ ...tr, est: { ...tr.est } }, T) }; })
     .filter(x => BASE[x.id].airfield + BASE[x.id].port >= 2);
   const areas = Object.fromEntries(Object.entries(AREAS).map(([n, A]) => [n, { ...A, stationName: describePos(A.station) }]));
-  const forecasts = usBook.tracks.filter(tr => tr.forecast).map(tr => ({ id: tr.id, kind: tr.kind, forecast: true, pos: tr.pos, t: tr.t, confidence: tr.confidence, label: tr.label, target: tr.target }));
+  const forecasts = usBook.tracks.filter(tr => tr.forecast && !/^op-hunt-/.test(tr.key)).map(tr => ({ id: tr.id, kind: tr.kind, forecast: true, pos: tr.pos, t: tr.t, confidence: tr.confidence, label: tr.label, target: tr.target })); // (carriers out looking for a raider threaten nothing of ours: a warning to whoever is there, no reason to send anybody)
   const covered = {}; for (const x of US) { const a = x.due?.area || (!x.inPort && x.order.posture !== 'return' && x.mission); if (a) covered[a] = (covered[a] || 0) + x.carriers.filter(k => k.dmg < 1).length; } // our decks out in each area, or waiting in port for a date there
   const res = planMissions(units, priorities, { t: T, areas, bases, tracks: intel.view(usBook, HOME, T, 6000).filter(x => !x.forecast && x.kind !== 'base'), forecasts, covered, threats }, { rnd, salt });
   for (const r of res) {
@@ -1947,7 +1968,7 @@ const defended = b => priorities.some(P => P.aim === 'defend' && AREAS[P.area] &
 function askMeet(b, t, w) {
   const c = { lat: b.lat, lon: b.lon }, station = openWater(gdest(b, 135, 150));
   if (US.some(u => u.due && gdist(BASE[u.due.target], b) < 350 || !u.inPort && u.carriers.some(k => k.dmg < 1) && u.order.obj && u.order.posture !== 'return' && gdist(u.order.obj, b) < 350)) return false; // someone has that water already
-  const forecasts = usBook.tracks.filter(tr => tr.forecast).map(tr => ({ id: tr.id, kind: tr.kind, forecast: true, pos: tr.pos, t: tr.t, confidence: tr.confidence, label: tr.label, target: tr.target }));
+  const forecasts = usBook.tracks.filter(tr => tr.forecast && !/^op-hunt-/.test(tr.key)).map(tr => ({ id: tr.id, kind: tr.kind, forecast: true, pos: tr.pos, t: tr.t, confidence: tr.confidence, label: tr.label, target: tr.target }));
   const can = US.filter(u => u.carriers.some(k => k.dmg < 1) && !openProposal(u) && !u.raid && !u.due && !u.todo && T + gdist(u, station) * 1.15 / Math.max(15, u.cruise) * 60 < t - 360 && u.fuel - gdist(u, station) * 0.00011 * 1.15 > 0.35);
   let best = null; for (const u of can) { // the commanders' own weighing of a mission (planMissions), with this landing as the area to defend
     const r = planMissions([{ actor: actorOf(u), view: { pos: { lat: u.lat, lon: u.lon }, hour: 12, own: ownOf(u), home: { pos: { lat: u.lat, lon: u.lon }, name: '' } } }], [{ area: b.short, aim: 'defend' }], { t: T, areas: { [b.short]: { c, r: 300, station, stationName: b.short } }, bases: [], tracks: intel.view(usBook, HOME, T, 6000).filter(x => !x.forecast && x.kind !== 'base'), forecasts, covered: {} }, { rnd, salt })[0];
@@ -2029,10 +2050,10 @@ function runProbe(p) {
   const b = BASE[p.target]; if (!b) return;
   const fits = strat.seen === p.aim ? ` It fits HYPO's reading that the enemy is ${AIM_SHORT[p.aim]}.` : '';
   if (p.act === 'reinforce') { // our side's view: traffic or a scout may show it
-    const add = { fighter: 9, bomber: (b.airfield || 0) >= 2 ? 9 : 0, patrol: 3 };
+    const add = b.airfield ? { fighter: 9, bomber: b.airfield >= 2 ? 9 : 0, patrol: 3 } : { patrol: 3 }; // no runway: only what lands on the water
     b.air0 = b.air0 || { ...b.air }; for (const k in add) { b.air[k] = (b.air[k] || 0) + add[k]; b.air0[k] = Math.max(b.air0[k] || 0, b.air[k]); }
     b.alertT = T; b.reinforcedT = T; news.push({ t: T, text: `Japanese air reinforcements reach ${b.short}`, minor: true });
-    if (rnd() < 0.6) report('hypo', `Traffic shows fighters, bombers and patrol planes being sent to ${b.short}. The enemy is answering our raids there.`, null, false, true);
+    if (rnd() < 0.6) report('hypo', `Traffic shows ${andList([add.fighter && 'fighters', add.bomber && 'bombers', b.airfield ? 'patrol planes' : 'flying boats'].filter(Boolean))} being sent to ${b.short}. The enemy is answering our raids there.`, null, false, true);
     return;
   }
   if (!(b.owner === 'us' || b.owner === 'allied')) return;
@@ -2067,7 +2088,7 @@ function runProbe(p) {
 const OPNAME = o => (o.revealed.code || o.code).split(' / ')[0];
 function hypoFromPlanner() {
   for (const o of operations) {
-    if (/^(hunt|cover)-/.test(o.id)) continue; // a quick reaction leaves no traffic to read in time
+    if (/^hunt-/.test(o.id)) { hypoHunt(o); continue; } if (/^cover-/.test(o.id)) continue; // (a few cruisers sent at once leave no traffic to read in time)
     const seen = hypoSeen[o.id] || (hypoSeen[o.id] = {}), r = o.revealed, code = r.code;
     if (o.state === 'postponed') { if (seen.code && !seen.postponed) { seen.postponed = T; hypoSay(o.id, `Traffic suggests ${OPNAME(o)} has been put off.`, false); } continue; }
     delete seen.postponed;
@@ -2092,16 +2113,29 @@ function hypoSay(id, text, urgent, short, quiet) {
   hypoMsg[id] = { lines: [`${dateTxt(T)}: ${text}`] }; hypoMsg[id].msg = report('hypo', hypoMsg[id].lines[0], null, urgent, false, { short, quiet });
 }
 // a forecast contact where HYPO expects the carriers: the striking group's leg, or else the first landing
-function placeForecast(o) {
+// carriers sent after a raid of ours: sailing orders in a hurry are often read, a day or two after they have gone; now and then not at all, and the day is off by up to a day and a half
+function hypoHunt(o) {
+  const seen = hypoSeen[o.id] || (hypoSeen[o.id] = {}), b = BASE[o.id.split('-')[1]]; if (o.state !== 'active' && o.state !== 'planned' || !b) return;
+  if (seen.due == null) { if (!JP.some(g => o.groups[g.id] && g.carriers?.length && (g.atSea || g.speed > 1))) return; const r = makeRng((salt * 31 + [...o.id].reduce((a, c) => a * 33 + c.charCodeAt(0) | 0, 7)) >>> 0); /* chances of its own, so that listening in changes nothing else */ seen.due = T + (0.7 + 1.3 * r()) * 1440; seen.miss = r() < HEARD.miss; seen.off = (r() - 0.5) * 2 * HEARD.off * 1440; }
+  const gs = JP.filter(g => o.groups[g.id] && !g.away), n = gs.flatMap(g => g.carriers || []).filter(k => k.dmg < 1).length, arr = gs.flatMap(g => g.itin || []).filter(L => L.op === o.id && /striking/.test(L.role || '')).map(L => L.arrT); if (seen.miss || !n || T < seen.due || !seen.told && !arr.some(t => t > T - 1440)) return;
+  if (!seen.told) { seen.told = T; seen.t = Math.max(T + 720, Math.min(...arr) + seen.off); const near = T + 2160 > seen.t ? 'within a day or so' : `around ${dateTxt(seen.t)}`; hypoSay(o.id, `${upper(n === 1 ? 'one carrier' : `${NUMS[n] || n} carriers`)} may be heading for ${b.short}, ${near}. They would be coming after the ships that raided it. This is an estimate from their radio traffic, not a sighting.`, true, `${upper(n === 1 ? 'one carrier' : `${NUMS[n] || n} carriers`)} may be heading for ${b.short}, ${near}.`); }
+  if (T < seen.t + 1440) placeForecast(o, { at: b, t: seen.t, n });
+}
+const HEARD = { miss: 0.25, off: 1.5 };
+function placeForecast(o, hunt) {
+  if (hunt) return putForecast(o.id, { at: hunt.at, t: hunt.t, gref: true, err: 200, n: hunt.n, label: `Carriers expected near ${hunt.at.short} around ${dateTxt(hunt.t)}`, conf: 0.45 });
   let at = null, t = null, gref = null;
   for (const g of JP) for (const L of g.itin || []) if (L.op === o.id && /striking/.test(L.role || '') && L.arrT > T && (t == null || L.arrT < t)) { at = L.pos; t = L.arrT; gref = g.id; }
   if (!at) { const l = (o.landings || []).find(x => x.t > T); if (!l) return; at = BASE[l.base]; t = l.t; }
   if (!at || t < T) return;
   const ncv = (o.revealed.forces || []).reduce((a, f) => a + f.carriers.length, 0);
-  const ft = intel.forecast(usBook, { key: 'op-' + o.id, lat: at.lat, lon: at.lon, err: 150, t, until: t + 720, est: ncv ? { carriers: ncv } : {}, label: `${OPNAME(o)}: ${gref ? 'carriers' : 'a landing'} expected around ${dateTxt(t)}`, confidence: 0.25 + 0.35 * (o.confidence || 0), target: (o.revealed.objective || [])[0] || null });
+  putForecast(o.id, { at, t, gref, err: 150, n: ncv, label: `${OPNAME(o)}: ${gref ? 'carriers' : 'a landing'} expected around ${dateTxt(t)}`, conf: 0.25 + 0.35 * (o.confidence || 0), target: (o.revealed.objective || [])[0] });
+}
+function putForecast(id, { at, t, gref, err, n, label, conf, target }) {
+  const ft = intel.forecast(usBook, { key: 'op-' + id, lat: at.lat, lon: at.lon, err, t, until: t + 720, est: n ? { carriers: n } : {}, label, confidence: conf, target: target || null });
   let c = contacts.find(x => x.id === ft.id);
-  if (!c) { c = { id: ft.id, ref: 'forecast-' + o.id, src: 'HYPO', forecast: true }; contacts.push(c); hooks.onContact(c); }
-  Object.assign(c, { gref, lat: at.lat, lon: at.lon, err: 150, t, until: t + 720, label: `${gref ? 'Carriers' : 'Landing'} expected ${dateTxt(t)}` });
+  if (!c) { c = { id: ft.id, ref: 'forecast-' + id, src: 'HYPO', forecast: true }; contacts.push(c); hooks.onContact(c); }
+  Object.assign(c, { gref: gref === true ? null : gref, lat: at.lat, lon: at.lon, err, t, until: t + 720, label: `${gref ? 'Carriers' : 'Landing'} expected ${dateTxt(t)}` });
 }
 function removeJP(g) {
   JP.splice(JP.indexOf(g), 1); hooks.onUnitRemoved(g);
@@ -2266,7 +2300,8 @@ function mondayBrief(opening) {
 function supplyDay() {
   for (const b of BASES) { if (b.owner === 'neutral') continue;
     const jp = b.owner === 'jp', mine = x => jp ? x.owner === 'jp' : friendly(x), [own, foe] = jp ? [JP, US] : [US, JP], out = x => !x.inPort && x.state !== 'retire' && !x.away, deck = x => (x.carriers || []).some(k => k.dmg < 1);
-    const f = b.flow = SU.flow({ dmg: b.dmg, own: own.filter(x => out(x) && deck(x) && gdist(x, b) < SU.SP.guardR).length, cv: foe.filter(x => out(x) && deck(x) && gdist(x, b) < SU.SP.carrierR).length, ships: foe.filter(x => out(x) && !x.carriers?.length && !x.invasion && gdist(x, b) < SU.SP.warshipR).length,
+    if (b.dock && T - b.dockT > SU.SP.quayDays * 1440) { b.dock--; b.dockT = T; }
+    const f = b.flow = SU.flow({ dmg: b.dmg, dock: b.dock, own: own.filter(x => out(x) && deck(x) && gdist(x, b) < SU.SP.guardR).length, cv: foe.filter(x => out(x) && deck(x) && gdist(x, b) < SU.SP.carrierR).length, ships: foe.filter(x => out(x) && !x.carriers?.length && !x.invasion && gdist(x, b) < SU.SP.warshipR).length,
       fighters: b.dmg < 2 ? b.air.fighter || 0 : 0, bombers: BASES.reduce((a, x) => a + (x.owner !== 'neutral' && !mine(x) && gdist(x, b) < SU.SP.bomberR ? (fit(x).bomber || 0) + (fit(x).dive || 0) * 0.5 : 0), 0) });
     const was = b.sup ?? 1; b.sup = SU.next(was, f, b);
     b.air0 = b.air0 || { ...b.air }; const up = strikes.filter(s => s.fromBase === b.id && s.landAir);
@@ -2316,7 +2351,7 @@ export function save() {
   return {
     v: 1, T, tlIdx, nextTF, cid, sid, seed: rnd.state(), salt,
     us: US.map(u => pick(u, US_KEYS)), jp: JP.map(g => ({ ...pick(g, JP_KEYS), warned: g.itin.map((L, i) => L.warned ? i : -1).filter(i => i >= 0), itinRaw: g.itin })),
-    bases: BASES.map(b => pick(b, ['id', 'owner', 'airfield', 'port', 'repair', 'fuel', 'garrison', 'dmg', 'dmgT', 'hitT', 'heldT', 'scar', 'scarT', 'air', 'air0', 'pool', 'cool', 'sectors', 'searchR', 'alertT', 'raidedT', 'fight', 'opens', 'aa', 'sup', 'flow', 'supSaid', 'built', 'jobs', 'part', 'radar', 'camps', 'landT', 'ramp'])),
+    bases: BASES.map(b => pick(b, ['id', 'owner', 'airfield', 'port', 'repair', 'fuel', 'garrison', 'dmg', 'dmgT', 'hitT', 'heldT', 'scar', 'scarT', 'dock', 'dockT', 'fireT', 'air', 'air0', 'pool', 'cool', 'sectors', 'searchR', 'alertT', 'raidedT', 'fight', 'opens', 'aa', 'sup', 'flow', 'supSaid', 'built', 'jobs', 'part', 'radar', 'camps', 'landT', 'ramp'])),
     contacts: contacts.map(c => pick(c, ['id', 'ref', 'gref', 'lat', 'lon', 'err', 't', 'until', 'label', 'src', 'course', 'spd', 'forecast'])),
     cmdrs: CMDRS, news: news.slice(-80), deferred: deferred.map(e => ({ base: e.base, c: e.c, t: e.t, tries: e.tries })), jpPending, pendingAir, spareAdm: W.spareAdm || [], gone: W.gone || [], garrT: W.garrT,
     usBook: intel.save(usBook), jpBook: intel.save(jpBook), planner: planner.save(), landings, hypoSeen, lossWatch, strat, elsewhere, marines, verdict, forces: { ...forces, msg: undefined }, bees: { units: bees.units.map(({ askMsg, ...u }) => u), sites: bees.sites },
@@ -2374,11 +2409,11 @@ function orderPhrase0(d, u) {
   const sea = ALLPLACES[n]?.sea, seaN = sea && !/^the /i.test(n) ? `the ${n}` : n;
   if (d.posture === 'patrol') return (/^\d/.test(n) ? `patrol ${n}` : sea ? `patrol ${seaN}` : `patrol around ${n}`) + (lim ? `, staying within ${lim} miles` : '');
   if (d.posture === 'strike' && d.defend && !d.ambushUntil) return `operate around ${n}${lim ? ` within ${lim} miles` : ''}: I choose our station, search for what is coming, and attack their carriers and landings`;
-  if (d.posture === 'strike' && d.hunt && !d.attackOn) return `${at} and go after ${d.hunt === 'ships' ? 'their ships' : 'their carriers'} the moment we find them`;
+  if (d.posture === 'strike' && d.hunt && !d.attackOn && !d.ambushUntil) return `${at} and go after ${d.hunt === 'ships' ? 'their ships' : 'their carriers'} the moment we find them`;
   if (d.posture === 'strike' && d.attackOn && d.attackOrdered && !d.ambushUntil) return `go after ${n}: close to within reach and strike`;
   if (d.posture === 'strike' && !d.ambushUntil) return `${at} and strike the enemy ships we find${lim ? ` within ${lim} miles` : ''}`;
-  if (d.posture === 'raid') return `raid ${n}: run in at night, strike at dawn, then ${d.ambush ? 'pull back and lie in wait for the carriers they send after us' : d.next ? `put in at ${BASE[d.next].short}` : 'pull out'}${d.aim === 'ships' ? '. The ships in port are the target, the field second' : ''}${u && u.raid ? ` (now ${RAID_STAGE[u.raid.stage]})` : ''}`;
-  if (d.posture === 'strike' && d.ambushUntil) return `wait off ${n} for the carriers they send after our raid: I choose our station out of reach of their bombers, search, and strike them when they come`;
+  if (d.posture === 'raid') return `raid ${n}: run in at night, strike at dawn, then ${d.ambush ? 'pull back and lie in wait for the carriers they send after us' : d.next ? `put in at ${BASE[d.next].short}` : 'pull out'}${RAID_SIZES[d.size] ? '. ' + RAID_SIZES[d.size] : ''}${RAID_AIMS[d.aim] ? '. ' + RAID_AIMS[d.aim] : ''}${u && u.raid ? ` (now ${RAID_STAGE[u.raid.stage]})` : ''}`;
+  if (d.posture === 'strike' && d.ambushUntil) return d.defend ? `wait off ${n} for the carriers they send after our raid: I choose our station out of reach of their bombers, search, and strike them when they come` : `lie in wait ${/^\d/.test(n) ? n : 'at ' + n}: search for the carriers they send after our raid, and strike them when they come`;
   if (d.posture === 'screen') return `stay with ${US.find(x => x.id === d.screenOf)?.name || 'the other task force'}`;
   if (d.posture === 'support') { const t = US.find(x => x.id === d.screenOf), S = u && u.order === d && u.support;
     return `support ${t?.name || 'the other task force'}${S && t ? `, keeping station ${stationWords({ ...S, brg: ((S.axis ?? t.hdg) + S.rel + 360) % 360 }, t.short)}` : ' from a station of our own, close enough to help and far enough apart'}`; }

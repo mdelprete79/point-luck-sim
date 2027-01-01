@@ -189,7 +189,7 @@ $('#say').addEventListener('input', () => { const m = $('#say').value.match(/[@&
 const drafts = {};
 function curUnit() { const c = CMDRS[curK()]; return c?.unit ? US.find(u => u.id === c.unit) : null; }
 function getDraft(u) { if (!drafts[u.id]) drafts[u.id] = JSON.parse(JSON.stringify(u.order)); return drafts[u.id]; }
-function draftChanged(u) { const d = drafts[u.id]; if (!d) return false; const o = u.order; return d.posture !== o.posture || d.mergeInto !== o.mergeInto || d.speed !== o.speed || d.r !== o.r || gdist(d.obj, o.obj) > 3 || d.screenOf !== o.screenOf || d.approach !== o.approach || d.via?.name !== o.via?.name || !!d.ambush !== !!o.ambush || d.aim !== o.aim || d.next !== o.next || (d.hunt || '') !== (o.hunt || '') || !!d.defend !== !!o.defend || (d.attackOn || null) !== (o.attackOn || null); } // the trap, the standing attack and the intent are orders too
+function draftChanged(u) { const d = drafts[u.id]; if (!d) return false; const o = u.order; return d.posture !== o.posture || d.mergeInto !== o.mergeInto || d.speed !== o.speed || d.r !== o.r || gdist(d.obj, o.obj) > 3 || d.screenOf !== o.screenOf || d.approach !== o.approach || d.via?.name !== o.via?.name || !!d.ambush !== !!o.ambush || d.aim !== o.aim || d.size !== o.size || d.next !== o.next || (d.hunt || '') !== (o.hunt || '') || !!d.defend !== !!o.defend || (d.attackOn || null) !== (o.attackOn || null); } // the trap, the standing attack and the intent are orders too
 function syncComposer() {
   const rc = CMDRS[S.openThread]; const retired = !!(rc && rc.retiredFrom && !rc.unit); $('#place').hidden = !rc?.unit; $('#say').placeholder = rc?.unit ? 'Orders, or @name' : 'Ask, or @name';
   $('#say').disabled = retired; if (retired) { $('#say').placeholder = `${rc.name} is ashore (lately ${rc.retiredFrom})`; $('#send').disabled = true; return; }
@@ -294,7 +294,7 @@ $('#send').onclick = async () => {
   setOrder(u, d, true); S.placing = false; hint('');
   const c = CMDRS[u.cmdr];
   let reply = `Understood. We'll ${orderPhrase(u.order)}. ${etaText(u, u.order)}`;
-  if (c.trait === 'cautious' && u.fuel < 0.7 && u.order.posture !== 'return') reply += ` Fuel is at ${Math.round(u.fuel * 100)}%, so I would rather not run far.`;
+  if (c.trait === 'cautious' && u.fuel < 0.7 && u.order.posture !== 'return') reply += ` We have used a good part of our fuel, so I would rather not run far.`;
   const id = thinking(k); setTimeout(() => call(post(k, 'them', reply), `Under way for ${u.order.objName}. ${etaText(u, u.order)}`, { reply: id }), 700);
   delete drafts[u.id]; syncComposer();
 };

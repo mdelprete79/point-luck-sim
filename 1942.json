@@ -1412,7 +1412,15 @@
    "fuel": 1,
    "garrison": 1,
    "notes": "Lightly held anchorage in 1942.",
-   "changes": [],
+   "changes": [
+    {
+     "date": "1942-11-20",
+     "owner": "jp",
+     "note": "Airstrip finished on Engebi, a stop for planes on their way south",
+     "airfield": 1,
+     "approx": true
+    }
+   ],
    "approx": true
   },
   {

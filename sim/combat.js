@@ -49,7 +49,8 @@
      cap:{ up, lost, kills, tired, wentLow }, capLowT, survFrac:{F,D,T,B},
      hits:[{ name, type, cls, carrier, bombs, torps, severity:'light'|'damaged'|'crippled'|'sunk',
              catastrophic, deckOut, repair, lostAboard, after:{...}, ref, idx, group }], sunk:[names],
-     base:{ id, warned, destroyed:{fighter,bomber,dive,patrol}, destroyedTotal, before, after, repairDays } }
+     base:{ id, warned, destroyed:{fighter,bomber,dive,patrol}, destroyedTotal, before, after, repairDays,
+       aim: what they were sent for, if anything, dock0, dock: levels of damage to the wharves (port), burnt: share of the stores (fuel) } }
 
    Hits are modelled one for one (each plane that drops rolls its own hit) with severity points, not
    clustered "game hits": a bomb is 1 point, a torpedo 2, and the after-action report can name the
@@ -99,7 +100,10 @@ export const P = {
   // so one strike shuts a small field but only part of a major base; open: the least share of the planes that still fly from a damaged one
   // shelter: what is left of those losses where every plane stands behind a bank of earth (b.shelter, built by the Seabees: BUILD in sim/seabees.js)
   // park: planes a field has places for, times its rating squared; any more stand in the open, and are caught twice as easily
-  base: { park: 18, expo: { radar: 0.04, warned: 0.08, surprised: 0.45 }, shelter: 0.35, power: 40, dmg: [10, 30, 70], spread: 0.5, open: 0.5, repairDays: 3, shipShare: 0.5 },
+  base: { park: 18, expo: { radar: 0.04, warned: 0.08, surprised: 0.45 }, shelter: 0.35, power: 40, dmg: [10, 30, 70], spread: 0.5, open: 0.5, repairDays: 3, shipShare: 0.5,
+    // what the raid was told to go for (target.aim): the share of the bombs for ships lying there, and of the rest the share for the wharves (port) or the stores (fuel); everything else falls on the field.
+    // quay: bomb weight for each level of damage to the wharves, more for a bigger port (each further point of it), dump: [the most of a base's stores one raid can burn, the bomb weight that gets two thirds of that, more of it for each point of fuel]
+    aims: { ships: { ships: 0.85 }, field: { ships: 0.1 }, port: { ships: 0.15, works: 0.85 }, fuel: { ships: 0.1, works: 0.85 } }, quay: [6, 18, 42], quayPort: 0.2, dump: [0.75, 22, 0.25] },
   // strafing: the escorts nobody is left to fight go down with their guns. free: the share of them that does; quiet: what each takes off the guns' fire
   // (a field's; the screen's, for the torpedo planes behind them), at most hush; planes: how many each burns on a field [warned, surprised], at most
   // share of those standing there; risk: their own chance of being hit, against what a torpedo plane's is
@@ -294,7 +298,7 @@ export function resolveAttack(a) {
   const shipsInPort = isBase && (tg.anchored || []).some(g => hulls(g).length);
   const els = a.planes.filter(p => p.n > 0).map(p => {
     const ty = T[p.type]; let kind = ty.kind;
-    if (p.role === 'level' || (isBase && kind === 'T' && !shipsInPort)) kind = 'B'; // torpedo planes bomb the field unless there are ships to torpedo
+    if (p.role === 'level' || (isBase && kind === 'T' && (!shipsInPort || tg.aim && tg.aim !== 'ships'))) kind = 'B'; // torpedo planes carry bombs unless there are ships to torpedo and nothing ashore is what they were sent for
     if (p.role === 'torpedo' && kind === 'B') kind = 'T';
     const skill = p.skill ?? (a.land && side === 'us' && kind !== 'B' ? (d < P.day.fdo ? P.skill.landUS[0] : P.skill.landUS[1]) : 1);
     return { ...p, ty, kind, skill, role: p.role || (kind === 'B' && ty.kind === 'T' ? 'level' : ty.kind === 'B' && kind === 'T' ? 'torpedo' : null), shots: [] }; // shots: who went for which ship, and how many hit
@@ -335,7 +339,7 @@ export function resolveAttack(a) {
   else if ((tg.anchored || []).length) {
     const list = tg.anchored.flatMap(g => hulls(g).map(h => ({ ...h, grp: g })));
     if (list.length) {
-      const share = tg.shipShare ?? P.base.shipShare;
+      const share = P.base.aims[tg.aim]?.ships ?? P.base.shipShare;
       const atShips = bombers.map(e => ({ ...e, drop: e.kind === 'T' ? e.drop : Math.round(e.drop * share) }));
       toBase = bombers.map((e, i) => ({ ...e, drop: e.drop - atShips[i].drop }));
       bombTargets(atShips, list, false, rnd, tally, aim);
@@ -351,7 +355,7 @@ export function resolveAttack(a) {
   // base damage and aircraft caught on the ground
   let baseRes = null;
   if (isBase) {
-    const b = tg.base, W = toBase.reduce((s, e) => s + e.drop * (e.ty.w || 1), 0), power = Math.min(1, W / P.base.power);
+    const b = tg.base, all = toBase.reduce((s, e) => s + e.drop * (e.ty.w || 1), 0), works = P.base.aims[tg.aim]?.works || 0, on = all * works, W = all - on, power = Math.min(1, W / P.base.power);
     const expo = (!tg.warned ? P.base.expo.surprised : b.radar ? P.base.expo.radar : P.base.expo.warned) * (1 + crowd(b)), bank = b.shelter ? P.base.shelter : 1, destroyed = {}; let tot = 0;
     for (const k of ['fighter', 'bomber', 'dive', 'patrol']) {
       const onGround = Math.max(0, (b.air[k] || 0) - (k === 'fighter' ? cap0 : 0));
@@ -362,6 +366,9 @@ export function resolveAttack(a) {
       for (const k in left) { const m = Math.min(left[k], q, Math.ceil(q * left[k] / (all || 1))); destroyed[k] += m; q -= m; } }
     const add = P.base.dmg.filter(x => W >= x * (1 + P.base.spread * Math.max(0, (b.airfield || 0) - 1))).length, after = Math.min(3, (b.dmg || 0) + add);
     baseRes = { id: b.id, warned: !!tg.warned, weight: Math.round(W), destroyed, destroyedTotal: tot, before: b.dmg || 0, after, repairDays: after * P.base.repairDays };
+    if (tg.aim) baseRes.aim = tg.aim;
+    if (tg.aim === 'port') { baseRes.dock0 = b.dock || 0; baseRes.dock = Math.min(3, baseRes.dock0 + P.base.quay.filter(x => on >= x * (1 + P.base.quayPort * Math.max(0, (b.port || 0) - 1))).length); } // the wharves, cranes and lighters: what comes in by sea (flow in sim/supply.js)
+    if (tg.aim === 'fuel') { const [most, half, more] = P.base.dump; baseRes.burnt = Math.min(0.95, most * (1 - Math.exp(-on / (half * (1 + more * (b.fuel || 0))))) * (0.75 + 0.5 * rnd())); } // the share of its stores
   }
   // totals
   const sent = zero(), lost = zero(), dropped = zero(); let lostPre = 0, lostPost = 0;

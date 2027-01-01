@@ -7,6 +7,7 @@ const AI_TIMEOUT_MS = 90000; // the model thinks before it writes, and an order 
 const RATE_LIMIT_COOLDOWN_MS = 20000;
 const HISTORY_TURNS = 14;
 const PEARL = { lat: 21.35, lon: -157.95, name: 'Pearl Harbor' };
+const RAID_AIMS = ['ships', 'field', 'port', 'fuel'], RAID_SIZES = ['light', 'heavy'];
 const POSTURES = ['patrol', 'strike', 'raid', 'screen', 'support', 'return', 'port'];
 const AIMS = ['defend', 'raid'];
 const MAX_PRIORITIES = 4;
@@ -149,7 +150,7 @@ function orderRules(s, P, ctx) {
   L.push(`Orders: call issue_order once for each task force he gives an order to (${own ? 'force left out = your own; another only when his words are for that force or its admiral' : 'force = its id'}${others ? `: ${others}` : ''}). An admiral, "Enterprise" or "the big E" stands for the task force that has him or her. The commander of another force acknowledges by himself. The orders are a LIST, carried out in turn: "raid Kwajalein, then refuel at Pearl and cover Midway from the 3rd" = [raid Kwajalein; port Pearl Harbor; strike defend Midway with on]. Each begins when the one before is over: a raid when it is flown, a port when the force is in, fuelled and mended. A patrol, strike, screen or support has no end of its own: when something follows, give it days or until if he did (else it lasts three days). on = the day he wants it (a raid strikes that dawn; for the rest she is there by that day; she waits, then sails in time), so "patrol off Midway and hit Wake on the 10th" needs no until. meet = wait until that force has joined before starting (order that force to come, or to stay with this one, FIRST). Dates as YYYY-MM-DD in 1942; "the 3rd" is the next 3rd to come.`);
   L.push(`Present orders and what is to follow are in ${own ? 'unit.order and ' : ''}otherUnits[].orders. A new list REPLACES all of it. "No, make that Truk", "skip Midway": send the whole list again as it should now be. "After that...", "when you are done there...": add true, with only what comes after. No call for a mere question or a repeat of present orders.`);
   L.push(`If: ifs is for what may happen on the way: "if you find carriers go for them" = when carriers, do attack (resume true if he wants the rest carried on where it was left: "go for them first"); "if they spot you, call it off" = spotted, home; "come home if anyone is hit" = damaged, home; "come home at half fuel" = fuel with fuel 50, home. "Search off Wake three days, if nothing turns up hit Marcus" is a list: strike with days 3, then the raid. ifs alone, without orders, leaves present orders as they are. No other condition can be watched for: say so. Unless he says otherwise commanders already launch at what they find, break off when the odds are bad and turn home for fuel; do not add that.`);
-  L.push(`Postures. raid: "raid", "hit", "strike", "bomb" a named ENEMY base (in there by night, strike at dawn, out again); needs that base. target ships = the ships lying in that port ("sink the ships at Truk"; no port named: the base raided last). ambush true = afterwards lie in wait for the carriers they send ("raid X, then set a trap"). strike: enemy ships at sea. target carriers = their carriers, no objective; target surface = other ships ("the cruiser force", "that convoy", "the ships near X"), never a patrol. strike with defend true and a place = an intent for it: "cover", "defend", "stop the landing at", "keep them off", "your call around" X. patrol: "patrol", "search", "hold at", "wait at" a place. screen: "stay with", "join", "escort", "meet" a force (screenOf); with merge true "combine with", "merge with" her. support: "support", "back up", "cover" a FORCE from a station near it. return: home, or to the friendly base named ("go to X", "somewhere safe", "come back"; no objective = the nearest port with oil). port: "put in at", "refuel at", "stay at" X, a friendly base.`);
+  L.push(`Postures. raid: "raid", "hit", "strike", "bomb" a named ENEMY base (in there by night, strike at dawn, out again); needs that base. target = what there he wants hit, only if he says: ships = those lying in that port ("sink the ships at Truk"; no port named: the base raided last), field = airstrip, hangars, planes on the ground, port = docks and wharves, fuel = tanks, dumps, stores. size light = about half the bombers, one strike, the rest kept for carriers ("light raid", "just enough to draw them out"); heavy = everything, twice if the day allows. One target a raid; guns, troops or a radio station cannot be a target: say so. ambush true = afterwards lie in wait for the carriers they send ("raid X, then set a trap"); once it is his job it stays so for the next raid, unless a port is named for afterwards. strike: enemy ships at sea. target carriers = their carriers, no objective; target surface = other ships ("the cruiser force", "that convoy", "the ships near X"), never a patrol. strike with defend true and a place = an intent for it: "cover", "defend", "stop the landing at", "keep them off", "your call around" X. patrol: "patrol", "search", "hold at", "wait at" a place. screen: "stay with", "join", "escort", "meet" a force (screenOf); with merge true "combine with", "merge with" her. support: "support", "back up", "cover" a FORCE from a station near it. return: home, or to the friendly base named ("go to X", "somewhere safe", "come back"; no objective = the nearest port with oil). port: "put in at", "refuel at", "stay at" X, a friendly base.`);
   L.push(`Places: any in SITUATION.places, or a reported contact's lat/lon. By distance and direction ("70 miles SE of Wake") = place with miles and bearing (north 0, east 90, south 180, west 270). "Pull back east", "retire 200 miles north" = patrol with place "here", miles and bearing (200 miles if he gives none). approach and via only if he names them.`);
   L.push(`Tactics are the commander's: when to launch, what with, the route. If he orders those ("send only the dive bombers"), say it is the commander's call. "Ask me first" = initiative ask (he asks before anything outside his orders, but not before launching within them: say so); "use your own judgment" = free.`);
   return L;
@@ -222,8 +223,8 @@ function normOrder(input, snap) {
   let i = input || {};
   if (!i.objective && (i.place || isFinite(i.lat) && isFinite(i.lon) && i.lat != null)) i = { ...i, objective: i.place && i.miles && i.bearing != null ? { relative: { place: i.place, miles: i.miles, bearing: i.bearing } } : { ...(i.place ? { place: i.place } : {}), ...(i.lat != null && i.lon != null ? { lat: i.lat, lon: i.lon } : {}) } }; // the tool is flat: the runtime refuses, whole call and all, a schema nested deeper than 8
   let posture = String(i.posture || '').toLowerCase();
-  if (i.target === 'ships' && posture === 'strike') posture = 'raid'; // the ships in a port are attacked by a raid on the port
-  if (i.target === 'ships' && posture === 'raid' && !(i.objective && (i.objective.place || i.objective.name)) && snap?.unit?.lastRaid) i = { ...i, objective: { place: snap.unit.lastRaid } };
+  if (RAID_AIMS.includes(i.target) && posture === 'strike') posture = 'raid'; // what lies in a port is attacked by a raid on the port
+  if (RAID_AIMS.includes(i.target) && posture === 'raid' && !(i.objective && (i.objective.place || i.objective.name)) && snap?.unit?.lastRaid) i = { ...i, objective: { place: snap.unit.lastRaid } };
   if (!POSTURES.includes(posture)) throw new Error('posture must be patrol, strike, raid, screen, support, return or port');
   const o = { posture };
   if (i.objective && posture !== 'screen' && posture !== 'support') {
@@ -249,7 +250,8 @@ function normOrder(input, snap) {
   }
   if (posture === 'raid' && i.ambush) o.ambush = true;
   if (posture === 'raid' && i.then) { const p = resolvePlace(i.then, snap); if (p && FRIENDLY_OWNERS.has(p.owner)) o.then = p.name; }
-  if (posture === 'raid' && i.target === 'ships') o.target = 'ships';
+  if (posture === 'raid' && RAID_AIMS.includes(i.target)) o.target = i.target;
+  if (posture === 'raid' && RAID_SIZES.includes(i.size)) o.size = i.size;
   if (posture === 'strike' && i.target === 'surface') o.target = 'surface';
   else if (posture === 'strike' && i.defend && o.objective) o.defend = true;
   else if (posture === 'strike' && (i.target === 'carriers' || (o.objective && /\b(carriers?|enemy|kido|contact|force)\b/i.test(String(o.objective.name || o.objective.place || ''))))) { o.target = 'carriers'; delete o.objective; }
@@ -330,7 +332,8 @@ function buildTools(cmdrId, ctx, state) {
             until: { type: 'string', description: 'YYYY-MM-DD: when it ends' },
             days: { type: 'number', description: 'how long, from arrival' },
             meet: { type: 'string', description: 'id of a task force to wait for before starting' },
-            target: { type: 'string', enum: ['carriers', 'surface', 'ships'], description: 'strike: carriers (no objective) or surface (other ships at sea); raid: ships (those in that port)' },
+            target: { type: 'string', enum: ['carriers', 'surface', ...RAID_AIMS], description: 'strike: carriers (no objective) or surface (other ships at sea); raid, if he names one: ships (in that port), field, port (docks), fuel' },
+            size: { type: 'string', enum: RAID_SIZES, description: 'raid, if he says so' },
             defend: { type: 'boolean', description: 'strike at a place: his intent for it, the station is the commander\'s' },
             ambush: { type: 'boolean', description: 'raid: then lie in wait for their carriers' },
             screenOf: { type: 'string', description: 'screen, support: id of the other task force' },
@@ -958,6 +961,17 @@ function shipsParse(t, snap) {
   if (p ? FRIENDLY_OWNERS.has(p.owner) || !p.owner || p.owner === 'neutral' : !last || !/\b(port|harbou?r|anchorage)\b/.test(t)) return null;
   return { posture: 'raid', objective: { place: p ? p.name : last }, target: 'ships' };
 }
+// how large a raid, and what in the place to hit: sets them on the order, and returns what he said that cannot be followed, in the commander's words
+const AIM_WORDS = { ships: /\b(ships?|shipping|anchorage|harbou?r(?! facilities))\b/, port: /\b(docks?|dockyards?|whar(f|ves)|piers?|jett(y|ies)|cranes|the port|(port|harbou?r) facilities)\b/, fuel: /\b(fuel (dumps?|tanks?|depots?|stores|supply|supplies)|(the|their) fuel(?! (is|gets|falls|runs|drops))|oil( tanks?)?|tank farm|tanks|dumps?|depots?|stores|supplies)\b/, field: /\b(air ?fields?|air ?strips?|runways?|hangars?|air ?base|aerodromes?|(planes|aircraft|bombers|fighters) on the (ground|field)|parked (planes|aircraft)|seaplanes|flying boats)\b/ }, AIM_NAMES = { ships: 'the ships', port: 'the docks', fuel: 'the fuel', field: 'the airfield' };
+function raidWords(t, order) {
+  const said = Object.entries(AIM_WORDS).map(([k, rx]) => [k, t.search(rx)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).map(x => x[0]), no = t.match(/\b(troops?|garrison|barracks|guns?|batter(y|ies)|radar|radio( station)?|headquarters|hq|town)\b/), out = [];
+  if (said[0]) order.target = said[0];
+  if (/\b(light(ly)?|small|limited|partial|half|just enough)\b|\b(hold|keep) (some|the rest|half|most)\b/.test(t)) order.size = 'light'; else if (/\b(heavy|heavily|full|all[- ]out|maximum|max|everything|all (your|our|the) (planes|bombers)|with all)\b/.test(t)) order.size = 'heavy';
+  if (said[1]) out.push(`I can give the crews one main target, so it is ${AIM_NAMES[said[0]]}.`);
+  if (no && !said[0]) out.push(`I cannot send them for the ${no[1]} alone: it is a raid on the whole base.`);
+  if (/\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t|tember)?|oct(ober)?|nov(ember)?|dec(ember)?) \d|\b(tomorrow|tonight|(mon|tues|wednes|thurs|fri|satur|sun)day)\b/.test(t)) out.push('I cannot promise the day: we go in at the first dawn we can.');
+  return out.join(' ');
+}
 function localParse(t, snap) {
   const hits = findHits(t, snap).filter(h => h.type !== 'enemy');
   const u = snap.unit || {};
@@ -1217,7 +1231,7 @@ function orderReply(cmdrId, r, snap, order) {
   const P = cmdrInfo(cmdrId, snap);
   let s = `Understood, Admiral. We'll ${noDot(String(r.summary || 'carry out your orders').replace(/;\s*ETA\s*/i, '. ETA '))}.`.replace(/\.\./g, '.');
   const u = snap && snap.unit;
-  if (P.cautious && u && u.fuelPct < 70 && order && order.posture !== 'return' && order.posture !== 'port') s += ` Fuel is at ${Math.round(u.fuelPct)} percent, so I would rather not run far.`;
+  if (P.cautious && u && u.fuelPct < 70 && order && order.posture !== 'return' && order.posture !== 'port') s += ` We have used a good part of our fuel, so I would rather not run far.`;
   return s;
 }
 function refusalReply(err) {
@@ -1290,15 +1304,15 @@ async function fallback(cmdrId, text, ctx, fallbackParse) {
         if (d.posture === 'raid') order = d.objName ? { posture: 'raid', objective: { place: d.objName } } : { needPlace: true, posture: 'raid' };
       }
     }
-    if (!order) order = localParse(t, snap);
+    if (!order) order = localParse(t, snap); let odd = '';
     if (order && order.needPlace) return order.posture === 'raid' ? 'Which enemy base do you want raided, Admiral?' : 'Which base, Admiral?';
     if (order && ['raid', 'strike', 'patrol', 'return'].includes(order.posture)) Object.assign(order, approachParse(t, snap));
     if (order && order.speed == null && order.posture) { const k = t.match(/\b(\d{1,2})\s*(?:knots|kts?|kn)\b/); const sp = k ? +k[1] : /\b(max(imum)? speed|best speed|top speed|flank|full speed|all speed|full steam)\b/.test(t) ? 'fast' : /\b(economical|economy|slow(ly)?|save fuel)\b/.test(t) ? 'economy' : null; if (sp != null) order.speed = sp; }
-    if (order && order.posture === 'raid') { try { const sp = order.speed, am = /\b(trap|ambush|draw (them|their carriers|the enemy)|lure|lie in wait|wait for (their|the enemy) carriers)\b/.test(t); order = normOrder(order, snap); if (sp != null && order.speed == null) order.speed = sp; if (am) order.ambush = true; if (/\b(ships?|shipping|anchorage|harbou?r)\b/.test(t)) order.target = 'ships'; if (next) order.then = next; } catch (e) { return refusalReply(errText(e)); } }
+    if (order && order.posture === 'raid') { try { const sp = order.speed, am = /\b(trap|ambush|draw (them|their carriers|the enemy)|lure|lie in wait|wait for (their|the enemy) carriers)\b/.test(t); order = normOrder(order, snap); if (sp != null && order.speed == null) order.speed = sp; if (am) order.ambush = true; odd = raidWords(t, order); if (next) order.then = next; } catch (e) { return refusalReply(errText(e)); } }
     if (order) {
       try {
         const r = (await ctx.issueOrder(cmdrId, order)) || {};
-        return r.ok ? orderReply(cmdrId, r, snap, order) : refusalReply(r.error);
+        return r.ok ? orderReply(cmdrId, r, snap, order) + (odd ? ' ' + odd : '') : refusalReply(r.error);
       } catch (e) { return refusalReply(errText(e)); }
     }
   }

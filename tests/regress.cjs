@@ -28,7 +28,7 @@ const SCRIPT = `(async () => {
   const srv = await require(require('path').join(__dirname, '..', 'tests', 'serve.cjs'))(); const PORT = srv.address().port;
   const b = await chromium.launch({ ...(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const rows = [];
-  for (let seed = 1; seed <= N; seed++) {
+  for (let seed = +(process.env.FROM || 1); seed < +(process.env.FROM || 1) + N; seed++) {
     const p = await b.newPage({ viewport: { width: 800, height: 600 } });
     p.on('pageerror', e => console.log('PAGEERR', seed, e.message));
     await p.route('**/*', r => { const u = r.request().url(); const m = u.match(/three@0\.160\.0\/(.*)$/); if (m) return r.fulfill({ body: fs.readFileSync(path.join(root, m[1])), contentType: 'application/javascript' }); if (u.startsWith('http://localhost')) return r.continue(); return r.abort(); });

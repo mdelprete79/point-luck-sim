@@ -59,7 +59,8 @@ import { describe, identity } from './intel.js';
 
 /* ================= every weight in one table ================= */
 export const W = {
-  value: { cvSunk: 6, cvOut: 3.5, cvLight: 0.6, cvl: 0.5, ship: 0.6, plane: 0.06, bomber: 0.1, field: 0.3, works: 0.1, // enemy losses; works: added to a step of damage for each construction battalion believed at work there (a raid sets it back)
+  value: { cvSunk: 6, cvOut: 3.5, cvLight: 0.6, cvl: 0.5, ship: 0.6, plane: 0.06, bomber: 0.1, field: 0.3, stores: 0.9, // stores: all of a base's stores burnt; a level of damage to its wharves counts like one to its field
+            works: 0.1, // enemy losses; works: added to a step of damage for each construction battalion believed at work there (a raid sets it back)
            ownCV: { us: 7, jp: 6 }, ownCVout: 0.5, ownShip: 0.5, ownPlane: { us: 0.08, jp: 0.07 },      // our losses
            patrol: 0.3, raid: 0.5, invade: 0.9, cover: 2 }, // cover: a carrier force covering its own side's landing (a third of a carrier: the operation rides on it)          // being on station; a raid carried out (beyond what it destroys); a landing force pressing on to its beach
   recover: { share: 0.3, soft: 15 }, // planes aloft: share of a strike lost when it comes back past its fuel; nm over which that softens
@@ -117,7 +118,7 @@ export const W = {
   urgency: { gain: 3, actNow: 0.85, propose: 0.4, brief: 0.25 },
   deadline: [120, 30],      // minutes before a judgment proposal goes ahead, at low and high urgency
   cooldown: { declined: 12, approved: 12, done: 72, briefed: 24 * 7, open: 6 }, // hours
-  raid: { idle: 0.25, resurprise: 0.6, patrolSee: 20, hold: 24, holdCost: 0.25, learn: 0.6, standoff: 60, launchAt: 140, chances: 0.8, window: 6 },
+  raid: { size: { light: 0.5, heavy: 1 }, idle: 0.25, resurprise: 0.6, patrolSee: 20, hold: 24, holdCost: 0.25, learn: 0.6, standoff: 60, launchAt: 140, chances: 0.8, window: 6 },
             // resurprise: odds a second approach goes unseen, falling with the base's search planes (x exp(-patrol / patrolSee));
             // holdCost: share of the value lost by a day's delay; learn: weight of the last strike's real losses; standoff: nm beyond the
             // base's bomber radius to wait out a hold; chances: attacks a raider expects on the day of its strike (the run in, perhaps the pull out; measured: bombers find her in six or seven raids on a major base in ten); window: hours of daylight
@@ -215,10 +216,10 @@ const flight = flightH; // hours out, attack and back at 140 knots
 
 /* ================= expected effects, from combat.js itself ================= */
 // a believed force as a combat.js target (anchored: believed fleets lying at the base, as fleet targets)
-function targetOf(tr, def, warned, anchored = [], share) {
+function targetOf(tr, def, warned, anchored = [], aim) {
   const e = tr.est || {};
-  if (tr.kind === 'base') return { kind: 'base', warned, ...(share ? { shipShare: share } : {}), anchored: anchored.map(f => ({ carriers: f.carriers, ships: f.ships })),
-    base: { air: { fighter: e.fighters || 0, bomber: e.bombers || 0, dive: e.dive || 0, patrol: e.patrol || 0 }, dmg: e.dmg || 0, airfield: e.airfield ?? 2 } };
+  if (tr.kind === 'base') return { kind: 'base', warned, ...(aim ? { aim } : {}), anchored: anchored.map(f => ({ carriers: f.carriers, ships: f.ships })),
+    base: { air: { fighter: e.fighters || 0, bomber: e.bombers || 0, dive: e.dive || 0, patrol: e.patrol || 0 }, dmg: e.dmg || 0, airfield: e.airfield ?? 2, port: e.port ?? 2, fuel: 1 } };
   const n = tr.kind === 'carriers' ? Math.max(1, e.carriers ?? 1) : 0, A = AIR[def];
   const fPer = e.fighters != null ? e.fighters / n : A.F, bPer = e.bombers != null ? e.bombers / n : A.D + A.T, dShare = A.D / (A.D + A.T);
   const carriers = Array.from({ length: n }, (_, i) => ({ n: 'cv' + i, type: 'CV', f: Math.round(fPer), d: Math.round(bPer * dShare), t: Math.round(bPer * (1 - dShare)), dmg: 0, hits: 0 }));
@@ -238,9 +239,12 @@ function enemyValue(r) {
     if (h.carrier) { const m = h.type === 'CVL' ? V.cvl : 1; v += m * (h.severity === 'sunk' ? V.cvSunk : h.severity === 'light' ? V.cvLight : V.cvOut); if (h.severity !== 'light') out++; }
     else { v += V.ship * (CP.target.value[h.type] || 1) * (/^A[PK]/.test(h.type) ? W.transport : 1) * (h.severity === 'sunk' ? 1 : h.severity === 'damaged' ? 0.4 : 0.1); if (h.severity !== 'light') ships++; }
   }
-  if (r.base) { const d = r.base.destroyed; v += (d.bomber + d.dive) * V.bomber + (d.fighter + d.patrol) * V.plane + (r.base.after - r.base.before) * V.field; }
+  if (r.base) { const d = r.base.destroyed; v += (d.bomber + d.dive) * V.bomber + (d.fighter + d.patrol) * V.plane + (r.base.after - r.base.before + (r.base.dock || 0) - (r.base.dock0 || 0)) * V.field + (r.base.burnt || 0) * V.stores; }
   return { v, out, ships, destroyed: r.base ? r.base.destroyedTotal : 0 };
 }
+// the planes of a raid of the size he was told: a light one sends about half and keeps the rest ready for carriers (to any other target he sends what he likes)
+const partOf = (ctx, tr) => ctx.mission.kind === 'raid' && tr?.ref === 'base:' + ctx.mission.target ? W.raid.size[ctx.mission.size] ?? 1 : 1;
+const sized = (ctx, tr, mix) => { const k = partOf(ctx, tr); return k === 1 ? mix : { F: mix.F * k, D: mix.D * k, T: mix.T * k }; };
 // planes as the attacker's commander expects them to perform: level bombing against ships at sea at the doctrine rate
 const believedPlanes = (planes, target) => target.kind === 'fleet' || (target.anchored || []).length
   ? planes.map(p => (CP.types[p.type]?.kind === 'B' && p.role !== 'torpedo') ? { ...p, skill: (p.skill ?? 1) * W.belief.level } : p) : planes;
@@ -275,7 +279,7 @@ function strikeEffect(ctx, tr, planes, warned, joint = 0) {
   const anchored = tr.kind === 'base' ? ctx.tracks.filter(x => !x.forecast && x.kind !== 'base' && (x.spd ?? 10) < 1 && gdist(x.pos, tr.pos) <= 30 + (x.err || 0) * 0.5) : [];
   const acc = { v: 0, lost: 0, out: 0, ships: 0, destroyed: 0, sent, kinds: {} };
   for (const { kind, p } of tr.kind === 'base' ? [{ kind: 'base', p: 1 }] : identity(tr)) {
-    const t2 = asKind(tr, kind), target = targetOf(t2, ctx.enemy, warned, anchored.map(x => targetOf(x, ctx.enemy, false)), ctx.mission.aim === 'ships' && tr.ref === 'base:' + ctx.mission.target ? 0.85 : 0);
+    const t2 = asKind(tr, kind), target = targetOf(t2, ctx.enemy, warned, anchored.map(x => targetOf(x, ctx.enemy, false)), tr.ref === 'base:' + ctx.mission.target ? ctx.mission.aim : null);
     const key = `s|${ctx.side}|${ctx.t >> 10}|${tr.id}|${kind}|${JSON.stringify(t2.est)}|${(t2.spd ?? 10) >= 1}|${anchored.map(x => x.id + x.kind).join(',')}|${warned}${ctx.mission.aim || ''}${joint ? 'j' + r1(joint) : ''}|${planes.map(p => p.type + p.n + (p.role || '')).join(',')}`;
     const e = expect(ctx, key, { t: ctx.t, side: ctx.side, land: ctx.land, joint, planes: believedPlanes(planes, target), target },
       r => { const ev = enemyValue(r); return { v: ev.v + (r.base ? (r.base.after - r.base.before) * W.value.works * (t2.est?.works || 0) : 0), out: ev.out, ships: ev.ships, destroyed: ev.destroyed, lost: r.lost.F + r.lost.D + r.lost.T + r.lost.B }; }, `s|${tr.id}|${kind}|${warned}`);
@@ -461,7 +465,7 @@ function strikeOptions(ctx, tr) {
     return cl(look / Math.max(look, W.drift.sight + drift), W.drift.floor, 1);
   };
   const mk = (kind, mix, extra = {}) => {
-    const planes = cvPlanes(ctx, mix, tr, extra.closeTo != null), J = tr.kind === 'base' ? { ratio: 0 } : together(ctx, tr, planes, extra.closeTo == null ? d : null), eff = strikeEffect(ctx, tr, planes, warned, J.ratio);
+    mix = sized(ctx, tr, mix); const planes = cvPlanes(ctx, mix, tr, extra.closeTo != null), J = tr.kind === 'base' ? { ratio: 0 } : together(ctx, tr, planes, extra.closeTo == null ? d : null), eff = strikeEffect(ctx, tr, planes, warned, J.ratio);
     if (J.n) extra = { ...extra, beside: J.f, spares: Math.max(0, strikeEffect(ctx, tr, planes, warned).lost - eff.lost) * Math.min(2, J.n / Math.max(1, eff.sent)) }; // what our going in saves of his planes
     const rf = reachFind(mix, extra.closeTo ?? d, extra.H || 0, extra.closeNm ? W.runIn.kn * flight(d) * W.runIn.credit : 0);
     return { kind, ...base, findP: tr.kind === 'base' ? 1 : findP * rf * W.findCal, reachFind: r1(rf), mix, planes, eff, d, ...extra };
@@ -705,7 +709,7 @@ function tfOptions(ctx) {
   // his own raid: an enemy base within reach, looked at once a morning when nothing of theirs is about (his leash decides
   // whether he asks, proposes or goes ahead and reports)
   if (ctx.ops.length && ev === 'hourly' && ctx.hour >= W.initiative.hour[0] && ctx.hour < W.initiative.hour[1] && !ctx.threats.some(x => x.kind === 'carriers' && !x.forecast)
-    && ['patrol', 'strike'].includes(m.kind) && !m.ordered && ctx.actor.type !== 'base' && ctx.sustain > 0.4 && !ctx.carriers.some(k => k.dmg > 0)) {
+    && ['patrol', 'strike'].includes(m.kind) && !m.ordered && !m.lying && ctx.actor.type !== 'base' && ctx.sustain > 0.4 && !ctx.carriers.some(k => k.dmg > 0)) {
     const cands = ctx.tracks.filter(tr => tr.kind === 'base' && !tr.forecast && tr.d < W.initiative.reach && (tr.est.airfield ?? 1) + (tr.est.port ?? 1) >= 1).map(tr => {
       const trc = { ...tr, d: W.raid.launchAt }, eff = strikeEffect(ctx, trc, cvPlanes(ctx, { F: 1 - ctx.keep, D: 1, T: 1 }), false);
       return { tr: trc, eff, v: eff.v + W.value.raid };
@@ -721,21 +725,21 @@ function tfOptions(ctx) {
     const bt = ctx.tracks.find(tr => tr.kind === 'base' && tr.ref === 'base:' + m.target);
     if (ev === 'spotted' && !R.strikes && bt) {
       out.length = 0;
-      const now = strikeEffect(ctx, bt, cvPlanes(ctx, { F: 1 - ctx.keep, D: 1, T: 1 }), true), tm = raidTiming(ctx, bt, R);
+      const now = strikeEffect(ctx, bt, cvPlanes(ctx, sized(ctx, bt, { F: 1 - ctx.keep, D: 1, T: 1 })), true), tm = raidTiming(ctx, bt, R);
       out.push({ kind: 'press_on', target: bt.id, tr: bt, eff: now, findP: 1, raidV: W.value.raid, timing: tm });
-      if (!(R.holds > 0)) { const later = strikeEffect(ctx, bt, cvPlanes(ctx, { F: 1 - ctx.keep, D: 1, T: 1 }), false), q = tm.resurprise, mix = k => now[k] + (later[k] - now[k]) * q;
+      if (!(R.holds > 0)) { const later = strikeEffect(ctx, bt, cvPlanes(ctx, sized(ctx, bt, { F: 1 - ctx.keep, D: 1, T: 1 })), false), q = tm.resurprise, mix = k => now[k] + (later[k] - now[k]) * q;
         out.push({ kind: 'hold_day', target: bt.id, tr: bt, eff: { v: mix('v'), lost: mix('lost'), out: 0, ships: mix('ships'), destroyed: mix('destroyed'), sent: now.sent, warnedD: now.destroyed, surpriseD: later.destroyed }, findP: 1, raidV: W.value.raid, H: W.raid.hold, timing: tm }); }
       out.push({ kind: 'abort', target: bt.id, tr: bt, timing: tm });
     }
     if (ev === 'struck' && bt) {
       out.length = 0;
       // the second strike sends only what can reach: planes past their radius stay aboard
-      const rc = reachOf(ctx, bt.d), mix2 = { F: rc.F ? 1 - ctx.keep : 0, D: rc.D ? 1 : 0, T: rc.T ? 1 : 0 };
+      const rc = reachOf(ctx, bt.d), mix2 = sized(ctx, bt, { F: rc.F ? 1 - ctx.keep : 0, D: rc.D ? 1 : 0, T: rc.T ? 1 : 0 });
       const again = strikeEffect(ctx, bt, cvPlanes(ctx, mix2), true), last = R.last || {};
       const seenRate = last.sent ? last.lost / last.sent : null;
       if (seenRate != null) again.lost = again.lost * (1 - W.raid.learn) + seenRate * again.sent * W.raid.learn; // what the last strike actually cost
       const timeOk = ctx.daylight && ctx.hour + flight(bt.d) + 1.5 <= ctx.dusk; // rearming takes an hour and a half
-      if (timeOk && ctx.ops.length && (mix2.D || mix2.T)) out.push({ kind: 'strike_again', target: bt.id, tr: bt, eff: again, findP: 1, d: bt.d, mix: mix2, H: 1.5 });
+      if (timeOk && ctx.ops.length && (mix2.D || mix2.T) && m.size !== 'light') out.push({ kind: 'strike_again', target: bt.id, tr: bt, eff: again, findP: 1, d: bt.d, mix: mix2, H: 1.5 });
       out.push({ kind: 'pull_out', target: bt.id, tr: bt });
     }
   }
@@ -746,7 +750,7 @@ function tfOptions(ctx) {
   if (m.kind === 'raid' && R && !R.strikes && ['approach', 'hold', 'night'].includes(R.stage)) {
     const bt = ctx.tracks.find(tr => tr.kind === 'base' && tr.ref === 'base:' + m.target), co = out.find(o => o.kind === 'carry_on');
     if (bt && co && ctx.ops.length) Object.assign(co, { tr: bt, target: bt.id, raidPlan: true, findP: 1, raidV: W.value.raid, timing: raidTiming(ctx, bt, R),
-      eff: strikeEffect(ctx, bt, cvPlanes(ctx, { F: 1 - ctx.keep, D: 1, T: 1 }), !!bt.est.warned || ctx.spotted) });
+      eff: strikeEffect(ctx, bt, cvPlanes(ctx, sized(ctx, bt, { F: 1 - ctx.keep, D: 1, T: 1 })), !!bt.est.warned || ctx.spotted) });
   }
   if ((ctx.threats.length && exposure(ctx, {}).risk > 0.1) || ctx.tracks.some(tr => tr.kind === 'surface' && tr.est.bb && tr.d < 200)) {
     const th = [...ctx.threats, ...ctx.tracks.filter(tr => tr.kind === 'surface' && tr.est.bb)].sort((a, b) => a.d - b.d)[0];
@@ -1022,6 +1026,8 @@ function score(o, ctx, pers, salt) {
     else if (FAMILY[o.kind] === 'approach' && o.target === m.target) p.orders = aw * 0.7; // closing to reach them is carrying out the order too
     else if (o.kind !== 'mission') p.orders = -aw * 0.5;
   }
+  // a heavy raid is one strike after another as long as the day and the losses allow: the second weighs as an order
+  if (m.kind === 'raid' && m.size === 'heavy' && ctx.view.raid?.strikes === 1 && o.kind === 'strike_again') p.orders = W.fit.attack[ctx.actor.leash || 'judgment'] ?? W.fit.attack.judgment;
   // told to go back to a base he has just raided: the same weight, for the strike and for whatever brings it on
   if (m.kind === 'raid' && m.ordered && ctx.ops.length) {
     const aw = W.fit.attack[ctx.actor.leash || 'judgment'] ?? W.fit.attack.judgment, on = o.tr?.ref === 'base:' + m.target;
@@ -1077,7 +1083,7 @@ function doing(o, c) {
     case 'route': return `we will ${routeWords(o.route, c.view.route.describe)}`;
     case 'station': return `I am taking station ${stationWords(o, o.friend.name)}`;
     case 'carry_on': return o.zone ? `we keep our station ${o.words}` : o.route ? `we will ${routeWords(o.route, c.view.route.describe)}` : m.kind === 'support' && o.friend ? `we keep our station ${stationWords(o, o.friend.name)}` : m.kind === 'patrol' ? 'I am staying on patrol' : m.kind === 'raid' ? 'we carry on with the raid' : m.kind === 'return' ? `we keep on for ${c.home.name}` : m.kind === 'screen' || m.kind === 'cover' ? 'we stay with the force we are covering' : 'we carry on as ordered';
-    case 'strike': return `I am launching everything we have at ${what}${o.mix.F ? '' : ', the bombers going without escort'}`;
+    case 'strike': return `I am launching ${partOf(c, o.tr) < 1 ? 'about half our bombers' : 'everything we have'} at ${what}${partOf(c, o.tr) < 1 ? ' and keeping the rest ready for their carriers' : ''}${o.mix.F ? '' : ', the bombers going without escort'}`;
     case 'strike_dive': return `I am sending the dive bombers${esc} now and keeping the torpedo planes aboard`;
     case 'strike_hold': return `I am launching the dive bombers${esc} now and will send the torpedo planes in once we close to their range`;
     case 'run_in': return `I am launching the ${kindsWords(o.mix, c)} now and running in toward them at ${W.runIn.kn} knots to shorten the flight home`;
@@ -1085,14 +1091,14 @@ function doing(o, c) {
     case 'wait_dawn': return `we will strike at first light${o.closeTo < o.d - 20 ? ' and close the range overnight' : ''}`;
     case 'hunt': return `I am closing on where ${o.tr.forecast ? 'HYPO expects' : 'we last had'} ${what}, to about ${Math.round(o.closeTo / 10) * 10} miles${c.daylight ? '' : ' by first light'}, to search for them and strike what we find`;
     case 'withdraw_away': return `I am opening the range to the ${compass(o.brg)} for now`;
-    case 'withdraw_home': return `I am taking the force back to ${c.home.name}`;
+    case 'withdraw_home': return `we are heading for ${c.home.name}`;
     case 'cover': return `I am closing on ${o.friend.name} to put our fighters over them`;
     case 'join': return `I am closing on ${o.friend.name} so we can fight together`;
     case 'press_on': return `we are pressing on to ${what}`;
     case 'hold_day': return 'I am pulling back for a day and will come in again from another direction';
     case 'abort': return `I am calling off the raid on ${what}`;
     case 'strike_again': return `I am rearming for a second strike on ${what}`;
-    case 'pull_out': return `that is enough for this raid, and we are withdrawing from ${what}`;
+    case 'pull_out': return c.mission.lure ? `that is enough for this raid, and we are pulling back from ${what} to lie in wait for their carriers` : `that is enough for this raid, and we are withdrawing from ${what}`;
     case 'launch': return `${o.nB ? `${o.nB} bombers` : `${o.nD} dive bombers`}${o.nB && o.nD ? ` and ${o.nD} dive bombers` : ''} are taking off to attack ${what}${o.nF ? `, with ${o.nF} fighters as escort` : ', without fighter escort'}`;
     case 'mission': return o.own ? `I would like to ${o.label}: a night run in, a strike at dawn, then home` : `I recommend we ${o.label.replace(/ \(.*\)$/, '')}, in line with your priority for ${o.area}`;
     case 'stay': return 'I recommend we stay in port for now';
@@ -1109,6 +1115,7 @@ const threatWords = (o, c) => { const t = (o.worst || [])[0] || o.from; if (!t) 
 const about = n => n >= 1.5 ? `about ${num(Math.round(n))}` : n >= 0.7 ? 'one' : 'perhaps one';
 const planesWord = n => `${n >= 8 ? 'around ' + (Math.round(n / 5) * 5 || Math.round(n)) : about(n)} plane${Math.round(n) === 1 ? '' : 's'}`;
 const pct = x => `${Math.round(x * 10) * 10} percent`;
+const AIMED = { port: 'wreck the docks, so that little gets in', fuel: 'burn a good part of their fuel and stores' };
 function pro(part, o, c, r) {
   const e = o.eff, tr = o.tr, tm = o.timing;
   switch (part) {
@@ -1122,6 +1129,7 @@ function pro(part, o, c, r) {
       if (tr?.kind === 'base') {
         // a handful of planes is not a reason worth giving; below that the airfield itself is the prize
         const what = [e.destroyed >= 6 && `catch ${planesWord(e.destroyed)} on the ground`, e.ships >= 0.5 && `hit ${about(e.ships)} of the ships lying there`].filter(Boolean);
+        const A = c.mission.kind === 'raid' && tr.ref === 'base:' + c.mission.target && AIMED[c.mission.aim]; if (A) return `we can ${A}${o.kind === 'press_on' || o.warned ? ', even with them warned' : ''}`;
         return what.length ? `we should ${what.join(' and ')}${o.kind === 'press_on' || o.warned ? ', even with them warned' : ''}` : `we can wreck the ${tr.est.airfield === 0 ? 'wharves and stores there' : 'airfield and what is parked on it'}${o.kind === 'press_on' || o.warned ? ', even with them warned' : ''}`;
       }
       if (e.ships >= 0.5) return `we should sink or cripple ${about(e.ships)} of ${tr.kind === 'transports' ? 'the transports and their escort' : 'their ships'}`;
@@ -1171,7 +1179,7 @@ function con(part, o, c) {
       return `would leave us open to ${threatWords(o, c)}${c.spotted ? ', and they already know where we are' : ''}`;
     case 'delay': return o.tr?.kind === 'base' ? (o.kind === 'hold_day' ? `would cost us a day, and they may find us again` : 'would cost us time and give them time to get ready') : `would give them time to slip away${c.spotted && c.threats.length ? ' or find us first' : ''}`;
     case 'daylight': return 'would bring the planes back after dark';
-    case 'fuel': return `would run our fuel too low (we are at ${Math.round((c.own.fuel || 0) * 100)} percent)`;
+    case 'fuel': return 'would run our fuel too low';
     case 'repair': return c.ops.length || c.carriers.some(k => k.dmg === 1) ? 'would keep damaged carriers at sea' : 'would keep the force at sea without its carrier';
     case 'fit': return voice(c, 'would take us off the mission you gave us', 'would take us off our assigned task');
     case 'rendezvous': return 'would risk planes missing the moving rendezvous';
@@ -1193,7 +1201,7 @@ function lead(c, o) {
   if (ev === 'struck' && R?.last) return `The strike is back. About ${R.last.destroyed} of their planes destroyed for ${R.last.lost} of ours.`;
   if (o.route || o.zone) return ''; // which way to go, or where to keep station: the choice explains itself
   const tr = o.tr || o.from || (o.worst || [])[0] || c.tracks.find(x => !x.forecast && x.kind !== 'base');
-  const fuel = c.own.fuel != null && c.own.fuel < 0.35 ? ` Fuel is down to ${Math.round(c.own.fuel * 100)} percent.` : '';
+  const fuel = c.own.fuel != null && c.own.fuel < 0.35 && o.kind !== 'withdraw_home' ? ' Fuel is low.' : '';
   if (!tr) return fuel.trim() || (c.ops.length || c.actorType === 'base' ? '' : 'Our carriers cannot operate aircraft.');
   if (tr.kind === 'base') { const n = tr.est?.bombers || 0; return `We are about ${Math.round(tr.d / 10) * 10} miles from ${tr.label || 'their base'}${n >= 6 ? `, which we believe holds about ${n} bombers` : ''}, ${hourWords(c)}.${c.spotted ? ' They have spotted us.' : ''}${fuel}`; }
   const ageH = Math.round(tr.ageH ?? (c.t - tr.t) / 60), what = describe(tr, c.pos).replace(', about', ' about');
@@ -1215,9 +1223,10 @@ function why(c, chosen, runner, leadText, mode, bodyOnly) {
   const small = Object.keys(chosen.parts).filter(k => k !== 'noise' && k !== 'temper').map(k => ({ k, d: P(chosen, k) - P(runner, k) })).filter(x => x.d > 0).sort((a, b) => b.d - a.d);
   const p = diffs.find(x => ok(x) && x.k !== 'temper' && pro(x.k, chosen, c, runner)) || small.find(x => ok(x) && pro(x.k, chosen, c, runner)) || ((chosen.parts.temper || 0) - (runner.parts.temper || 0) > 0.03 ? { k: 'temper' } : null);
   const ns = diffs.filter(x => x.k !== p?.k && (runner.parts[x.k] || 0) < -0.05 && con(x.k, runner, c)), n = ns[0], n2 = ns[1] && ns[1].d >= 0.5 * n.d ? ns[1] : null;
-  const pw = p && pro(p.k, chosen, c, runner); if (pw) text += `, because ${pw}`; // never 'because null'
+  // going home because the fuel will not stretch: that is the reason, whatever else spoke for it
+  const dry = ['withdraw_home', 'abort'].includes(chosen.kind) && diffs[0] && (c.sustain < W.fuel.bingo || n?.k === 'fuel'), pw = dry ? 'fuel is low' : p && pro(p.k, chosen, c, runner); if (pw) text += `, because ${pw}`; // never 'because null'
   text += '.';
-  if (n && chosen.score - runner.score < 2) { // the alternative's drawback only when it was a real contender
+  if (n && !dry && chosen.score - runner.score < 2) { // the alternative's drawback only when it was a real contender
     const K = ', and they already know where we are'; let a = con(n.k, runner, c), b = n2 ? con(n2.k, runner, c) : '';
     if (b && (a.includes(K) || b.includes(K))) { a = a.replace(K, ''); b = b.replace(K, '') + K; }
     text += ` ${cap(gerund(runner))} ${a}${b ? ' and ' + b : ''}.`;

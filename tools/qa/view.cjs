@@ -6,8 +6,8 @@ const [, , out, list] = process.argv; fs.mkdirSync(out, { recursive: true });
 (async () => {
   const srv = await require(HERE + '/tests/serve.cjs')(ROOT), b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => console.log('PAGEERR', e.message));
   await p.route('**/*', r => { const u = r.request().url(), m = u.match(/three@0\.160\.0\/(.*)$/); if (m) return r.fulfill({ body: fs.readFileSync(path.join(T, m[1])), contentType: 'application/javascript' }); return u.startsWith('http://localhost') ? r.continue() : r.abort(); });
-  await p.goto(`http://localhost:${srv.address().port}/tools/shipyard.html?close&k=launch`); await p.waitForFunction(() => window.__ready, null, { timeout: 60000 });
-  for (const [k, name, pos, at, fov, W, H] of JSON.parse(list)) {
+  for (const [k, name, pos, at, fov, W, H] of JSON.parse(list)) { // a fresh page for each: painted decks are let go once drawn (letGo in carrier/shapes.js), and came out black in the second picture
+    await p.goto(`http://localhost:${srv.address().port}/tools/shipyard.html?close&k=launch`); await p.waitForFunction(() => window.__ready, null, { timeout: 60000 });
     const png = await p.evaluate(async ([k, pos, at, fov, W, H]) => {
       const THREE = await import('three'), { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'), { buildShip, distantShip } = await import('../carrier/fleet.js'), { warship, CLASSES } = await import('../carrier/ships.js'), { placeSun } = await import('../carrier/sky.js');
       const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.3;

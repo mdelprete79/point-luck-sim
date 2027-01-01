@@ -11,6 +11,10 @@ const OPEN = ['patrol', 'strike', 'screen', 'support']; // these have no end of 
 /** days an order without an end lasts when another is to follow and he gave neither; hours in hand for a date; fuel to sail with, and the least when a date presses; hours after a strike with nobody left to hit; days before he is told that we still wait for a friend */
 export const P = { stay: 3, hunt: 5, early: 8, way: 1.15, fuel: 0.9, least: 0.5, quiet: 12, reach: 400, wait: 7 };
 
+/** what a raid may be sent for, and how large it may be, in the words of the order itself */
+export const RAID_AIMS = { ships: 'The ships in port are the target, the field second', field: 'The airfield and the planes on it are the target', port: 'The docks are the target', fuel: 'Their fuel and stores are the target' };
+export const RAID_SIZES = { light: 'A light raid: about half our bombers go, the rest stay ready for their carriers', heavy: 'A heavy raid: everything goes, and goes again the same day if it can' };
+
 export function createOrders(X) {
   const escort = p => p === 'screen' || p === 'support', baseOf = p => p && X.BASE[X.PLACES[p.name]?.base];
   function findPlace(name) {
@@ -28,7 +32,7 @@ export function createOrders(X) {
   const fail = error => ({ ok: false, error });
   /** one order in the chat's form made into the engine's, for this force as things stand: { ok, d } or { ok: false, error } */
   function toOrder(u, o) {
-    const T = X.T, d = JSON.parse(JSON.stringify(u.order)), ob = o.objective; d.posture = o.posture === 'port' ? 'return' : o.posture;
+    const T = X.T, d = JSON.parse(JSON.stringify(u.order)), ob = o.objective; /* note: what of it he cannot do as said */ let note = null; d.posture = o.posture === 'port' ? 'return' : o.posture;
     if (!o.merge) delete d.mergeInto; // any new order replaces a pending merge
     delete d.notBefore; if (o.speed != null && o.speed !== '') d.speed = o.speed; else delete d.speed; // an ordered passage speed holds for this order only
     if (d.posture === 'return') {
@@ -43,8 +47,10 @@ export function createOrders(X) {
       if (!u.carriers.length) return fail(`${u.short} has no carriers, and a raid is flown from carriers`);
       d.raidBase = b.id; d.obj = { lat: b.lat, lon: b.lon }; d.objName = b.short; d.r = 0; if (u.inPort) d.home = u.inPort; delete d.screenOf;
       const nb = baseOf(findPlace(o.then)); if (nb && X.friendly(nb)) d.next = nb.id; else delete d.next; // the port he wants us in afterwards
-      if (o.target === 'ships') d.aim = 'ships'; else delete d.aim;
-      if (o.ambush) d.ambush = true; else delete d.ambush; // after the raid, lie in wait for the carriers they send after us
+      if (RAID_AIMS[o.target]) d.aim = o.target; else delete d.aim; // what he wants hit there
+      if (RAID_SIZES[o.size]) d.size = o.size; else delete d.size;
+      if (d.aim === 'field' && !b.airfield || d.aim === 'port' && !b.port) { note = `There ${d.aim === 'field' ? 'is no runway' : 'are no docks'} at ${b.short}, so we hit what there is.`; delete d.aim; }
+      if (o.ambush || !d.next && (d.ambush || d.ambushUntil)) d.ambush = true; else delete d.ambush; // after the raid, lie in wait for the carriers they send after us: once it is her job it stays so for the next raid too, unless he names a port for afterwards
       if (o.on != null) d.notBefore = o.on; // the morning he named: the run in waits for it (raidAI)
     } else if (escort(d.posture)) {
       const others = X.US.filter(x => x !== u).sort((a, b) => gdist(u, a) - gdist(u, b)), t = others.find(x => x.id === o.screenOf) || (!o.screenOf && others[0]); if (!t) return fail(o.screenOf ? `there is no task force ${o.screenOf} any more` : `no other task force to ${d.posture}`); d.screenOf = t.id;
@@ -76,13 +82,13 @@ export function createOrders(X) {
       if (d.posture === 'strike' && !ob && !d.hunt) { const bt = X.bestTarget({ ...u, targetRef: null }); if (bt) { d.obj = { lat: bt.c.lat, lon: bt.c.lon }; d.objName = bt.g.carriers ? 'the enemy carriers' : 'the ' + bt.g.label.toLowerCase(); } }
     }
     // the way in, as ordered: a bearing from the objective we come in from, and/or a place to go by
-    delete d.approach; delete d.via; if (escort(d.posture)) return { ok: true, d };
+    delete d.approach; delete d.via; if (escort(d.posture)) return { ok: true, d, note };
     const ab = o.approach == null || o.approach === '' ? null : isFinite(+o.approach) ? ((+o.approach % 360) + 360) % 360 : DIRS[String(o.approach).toLowerCase().replace(/[^a-z]/g, '')]; if (ab != null) d.approach = ab;
     if (o.via) { const p = findPlace(o.via); if (!p) return fail(`unknown place "${o.via}"`); d.via = { name: p.name, lat: p.lat, lon: p.lon }; }
-    return { ok: true, d };
+    return { ok: true, d, note };
   }
   /** is it the order she has already? */
-  const same = (a, b) => ['posture', 'mergeInto', 'speed', 'r', 'screenOf', 'approach', 'aim', 'next', 'raidBase', 'notBefore'].every(k => (a[k] ?? null) === (b[k] ?? null)) && ['ambush', 'defend'].every(k => !!a[k] === !!b[k]) && a.via?.name === b.via?.name && (a.hunt || '') === (b.hunt || '') && (a.attackOn || null) === (b.attackOn || null) && !!a.obj === !!b.obj && (!a.obj || gdist(a.obj, b.obj) <= 3);
+  const same = (a, b) => ['posture', 'mergeInto', 'speed', 'r', 'screenOf', 'approach', 'aim', 'size', 'next', 'raidBase', 'notBefore'].every(k => (a[k] ?? null) === (b[k] ?? null)) && ['ambush', 'defend'].every(k => !!a[k] === !!b[k]) && a.via?.name === b.via?.name && (a.hunt || '') === (b.hunt || '') && (a.attackOn || null) === (b.attackOn || null) && !!a.obj === !!b.obj && (!a.obj || gdist(a.obj, b.obj) <= 3);
 
   /* ---------------- dates ---------------- */
   const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -149,7 +155,7 @@ export function createOrders(X) {
     if (s.posture === 'raid' && !s.then && !s.ambush && nx && nx.on == null && ['port', 'return'].includes(nx.posture)) step.then = nx.objective?.place || nx.objective?.name || undefined; // where she goes when it is over, so that she reckons her fuel by it
     if (OPEN.includes(s.posture) && L.length && L[0].on == null && !s.merge && !s.until && !s.days) step.days = s.posture === 'strike' && s.target ? P.hunt : P.stay;
     const r = toOrder(u, step); if (!r.ok) return r; if (escort(s.posture)) step.screenOf = r.d.screenOf || r.d.mergeInto || s.screenOf; const changed = !same(r.d, u.order);
-    if (changed) X.setOrder(u, r.d, true); u.todo = { t: u.todo?.t ?? X.T, cur: step, list: L, ifs }; keep(u); return { ok: true, changed };
+    if (changed) X.setOrder(u, r.d, true); u.todo = { t: u.todo?.t ?? X.T, cur: step, list: L, ifs }; keep(u); return { ok: true, changed, note: r.note };
   }
   /** his orders to one force: { orders: [..], add: after what she has, ifs: [..] }. { ok, changed, waits: she sails later, late: a date she cannot keep } or an error, and then nothing is changed */
   function give(u, plan) {
@@ -169,7 +175,7 @@ export function createOrders(X) {
       if (!u.inPort && s.meet && u.order.posture !== 'return') start(u, { posture: 'patrol', objective: { place: 'here' }, radiusMiles: 50 }, [], []); else { X.setOrder(u, u.order, true); }
       u.todo = { t: X.T, cur: null, list: steps, ifs }; return { ok: true, changed: true, waits: s.meet ? null : leaveAt(u, s), notes };
     }
-    u.todo = null; return { ...start(u, s, rest, ifs), notes };
+    u.todo = null; const g = start(u, s, rest, ifs); if (g.note) notes.push(g.note); return { ...g, notes };
   }
   function late(u, steps, notes) { const s = steps.find(s => s.on != null); if (!s || s !== steps[0]) return; const by = leaveAt(u, s) + P.early * 60; if (by < X.T) notes.push(`We cannot be there by ${X.dateTxt(s.on)}; about ${X.dateTxt(s.on + (X.T - by))} is the best we can do.`); }
   const here = (u, id) => { const x = X.US.find(x => x.id === id); return !x || X.together(u, x); }; // a force that is no more has been merged into us

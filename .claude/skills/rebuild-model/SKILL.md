@@ -21,7 +21,7 @@ The point of it all: **find sources, measure everything before building anything
    - `node tools/clip.cjs`, `node tools/shimmer.cjs <out> <ship>`; a carrier also `node tools/spot.mjs <ship>` and `node tools/takeoff.cjs`.
    - a heavier model: `node tools/mem.cjs . truk` (phone, under 420 MB). A ship there are many of at once (destroyers) must stay near the triangles she had.
 7. **Look at her in the game itself**, two views, with `tools/look.cjs`. In the yard everything looks better than it is.
-8. **Write it down**: `docs/SOURCES.md` (each source and what it gave, what is INFERRED, what is open), the sheet in `tools/sheets/ships/`, new terms in `CLAUDE.md`, the list at the end of `docs/MODEL-QA.md`.
+8. **Write it down**: `docs/SOURCES.md` (each source and what it gave, what is INFERRED, what is open), the sheet in `tools/sheets/ships/`, her row in `docs/MODELS.md`, new terms in `CLAUDE.md`, the list at the end of `docs/MODEL-QA.md`.
 9. **Show the owner**: before and now from one place, ours beside the source, and in a few plain lines what was wrong, what is assumed, what is still in doubt, in feet. Nothing goes live until he says so.
 10. **Learn**: a fault the checker or the owner found that these briefs would not have caught gets a line in the brief it belongs to, in the same commit. That is how this file stays worth having.
 
