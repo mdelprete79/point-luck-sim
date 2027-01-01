@@ -4,3 +4,4 @@ tests/out/*
 coast/
 __pycache__/
 sources/
+.claude/worktrees/
